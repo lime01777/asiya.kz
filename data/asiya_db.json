@@ -1,0 +1,4979 @@
+{
+  "version": "2.0.0-autonomous",
+  "updatedAt": "2026-11-07T16:27:58.394Z",
+  "legal": {
+    "primaryEntity": {
+      "name": "ИП «ТД АЗИЯ»",
+      "director": "Мамедов Октай Джанымович",
+      "iin_bin": "691020300063",
+      "registered_at": "01.01.2009",
+      "vat_payer_since": "01.10.2022",
+      "oked": [
+        "10710",
+        "47241",
+        "47251",
+        "68201"
+      ],
+      "legal_address": "Республика Казахстан, Костанайская обл., г. Костанай, пр. Абая, 111",
+      "email": "iptd_aziya69@mail.ru"
+    },
+    "secondaryEntity": {
+      "name": "ИП Мамедова Елена Станиславовна",
+      "director": "Мамедова Елена Станиславовна",
+      "legal_address": "г. Костанай, 6-й микрорайон, 45",
+      "email": "aziya71@bk.ru"
+    }
+  },
+  "settings": {
+    "telegramBotToken": "",
+    "telegramChatId": "",
+    "adminPin": "2003",
+    "autoSync1cEnabled": false
+  },
+  "stores": [
+    {
+      "id": 1,
+      "external_1c_id": "a1000000-0000-0000-0000-000000000001",
+      "code": "KSN-ZHANA-KALA",
+      "name": "Супермаркет «Азия» (ЖК «Жана Кала»)",
+      "shortName": "пр. Абая, 111 (ЖК «Жана Кала»)",
+      "address": "г. Костанай, пр. Абая, 111 (район ЖК «Жана Кала»)",
+      "sector": "ЖК «Жана Кала» / пр. Абая",
+      "schedule": "Ежедневно: 08:30–23:00",
+      "phones": "Единая справочная / iptd_aziya69@mail.ru",
+      "features": "Кассы самообслуживания, собственная пекарня, кондитерская, горячая кулинария, пандус",
+      "links": [
+        {
+          "label": "2ГИС",
+          "url": "https://2gis.kz/kostanaj/firm/70000001077527232"
+        },
+        {
+          "label": "Яндекс Карты",
+          "url": "https://yandex.kz/maps/ru/org/aziya/32581048230/"
+        }
+      ],
+      "minOrder": 5000,
+      "freeDelivery": 12000,
+      "deliveryFee": 800
+    },
+    {
+      "id": 2,
+      "external_1c_id": "a1000000-0000-0000-0000-000000000002",
+      "code": "KSN-9MKR",
+      "name": "ТД и супермаркет «Азия» (9-й мкр)",
+      "shortName": "9-й микрорайон, 6 / 6/1",
+      "address": "г. Костанай, 9-й микрорайон, 6 / 6/1 (пересечение с ул. Воинов-Интернационалистов)",
+      "sector": "9-й микрорайон / Воинов-Интернационалистов",
+      "schedule": "Ежедневно: 08:30–22:00 (09:00–22:00)",
+      "phones": "+7 (7142) 22-16-03, +7 (7142) 22-27-10",
+      "features": "Первый ТД сети (с 2003 г.), пекарня, большой кондитерский отдел, кулинария, пандус, парковка",
+      "links": [
+        {
+          "label": "2ГИС",
+          "url": "https://2gis.kz/kostanaj/firm/70000001035258473"
+        },
+        {
+          "label": "Яндекс Карты",
+          "url": "https://yandex.ru/maps/org/aziya/3270303600/"
+        }
+      ],
+      "minOrder": 5000,
+      "freeDelivery": 12000,
+      "deliveryFee": 800
+    },
+    {
+      "id": 3,
+      "external_1c_id": "a1000000-0000-0000-0000-000000000003",
+      "code": "KSN-EXPRESS-MAILINA",
+      "name": "Супермаркет «Азия Экспресс»",
+      "shortName": "ул. Б. Майлина, 21 («Азия Экспресс»)",
+      "address": "г. Костанай, ул. Б. Майлина, 21 (Привокзальный район)",
+      "sector": "Привокзальный район / ул. Б. Майлина",
+      "schedule": "Пн–Пт: 08:30–22:00, Сб–Вс: 08:00–22:00",
+      "phones": "+7 (7142) 53-52-48",
+      "features": "Свежая выпечка, кулинария, расширенный отдел овощей и фруктов, парковка и пандус",
+      "links": [
+        {
+          "label": "2ГИС",
+          "url": "https://2gis.kz/kostanaj/firm/70000001038203273"
+        },
+        {
+          "label": "Яндекс Карты",
+          "url": "https://yandex.kz/maps/ru/org/aziya_ekspress/236167822755/"
+        }
+      ],
+      "minOrder": 5000,
+      "freeDelivery": 12000,
+      "deliveryFee": 800
+    },
+    {
+      "id": 4,
+      "external_1c_id": "a1000000-0000-0000-0000-000000000004",
+      "code": "KSN-CENTER-ALTYN",
+      "name": "ТЦ и продуктовый отдел «Азия» (Центр)",
+      "shortName": "ул. Алтынсарина, 134А (Центр)",
+      "address": "г. Костанай, ул. Алтынсарина, 134А (угол ул. Амангельды, район Зеленого базара)",
+      "sector": "Центр / район Зеленого базара",
+      "schedule": "Ежедневно: 09:00–21:00",
+      "phones": "+7 (7142) 53-37-23",
+      "features": "Продуктовый отдел (1 этаж), кулинария, пекарня, кофе и чай с собой, торговые бутики",
+      "links": [
+        {
+          "label": "2ГИС",
+          "url": "https://2gis.kz/kostanaj/firm/70000001037573406"
+        },
+        {
+          "label": "Яндекс Карты",
+          "url": "https://yandex.ru/maps/org/aziya/165141213261/"
+        }
+      ],
+      "minOrder": 5000,
+      "freeDelivery": 12000,
+      "deliveryFee": 750
+    },
+    {
+      "id": 5,
+      "external_1c_id": "a1000000-0000-0000-0000-000000000005",
+      "code": "KSN-ZAPAD-CHERN",
+      "name": "ТД и пекарня «Азия» (мкр Западный)",
+      "shortName": "ул. Чернышевского, 68Б (мкр Западный)",
+      "address": "г. Костанай, ул. Чернышевского, 68 / 68Б (мкр Западный)",
+      "sector": "мкр Западный / ул. Чернышевского",
+      "schedule": "Ежедневно: 08:30–21:30 (09:00–20:30)",
+      "phones": "+7 (7142) 39-03-66",
+      "features": "Производственная пекарня, кондитерский и хлебобулочный отдел, кулинария, продукты",
+      "links": [
+        {
+          "label": "2ГИС (Продукты)",
+          "url": "https://2gis.kz/kostanaj/firm/70000001036200715"
+        },
+        {
+          "label": "2ГИС (Выпечка)",
+          "url": "https://2gis.kz/kostanaj/firm/70000001036922662"
+        },
+        {
+          "label": "Яндекс Карты",
+          "url": "https://yandex.kz/maps/org/az_a/16053714008/"
+        }
+      ],
+      "minOrder": 5000,
+      "freeDelivery": 12000,
+      "deliveryFee": 800
+    },
+    {
+      "id": 6,
+      "external_1c_id": "a1000000-0000-0000-0000-000000000006",
+      "code": "KSN-SKLAD-RABOCHAYA",
+      "name": "ТД и супермаркет «Азия» (район Складской)",
+      "shortName": "ул. Рабочая, 169А (р-н Складской)",
+      "address": "г. Костанай, ул. Рабочая, 169А (1 этаж)",
+      "sector": "район Складской / ул. Рабочая",
+      "schedule": "Ежедневно: 09:00–20:00",
+      "phones": "+7 (777) 241-62-88",
+      "features": "Пекарня, кондитерская, кулинария, уютная зона кафетерия для перекуса на месте",
+      "links": [
+        {
+          "label": "2ГИС",
+          "url": "https://2gis.kz/kostanaj/firm/70000001037535110"
+        }
+      ],
+      "minOrder": 5000,
+      "freeDelivery": 12000,
+      "deliveryFee": 800
+    }
+  ],
+  "categories": [
+    {
+      "id": "all",
+      "name": "Все товары магазина",
+      "shortLabel": "Все товары",
+      "thumb": "https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=300&q=80",
+      "ownProd": false,
+      "subcategories": "Полная витрина супермаркета «Азия»: собственная пекарня, кондитерская, кулинария, полуфабрикаты и свежие продукты"
+    },
+    {
+      "id": "bakery",
+      "name": "Собственная пекарня «Азия»",
+      "shortLabel": "Пекарня «Азия»",
+      "thumb": "https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=300&q=80",
+      "ownProd": true,
+      "subcategories": "Фирменный формовой и подовый хлеб • Сдоба, булочки, маковые и морковные рулеты • Пирожки, самса, курники, хачапури, пицца • Круассаны"
+    },
+    {
+      "id": "confectionery",
+      "name": "Кондитерский цех и торты",
+      "shortLabel": "Торты и десерты",
+      "thumb": "https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=300&q=80",
+      "ownProd": true,
+      "subcategories": "Классические и фирменные торты • Пирожное «Мечта», эклеры, тарталетки, трайфлы, чизкейки • Торты на заказ • Восточные сладости"
+    },
+    {
+      "id": "culinary",
+      "name": "Домашняя кулинария",
+      "shortLabel": "Кулинария",
+      "thumb": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=300&q=80",
+      "ownProd": true,
+      "subcategories": "Готовые салаты и холодные закуски • Горячие вторые блюда и гарниры • Котлеты, отбивные, запеченная рыба • Блины с начинками, сырники"
+    },
+    {
+      "id": "semifinished",
+      "name": "Полуфабрикаты «Азия»",
+      "shortLabel": "Пельмени и манты",
+      "thumb": "https://images.unsplash.com/photo-1541696432-82c6da8ce7bf?auto=format&fit=crop&w=300&q=80",
+      "ownProd": true,
+      "subcategories": "Пельмени, манты, вареники ручной лепки • Фарш, колбаски для жарки, маринованное мясо • Охлажденное тесто (дрожжевое, слоеное, песочное)"
+    },
+    {
+      "id": "fruits_veg",
+      "name": "Овощи, фрукты и зелень",
+      "shortLabel": "Овощи и фрукты",
+      "thumb": "https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?auto=format&fit=crop&w=300&q=80",
+      "ownProd": false,
+      "subcategories": "Сезонные фрукты и ягоды • Овощи и корнеплоды • Свежая зелень, салатные миксы, грибы • Сухофрукты и орехи"
+    },
+    {
+      "id": "dairy_eggs",
+      "name": "Молочные продукты и яйцо",
+      "shortLabel": "Молоко и яйцо",
+      "thumb": "https://images.unsplash.com/photo-1563636619-e9143da7973b?auto=format&fit=crop&w=300&q=80",
+      "ownProd": false,
+      "subcategories": "Молоко, сливки, масло • Кефир, сметана, творог, йогурты костанайских производителей • Сыры • Куриное яйцо С1 (АО «СПК «Тобол»)"
+    },
+    {
+      "id": "meat_gastronomy",
+      "name": "Мясо, птица и гастрономия",
+      "shortLabel": "Мясо и птица",
+      "thumb": "https://images.unsplash.com/photo-1603048297172-c92544798d5a?auto=format&fit=crop&w=300&q=80",
+      "ownProd": false,
+      "subcategories": "Охлажденное мясо и птица • Колбасы, сосиски, сардельки, мясные деликатесы • Рыба и морепродукты"
+    },
+    {
+      "id": "grocery_szpt",
+      "name": "Бакалея и СЗПТ",
+      "shortLabel": "Бакалея и мука",
+      "thumb": "https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?auto=format&fit=crop&w=300&q=80",
+      "ownProd": false,
+      "subcategories": "Мука «Корона» Костанай, крупы, макаронные изделия • Масла, сахар, соль, специи • Консервация, соусы • Товары СПК «Тобол»"
+    },
+    {
+      "id": "tea_sweets",
+      "name": "Чай, кофе и сладости «Баян Сулу»",
+      "shortLabel": "Чай, кофе, конфеты",
+      "thumb": "https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&w=300&q=80",
+      "ownProd": false,
+      "subcategories": "Конфеты, шоколад и вафли ф-ки «Баян Сулу» (г. Костанай) • Чай кенийский и индийский • Кофе зерновой и растворимый • Мед и варенье"
+    },
+    {
+      "id": "drinks",
+      "name": "Напитки, морсы и вода",
+      "shortLabel": "Морсы и напитки",
+      "thumb": "https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=300&q=80",
+      "ownProd": false,
+      "subcategories": "Природная питьевая и минеральная вода • Натуральные соки, нектары, домашние морсы и компоты «Азия» • Айран и лимонады"
+    },
+    {
+      "id": "baby_kids",
+      "name": "Детское питание и уход",
+      "shortLabel": "Детские товары",
+      "thumb": "https://images.unsplash.com/photo-1515488042361-ee00e0ddd4e4?auto=format&fit=crop&w=300&q=80",
+      "ownProd": false,
+      "subcategories": "Детские фруктовые и мясные пюре • Молочные и безмолочные каши • Детские творожки и соки • Подгузники и гипоаллергенные салфетки"
+    },
+    {
+      "id": "pets",
+      "name": "Зоотовары для кошек и собак",
+      "shortLabel": "Зоотовары",
+      "thumb": "https://images.unsplash.com/photo-1583337130417-3346a1be7dee?auto=format&fit=crop&w=300&q=80",
+      "ownProd": false,
+      "subcategories": "Влажные и сухие корма для кошек • Корма и лакомства для собак • Древесные и комкующиеся наполнители"
+    },
+    {
+      "id": "home_holiday",
+      "name": "Бытовая химия, гигиена и праздник",
+      "shortLabel": "Дом и гигиена",
+      "thumb": "https://images.unsplash.com/photo-1513151233558-d860c5398176?auto=format&fit=crop&w=300&q=80",
+      "ownProd": false,
+      "subcategories": "Стирка, мытье посуды и уборка • Бумажная продукция и личная гигиена • Праздничные свечи для торта, фольга и упаковка"
+    }
+  ],
+  "products": [
+    {
+      "id": 201,
+      "sku": "4870101",
+      "name": "Фирменный формовой хлеб «Азия» горячий из печи, 600 г",
+      "category": "bakery",
+      "image": "https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=700&q=80",
+      "unitType": "piece",
+      "isOwnProduction": true,
+      "avgPieceNote": "Визитная карточка пекарни «Азия» • Хрустящая корочка и ароматный мякиш по немецкой технологии",
+      "kcal": "242 ккал / 100 г • Б: 7.8 г, Ж: 1.2 г, У: 49.5 г",
+      "inventory": {
+        "1": {
+          "price": 195,
+          "oldPrice": null,
+          "stock": 95
+        },
+        "2": {
+          "price": 195,
+          "oldPrice": null,
+          "stock": 109
+        },
+        "3": {
+          "price": 195,
+          "oldPrice": null,
+          "stock": 81
+        },
+        "4": {
+          "price": 195,
+          "oldPrice": null,
+          "stock": 86
+        },
+        "5": {
+          "price": 195,
+          "oldPrice": null,
+          "stock": 100
+        },
+        "6": {
+          "price": 195,
+          "oldPrice": null,
+          "stock": 71
+        }
+      }
+    },
+    {
+      "id": 202,
+      "sku": "2200412",
+      "name": "Рулет сдобный маковый домашний (Пекарня «Азия», весовой)",
+      "category": "bakery",
+      "image": "https://images.unsplash.com/photo-1608198093002-ad4e005484ec?auto=format&fit=crop&w=700&q=80",
+      "unitType": "weighted",
+      "isOwnProduction": true,
+      "defaultStepGrams": 500,
+      "allowedSteps": [
+        100,
+        500,
+        1000
+      ],
+      "avgPieceNote": "Много сочной маковой начинки и мягкое сдобное тесто • Выпекается несколько раз в день",
+      "kcal": "325 ккал / 100 г • Б: 7.4 г, Ж: 11.2 г, У: 48.0 г",
+      "inventory": {
+        "1": {
+          "price": 1890,
+          "oldPrice": 2150,
+          "stock": 16.5
+        },
+        "2": {
+          "price": 1890,
+          "oldPrice": 2150,
+          "stock": 19
+        },
+        "3": {
+          "price": 1890,
+          "oldPrice": 2150,
+          "stock": 14
+        },
+        "4": {
+          "price": 1890,
+          "oldPrice": 2150,
+          "stock": 14.8
+        },
+        "5": {
+          "price": 1890,
+          "oldPrice": 2150,
+          "stock": 17.3
+        },
+        "6": {
+          "price": 1890,
+          "oldPrice": 2150,
+          "stock": 12.4
+        }
+      }
+    },
+    {
+      "id": 209,
+      "sku": "2200418",
+      "name": "Рулет фирменный морковный с орехами и корицей (весовой)",
+      "category": "bakery",
+      "image": "https://images.unsplash.com/photo-1586444248902-2f64eddc13df?auto=format&fit=crop&w=700&q=80",
+      "unitType": "weighted",
+      "isOwnProduction": true,
+      "isNovelty": true,
+      "defaultStepGrams": 500,
+      "allowedSteps": [
+        100,
+        500,
+        1000
+      ],
+      "avgPieceNote": "Фирменный рецепт пекарни «Азия» • Пряный, сочный и нежный рулет к чаю",
+      "kcal": "298 ккал / 100 г • Б: 6.1 г, Ж: 10.5 г, У: 44.2 г",
+      "inventory": {
+        "1": {
+          "price": 1950,
+          "oldPrice": 2250,
+          "stock": 12
+        },
+        "2": {
+          "price": 1950,
+          "oldPrice": 2250,
+          "stock": 13.8
+        },
+        "3": {
+          "price": 1950,
+          "oldPrice": 2250,
+          "stock": 10.2
+        },
+        "4": {
+          "price": 1950,
+          "oldPrice": 2250,
+          "stock": 10.8
+        },
+        "5": {
+          "price": 1950,
+          "oldPrice": 2250,
+          "stock": 12.6
+        },
+        "6": {
+          "price": 1950,
+          "oldPrice": 2250,
+          "stock": 9
+        }
+      }
+    },
+    {
+      "id": 210,
+      "sku": "4870112",
+      "name": "Хлеб подовый ремесленный на закваске с семенами льна, 500 г",
+      "category": "bakery",
+      "image": "https://images.unsplash.com/photo-1549931319-a545dcf3bc73?auto=format&fit=crop&w=700&q=80",
+      "unitType": "piece",
+      "isOwnProduction": true,
+      "avgPieceNote": "Европейская рецептура технологов из Германии • Длительная ферментация",
+      "kcal": "235 ккал / 100 г • Б: 8.5 г, Ж: 3.1 г, У: 43.0 г",
+      "inventory": {
+        "1": {
+          "price": 360,
+          "oldPrice": 420,
+          "stock": 40
+        },
+        "2": {
+          "price": 360,
+          "oldPrice": 420,
+          "stock": 46
+        },
+        "3": {
+          "price": 360,
+          "oldPrice": 420,
+          "stock": 34
+        },
+        "4": {
+          "price": 360,
+          "oldPrice": 420,
+          "stock": 36
+        },
+        "5": {
+          "price": 360,
+          "oldPrice": 420,
+          "stock": 42
+        },
+        "6": {
+          "price": 360,
+          "oldPrice": 420,
+          "stock": 30
+        }
+      }
+    },
+    {
+      "id": 211,
+      "sku": "4870125",
+      "name": "Самса слоеная с рубленой говядиной и луком горячая, 150 г",
+      "category": "bakery",
+      "image": "https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=700&q=80",
+      "unitType": "piece",
+      "isOwnProduction": true,
+      "avgPieceNote": "Сытная горячая выпечка • Отборная охлажденная говядина и кунжут",
+      "kcal": "290 ккал / 100 г • Б: 11.8 г, Ж: 15.4 г, У: 26.0 г",
+      "inventory": {
+        "1": {
+          "price": 390,
+          "oldPrice": null,
+          "stock": 65
+        },
+        "2": {
+          "price": 390,
+          "oldPrice": null,
+          "stock": 75
+        },
+        "3": {
+          "price": 390,
+          "oldPrice": null,
+          "stock": 55
+        },
+        "4": {
+          "price": 390,
+          "oldPrice": null,
+          "stock": 59
+        },
+        "5": {
+          "price": 390,
+          "oldPrice": null,
+          "stock": 68
+        },
+        "6": {
+          "price": 390,
+          "oldPrice": null,
+          "stock": 49
+        }
+      }
+    },
+    {
+      "id": 212,
+      "sku": "4870130",
+      "name": "Хачапури по-аджарски с тягучим сыром сулугуни (Пекарня «Азия»)",
+      "category": "bakery",
+      "image": "https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=700&q=80",
+      "unitType": "piece",
+      "isOwnProduction": true,
+      "avgPieceNote": "Горячая сытная выпечка из печи • Упаковывается в термопакет",
+      "kcal": "285 ккал / 100 г • Б: 12.5 г, Ж: 13.0 г, У: 29.5 г",
+      "inventory": {
+        "1": {
+          "price": 680,
+          "oldPrice": 780,
+          "stock": 32
+        },
+        "2": {
+          "price": 680,
+          "oldPrice": 780,
+          "stock": 37
+        },
+        "3": {
+          "price": 680,
+          "oldPrice": 780,
+          "stock": 27
+        },
+        "4": {
+          "price": 680,
+          "oldPrice": 780,
+          "stock": 29
+        },
+        "5": {
+          "price": 680,
+          "oldPrice": 780,
+          "stock": 34
+        },
+        "6": {
+          "price": 680,
+          "oldPrice": 780,
+          "stock": 24
+        }
+      }
+    },
+    {
+      "id": 213,
+      "sku": "4870142",
+      "name": "Круассан сливочный слоеный на натуральном масле, 95 г",
+      "category": "bakery",
+      "image": "https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=700&q=80",
+      "unitType": "piece",
+      "isOwnProduction": true,
+      "avgPieceNote": "Воздушное слоеное тесто 27 слоев • Идеально к утреннему кофе",
+      "kcal": "380 ккал / 100 г • Б: 7.2 г, Ж: 21.0 г, У: 41.0 г",
+      "inventory": {
+        "1": {
+          "price": 350,
+          "oldPrice": null,
+          "stock": 50
+        },
+        "2": {
+          "price": 350,
+          "oldPrice": null,
+          "stock": 57
+        },
+        "3": {
+          "price": 350,
+          "oldPrice": null,
+          "stock": 43
+        },
+        "4": {
+          "price": 350,
+          "oldPrice": null,
+          "stock": 45
+        },
+        "5": {
+          "price": 350,
+          "oldPrice": null,
+          "stock": 53
+        },
+        "6": {
+          "price": 350,
+          "oldPrice": null,
+          "stock": 38
+        }
+      }
+    },
+    {
+      "id": 203,
+      "sku": "4870205",
+      "name": "Легендарное пирожное «Мечта» (Кондитерский цех «Азия»), уп. 2 шт",
+      "category": "confectionery",
+      "image": "https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=700&q=80",
+      "unitType": "piece",
+      "isOwnProduction": true,
+      "avgPieceNote": "Любимое костанайцами фирменное пирожное • Нежный крем и воздушный бисквит",
+      "kcal": "340 ккал / 100 г • Б: 4.8 г, Ж: 16.5 г, У: 43.2 г",
+      "inventory": {
+        "1": {
+          "price": 980,
+          "oldPrice": 1150,
+          "stock": 48
+        },
+        "2": {
+          "price": 980,
+          "oldPrice": 1150,
+          "stock": 55
+        },
+        "3": {
+          "price": 980,
+          "oldPrice": 1150,
+          "stock": 41
+        },
+        "4": {
+          "price": 980,
+          "oldPrice": 1150,
+          "stock": 43
+        },
+        "5": {
+          "price": 980,
+          "oldPrice": 1150,
+          "stock": 50
+        },
+        "6": {
+          "price": 980,
+          "oldPrice": 1150,
+          "stock": 36
+        }
+      }
+    },
+    {
+      "id": 204,
+      "sku": "2200618",
+      "name": "Торт фирменный «Медовый домашний» (Кондитерская «Азия», весовой)",
+      "category": "confectionery",
+      "image": "https://images.unsplash.com/photo-1565958011703-44f9829ba187?auto=format&fit=crop&w=700&q=80",
+      "unitType": "weighted",
+      "isOwnProduction": true,
+      "defaultStepGrams": 1000,
+      "allowedSteps": [
+        500,
+        1000
+      ],
+      "avgPieceNote": "Тонкие медовые коржи на натуральном цветочном меде и домашний сметанный крем",
+      "kcal": "365 ккал / 100 г • Б: 5.5 г, Ж: 17.8 г, У: 46.0 г",
+      "inventory": {
+        "1": {
+          "price": 3690,
+          "oldPrice": 4100,
+          "stock": 14
+        },
+        "2": {
+          "price": 3690,
+          "oldPrice": 4100,
+          "stock": 16.1
+        },
+        "3": {
+          "price": 3690,
+          "oldPrice": 4100,
+          "stock": 11.9
+        },
+        "4": {
+          "price": 3690,
+          "oldPrice": 4100,
+          "stock": 12.6
+        },
+        "5": {
+          "price": 3690,
+          "oldPrice": 4100,
+          "stock": 14.7
+        },
+        "6": {
+          "price": 3690,
+          "oldPrice": 4100,
+          "stock": 10.5
+        }
+      }
+    },
+    {
+      "id": 214,
+      "sku": "2200625",
+      "name": "Торт «Красный бархат» с крем-чизом и свежей ягодой (весовой)",
+      "category": "confectionery",
+      "image": "https://images.unsplash.com/photo-1586788680434-30d324b2d46f?auto=format&fit=crop&w=700&q=80",
+      "unitType": "weighted",
+      "isOwnProduction": true,
+      "defaultStepGrams": 1000,
+      "allowedSteps": [
+        500,
+        1000
+      ],
+      "avgPieceNote": "Праздничный торт в наличии • Нежный сливочно-сырный крем",
+      "kcal": "352 ккал / 100 г • Б: 5.9 г, Ж: 18.2 г, У: 41.0 г",
+      "inventory": {
+        "1": {
+          "price": 4290,
+          "oldPrice": 4790,
+          "stock": 10.5
+        },
+        "2": {
+          "price": 4290,
+          "oldPrice": 4790,
+          "stock": 12.1
+        },
+        "3": {
+          "price": 4290,
+          "oldPrice": 4790,
+          "stock": 8.9
+        },
+        "4": {
+          "price": 4290,
+          "oldPrice": 4790,
+          "stock": 9.5
+        },
+        "5": {
+          "price": 4290,
+          "oldPrice": 4790,
+          "stock": 11
+        },
+        "6": {
+          "price": 4290,
+          "oldPrice": 4790,
+          "stock": 7.9
+        }
+      }
+    },
+    {
+      "id": 215,
+      "sku": "4870219",
+      "name": "Трайфл десерт «Фисташка-Малина» в стаканчике, 220 г",
+      "category": "confectionery",
+      "image": "https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=700&q=80",
+      "unitType": "piece",
+      "isOwnProduction": true,
+      "isNovelty": true,
+      "avgPieceNote": "Ежемесячная новинка кондитерского цеха «Азия» • Натуральная фисташковая паста",
+      "kcal": "295 ккал / 100 г • Б: 5.2 г, Ж: 15.0 г, У: 34.8 г",
+      "inventory": {
+        "1": {
+          "price": 1190,
+          "oldPrice": 1390,
+          "stock": 30
+        },
+        "2": {
+          "price": 1190,
+          "oldPrice": 1390,
+          "stock": 35
+        },
+        "3": {
+          "price": 1190,
+          "oldPrice": 1390,
+          "stock": 26
+        },
+        "4": {
+          "price": 1190,
+          "oldPrice": 1390,
+          "stock": 27
+        },
+        "5": {
+          "price": 1190,
+          "oldPrice": 1390,
+          "stock": 32
+        },
+        "6": {
+          "price": 1190,
+          "oldPrice": 1390,
+          "stock": 23
+        }
+      }
+    },
+    {
+      "id": 216,
+      "sku": "4870224",
+      "name": "Эклеры заварные со сливочным кремом и глазурью, уп. 4 шт",
+      "category": "confectionery",
+      "image": "https://images.unsplash.com/photo-1612203985729-70726954388c?auto=format&fit=crop&w=700&q=80",
+      "unitType": "piece",
+      "isOwnProduction": true,
+      "avgPieceNote": "Классические заварные пирожные собственного производства",
+      "kcal": "330 ккал / 100 г • Б: 6.0 г, Ж: 18.5 г, У: 35.0 г",
+      "inventory": {
+        "1": {
+          "price": 1250,
+          "oldPrice": null,
+          "stock": 36
+        },
+        "2": {
+          "price": 1250,
+          "oldPrice": null,
+          "stock": 41
+        },
+        "3": {
+          "price": 1250,
+          "oldPrice": null,
+          "stock": 31
+        },
+        "4": {
+          "price": 1250,
+          "oldPrice": null,
+          "stock": 32
+        },
+        "5": {
+          "price": 1250,
+          "oldPrice": null,
+          "stock": 38
+        },
+        "6": {
+          "price": 1250,
+          "oldPrice": null,
+          "stock": 27
+        }
+      }
+    },
+    {
+      "id": 217,
+      "sku": "2200640",
+      "name": "Пахлава восточная медовая с грецким орехом (весовая)",
+      "category": "confectionery",
+      "image": "https://images.unsplash.com/photo-1519676867240-f03562e64548?auto=format&fit=crop&w=700&q=80",
+      "unitType": "weighted",
+      "isOwnProduction": true,
+      "defaultStepGrams": 500,
+      "allowedSteps": [
+        100,
+        500,
+        1000
+      ],
+      "avgPieceNote": "Восточные сладости собственного производства • Ручная работа",
+      "kcal": "415 ккал / 100 г • Б: 7.8 г, Ж: 22.4 г, У: 46.5 г",
+      "inventory": {
+        "1": {
+          "price": 3490,
+          "oldPrice": 3890,
+          "stock": 9
+        },
+        "2": {
+          "price": 3490,
+          "oldPrice": 3890,
+          "stock": 10.3
+        },
+        "3": {
+          "price": 3490,
+          "oldPrice": 3890,
+          "stock": 7.6
+        },
+        "4": {
+          "price": 3490,
+          "oldPrice": 3890,
+          "stock": 8.1
+        },
+        "5": {
+          "price": 3490,
+          "oldPrice": 3890,
+          "stock": 9.5
+        },
+        "6": {
+          "price": 3490,
+          "oldPrice": 3890,
+          "stock": 6.8
+        }
+      }
+    },
+    {
+      "id": 104,
+      "sku": "2200512",
+      "name": "Салат «Цезарь с куриным филе и пармезаном» (Кулинария «Азия»)",
+      "category": "culinary",
+      "image": "https://images.unsplash.com/photo-1550304943-4f24f54ddde9?auto=format&fit=crop&w=700&q=80",
+      "unitType": "weighted",
+      "isOwnProduction": true,
+      "defaultStepGrams": 100,
+      "allowedSteps": [
+        100,
+        500,
+        1000
+      ],
+      "avgPieceNote": "Готовим небольшими партиями в течение дня • Запеченная грудка, черри и фирменный соус",
+      "kcal": "195 ккал / 100 г • Б: 11.4 г, Ж: 12.0 г, У: 9.8 г",
+      "inventory": {
+        "1": {
+          "price": 2990,
+          "oldPrice": 3400,
+          "stock": 9.5
+        },
+        "2": {
+          "price": 2990,
+          "oldPrice": 3400,
+          "stock": 10.9
+        },
+        "3": {
+          "price": 2990,
+          "oldPrice": 3400,
+          "stock": 8.1
+        },
+        "4": {
+          "price": 2990,
+          "oldPrice": 3400,
+          "stock": 8.6
+        },
+        "5": {
+          "price": 2990,
+          "oldPrice": 3400,
+          "stock": 10
+        },
+        "6": {
+          "price": 2990,
+          "oldPrice": 3400,
+          "stock": 7.1
+        }
+      }
+    },
+    {
+      "id": 218,
+      "sku": "2200519",
+      "name": "Салат «Сельдь под шубой» домашний слоеный (Кулинария «Азия»)",
+      "category": "culinary",
+      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=700&q=80",
+      "unitType": "weighted",
+      "isOwnProduction": true,
+      "defaultStepGrams": 500,
+      "allowedSteps": [
+        100,
+        500,
+        1000
+      ],
+      "avgPieceNote": "Филе слабосоленой сельди и отварные фермерские овощи • Хит продаж",
+      "kcal": "185 ккал / 100 г • Б: 5.8 г, Ж: 13.5 г, У: 10.2 г",
+      "inventory": {
+        "1": {
+          "price": 2190,
+          "oldPrice": 2490,
+          "stock": 12.5
+        },
+        "2": {
+          "price": 2190,
+          "oldPrice": 2490,
+          "stock": 14.4
+        },
+        "3": {
+          "price": 2190,
+          "oldPrice": 2490,
+          "stock": 10.6
+        },
+        "4": {
+          "price": 2190,
+          "oldPrice": 2490,
+          "stock": 11.3
+        },
+        "5": {
+          "price": 2190,
+          "oldPrice": 2490,
+          "stock": 13.1
+        },
+        "6": {
+          "price": 2190,
+          "oldPrice": 2490,
+          "stock": 9.4
+        }
+      }
+    },
+    {
+      "id": 219,
+      "sku": "2200530",
+      "name": "Котлеты домашние говяжьи запеченные (Горячая кулинария «Азия»)",
+      "category": "culinary",
+      "image": "https://images.unsplash.com/photo-1529042410759-befb1204b468?auto=format&fit=crop&w=700&q=80",
+      "unitType": "weighted",
+      "isOwnProduction": true,
+      "defaultStepGrams": 500,
+      "allowedSteps": [
+        100,
+        500,
+        1000
+      ],
+      "avgPieceNote": "Ужин готов за 5 минут! Из охлажденной фермерской говядины без сои",
+      "kcal": "245 ккал / 100 г • Б: 16.5 г, Ж: 16.0 г, У: 8.5 г",
+      "inventory": {
+        "1": {
+          "price": 3590,
+          "oldPrice": null,
+          "stock": 8.5
+        },
+        "2": {
+          "price": 3590,
+          "oldPrice": null,
+          "stock": 9.8
+        },
+        "3": {
+          "price": 3590,
+          "oldPrice": null,
+          "stock": 7.2
+        },
+        "4": {
+          "price": 3590,
+          "oldPrice": null,
+          "stock": 7.7
+        },
+        "5": {
+          "price": 3590,
+          "oldPrice": null,
+          "stock": 8.9
+        },
+        "6": {
+          "price": 3590,
+          "oldPrice": null,
+          "stock": 6.4
+        }
+      }
+    },
+    {
+      "id": 220,
+      "sku": "2200544",
+      "name": "Филе судака запеченное под сырно-томатной шапочкой (весовое)",
+      "category": "culinary",
+      "image": "https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?auto=format&fit=crop&w=700&q=80",
+      "unitType": "weighted",
+      "isOwnProduction": true,
+      "isNovelty": true,
+      "defaultStepGrams": 500,
+      "allowedSteps": [
+        100,
+        500,
+        1000
+      ],
+      "avgPieceNote": "Новинка кулинарного цеха «Азия» • Нежное филе без костей",
+      "kcal": "172 ккал / 100 г • Б: 18.2 г, Ж: 9.4 г, У: 3.5 г",
+      "inventory": {
+        "1": {
+          "price": 4490,
+          "oldPrice": 4990,
+          "stock": 6.5
+        },
+        "2": {
+          "price": 4490,
+          "oldPrice": 4990,
+          "stock": 7.5
+        },
+        "3": {
+          "price": 4490,
+          "oldPrice": 4990,
+          "stock": 5.5
+        },
+        "4": {
+          "price": 4490,
+          "oldPrice": 4990,
+          "stock": 5.9
+        },
+        "5": {
+          "price": 4490,
+          "oldPrice": 4990,
+          "stock": 6.8
+        },
+        "6": {
+          "price": 4490,
+          "oldPrice": 4990,
+          "stock": 4.9
+        }
+      }
+    },
+    {
+      "id": 221,
+      "sku": "2200560",
+      "name": "Блинчики домашние кружевные с фермерским творогом (весовые)",
+      "category": "culinary",
+      "image": "https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?auto=format&fit=crop&w=700&q=80",
+      "unitType": "weighted",
+      "isOwnProduction": true,
+      "defaultStepGrams": 500,
+      "allowedSteps": [
+        100,
+        500,
+        1000
+      ],
+      "avgPieceNote": "Готовые завтраки из кулинарии «Азия» • Остается только разогреть",
+      "kcal": "220 ккал / 100 г • Б: 8.9 г, Ж: 7.5 г, У: 29.0 г",
+      "inventory": {
+        "1": {
+          "price": 2390,
+          "oldPrice": 2690,
+          "stock": 11
+        },
+        "2": {
+          "price": 2390,
+          "oldPrice": 2690,
+          "stock": 12.6
+        },
+        "3": {
+          "price": 2390,
+          "oldPrice": 2690,
+          "stock": 9.3
+        },
+        "4": {
+          "price": 2390,
+          "oldPrice": 2690,
+          "stock": 9.9
+        },
+        "5": {
+          "price": 2390,
+          "oldPrice": 2690,
+          "stock": 11.6
+        },
+        "6": {
+          "price": 2390,
+          "oldPrice": 2690,
+          "stock": 8.3
+        }
+      }
+    },
+    {
+      "id": 222,
+      "sku": "2200575",
+      "name": "Плов праздничный по-ташкентски с говядиной и нутом (весовой)",
+      "category": "culinary",
+      "image": "https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format&fit=crop&w=700&q=80",
+      "unitType": "weighted",
+      "isOwnProduction": true,
+      "defaultStepGrams": 500,
+      "allowedSteps": [
+        100,
+        500,
+        1000
+      ],
+      "avgPieceNote": "Горячее второе блюдо • Рассыпчатый рис Лазер и сочная мякоть говядины",
+      "kcal": "238 ккал / 100 г • Б: 10.2 г, Ж: 11.8 г, У: 24.5 г",
+      "inventory": {
+        "1": {
+          "price": 2590,
+          "oldPrice": null,
+          "stock": 14
+        },
+        "2": {
+          "price": 2590,
+          "oldPrice": null,
+          "stock": 16.1
+        },
+        "3": {
+          "price": 2590,
+          "oldPrice": null,
+          "stock": 11.9
+        },
+        "4": {
+          "price": 2590,
+          "oldPrice": null,
+          "stock": 12.6
+        },
+        "5": {
+          "price": 2590,
+          "oldPrice": null,
+          "stock": 14.7
+        },
+        "6": {
+          "price": 2590,
+          "oldPrice": null,
+          "stock": 10.5
+        }
+      }
+    },
+    {
+      "id": 205,
+      "sku": "2200740",
+      "name": "Пельмени домашние ручной лепки из отборной говядины (весовые)",
+      "category": "semifinished",
+      "image": "https://images.unsplash.com/photo-1541696432-82c6da8ce7bf?auto=format&fit=crop&w=700&q=80",
+      "unitType": "weighted",
+      "isOwnProduction": true,
+      "defaultStepGrams": 500,
+      "allowedSteps": [
+        500,
+        1000
+      ],
+      "avgPieceNote": "Тонкое эластичное тесто из костанайской муки и 100% фермерская говядина",
+      "kcal": "275 ккал / 100 г • Б: 12.8 г, Ж: 13.5 г, У: 25.4 г",
+      "inventory": {
+        "1": {
+          "price": 2690,
+          "oldPrice": 2990,
+          "stock": 26
+        },
+        "2": {
+          "price": 2690,
+          "oldPrice": 2990,
+          "stock": 29.9
+        },
+        "3": {
+          "price": 2690,
+          "oldPrice": 2990,
+          "stock": 22.1
+        },
+        "4": {
+          "price": 2690,
+          "oldPrice": 2990,
+          "stock": 23.4
+        },
+        "5": {
+          "price": 2690,
+          "oldPrice": 2990,
+          "stock": 27.3
+        },
+        "6": {
+          "price": 2690,
+          "oldPrice": 2990,
+          "stock": 19.5
+        }
+      }
+    },
+    {
+      "id": 223,
+      "sku": "2200748",
+      "name": "Манты ручной лепки с рубленой говядиной и сладкой тыквой (весовые)",
+      "category": "semifinished",
+      "image": "https://images.unsplash.com/photo-1496116218417-1a781b1c416c?auto=format&fit=crop&w=700&q=80",
+      "unitType": "weighted",
+      "isOwnProduction": true,
+      "defaultStepGrams": 500,
+      "allowedSteps": [
+        500,
+        1000
+      ],
+      "avgPieceNote": "Сочная рубленая начинка • Шоковая заморозка, отдельный термопакет",
+      "kcal": "248 ккал / 100 г • Б: 11.2 г, Ж: 12.0 г, У: 23.8 г",
+      "inventory": {
+        "1": {
+          "price": 2890,
+          "oldPrice": 3250,
+          "stock": 20
+        },
+        "2": {
+          "price": 2890,
+          "oldPrice": 3250,
+          "stock": 23
+        },
+        "3": {
+          "price": 2890,
+          "oldPrice": 3250,
+          "stock": 17
+        },
+        "4": {
+          "price": 2890,
+          "oldPrice": 3250,
+          "stock": 18
+        },
+        "5": {
+          "price": 2890,
+          "oldPrice": 3250,
+          "stock": 21
+        },
+        "6": {
+          "price": 2890,
+          "oldPrice": 3250,
+          "stock": 15
+        }
+      }
+    },
+    {
+      "id": 224,
+      "sku": "2200755",
+      "name": "Вареники домашние с картофелем и золотистым жареным луком (весовые)",
+      "category": "semifinished",
+      "image": "https://images.unsplash.com/photo-1589302168068-964664d93dc0?auto=format&fit=crop&w=700&q=80",
+      "unitType": "weighted",
+      "isOwnProduction": true,
+      "defaultStepGrams": 500,
+      "allowedSteps": [
+        500,
+        1000
+      ],
+      "avgPieceNote": "Ручная лепка цеха полуфабрикатов «Азия»",
+      "kcal": "210 ккал / 100 г • Б: 5.4 г, Ж: 6.2 г, У: 33.5 г",
+      "inventory": {
+        "1": {
+          "price": 1590,
+          "oldPrice": 1850,
+          "stock": 22
+        },
+        "2": {
+          "price": 1590,
+          "oldPrice": 1850,
+          "stock": 25.3
+        },
+        "3": {
+          "price": 1590,
+          "oldPrice": 1850,
+          "stock": 18.7
+        },
+        "4": {
+          "price": 1590,
+          "oldPrice": 1850,
+          "stock": 19.8
+        },
+        "5": {
+          "price": 1590,
+          "oldPrice": 1850,
+          "stock": 23.1
+        },
+        "6": {
+          "price": 1590,
+          "oldPrice": 1850,
+          "stock": 16.5
+        }
+      }
+    },
+    {
+      "id": 225,
+      "sku": "4870760",
+      "name": "Тесто слоеное дрожжевое охлажденное «Пекарня Азия», уп. 500 г",
+      "category": "semifinished",
+      "image": "https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=700&q=80",
+      "unitType": "piece",
+      "isOwnProduction": true,
+      "avgPieceNote": "Фирменное тесто нашей пекарни для быстрой домашней выпечки",
+      "kcal": "338 ккал / 100 г • Б: 7.1 г, Ж: 17.5 г, У: 38.0 г",
+      "inventory": {
+        "1": {
+          "price": 620,
+          "oldPrice": null,
+          "stock": 45
+        },
+        "2": {
+          "price": 620,
+          "oldPrice": null,
+          "stock": 52
+        },
+        "3": {
+          "price": 620,
+          "oldPrice": null,
+          "stock": 38
+        },
+        "4": {
+          "price": 620,
+          "oldPrice": null,
+          "stock": 41
+        },
+        "5": {
+          "price": 620,
+          "oldPrice": null,
+          "stock": 47
+        },
+        "6": {
+          "price": 620,
+          "oldPrice": null,
+          "stock": 34
+        }
+      }
+    },
+    {
+      "id": 101,
+      "sku": "2200145",
+      "name": "Яблоки Апорт Казахстан отборные крупные (весовые)",
+      "category": "fruits_veg",
+      "image": "https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?auto=format&fit=crop&w=700&q=80",
+      "unitType": "weighted",
+      "isOwnProduction": false,
+      "defaultStepGrams": 500,
+      "allowedSteps": [
+        100,
+        500,
+        1000
+      ],
+      "avgPieceNote": "1 плод ≈ 180–220 г • Ароматные сладкие яблоки, ручной отбор сборщиком",
+      "kcal": "47 ккал / 100 г • Б: 0.4 г, Ж: 0.4 г, У: 9.8 г",
+      "featured": true,
+      "inventory": {
+        "1": {
+          "price": 890,
+          "oldPrice": 1090,
+          "stock": 64.5
+        },
+        "2": {
+          "price": 890,
+          "oldPrice": 1090,
+          "stock": 74.2
+        },
+        "3": {
+          "price": 890,
+          "oldPrice": 1090,
+          "stock": 54.8
+        },
+        "4": {
+          "price": 890,
+          "oldPrice": 1090,
+          "stock": 58.1
+        },
+        "5": {
+          "price": 890,
+          "oldPrice": 1090,
+          "stock": 67.7
+        },
+        "6": {
+          "price": 890,
+          "oldPrice": 1090,
+          "stock": 48.4
+        }
+      }
+    },
+    {
+      "id": 226,
+      "sku": "2200160",
+      "name": "Томаты розовые тепличные сладкие на ветке (весовые)",
+      "category": "fruits_veg",
+      "image": "https://images.unsplash.com/photo-1592924357228-91a4daadcfea?auto=format&fit=crop&w=700&q=80",
+      "unitType": "weighted",
+      "isOwnProduction": false,
+      "defaultStepGrams": 500,
+      "allowedSteps": [
+        100,
+        500,
+        1000
+      ],
+      "avgPieceNote": "Мясистые салатные томаты • Бережная упаковка сверху пакета",
+      "kcal": "20 ккал / 100 г • Б: 0.9 г, Ж: 0.2 г, У: 3.9 г",
+      "inventory": {
+        "1": {
+          "price": 1290,
+          "oldPrice": 1550,
+          "stock": 38
+        },
+        "2": {
+          "price": 1290,
+          "oldPrice": 1550,
+          "stock": 43.7
+        },
+        "3": {
+          "price": 1290,
+          "oldPrice": 1550,
+          "stock": 32.3
+        },
+        "4": {
+          "price": 1290,
+          "oldPrice": 1550,
+          "stock": 34.2
+        },
+        "5": {
+          "price": 1290,
+          "oldPrice": 1550,
+          "stock": 39.9
+        },
+        "6": {
+          "price": 1290,
+          "oldPrice": 1550,
+          "stock": 28.5
+        }
+      }
+    },
+    {
+      "id": 227,
+      "sku": "2200175",
+      "name": "Картофель костанайский отборный крупный (СЗПТ, весовой)",
+      "category": "fruits_veg",
+      "image": "https://images.unsplash.com/photo-1518977676601-b53f82aba655?auto=format&fit=crop&w=700&q=80",
+      "unitType": "weighted",
+      "isOwnProduction": false,
+      "isSzpt": true,
+      "defaultStepGrams": 1000,
+      "allowedSteps": [
+        500,
+        1000
+      ],
+      "avgPieceNote": "Фермерские хозяйства Костанайской области • Социально значимый продукт",
+      "kcal": "77 ккал / 100 г • Б: 2.0 г, Ж: 0.4 г, У: 16.3 г",
+      "inventory": {
+        "1": {
+          "price": 210,
+          "oldPrice": 260,
+          "stock": 180
+        },
+        "2": {
+          "price": 210,
+          "oldPrice": 260,
+          "stock": 207
+        },
+        "3": {
+          "price": 210,
+          "oldPrice": 260,
+          "stock": 153
+        },
+        "4": {
+          "price": 210,
+          "oldPrice": 260,
+          "stock": 162
+        },
+        "5": {
+          "price": 210,
+          "oldPrice": 260,
+          "stock": 189
+        },
+        "6": {
+          "price": 210,
+          "oldPrice": 260,
+          "stock": 135
+        }
+      }
+    },
+    {
+      "id": 228,
+      "sku": "2200188",
+      "name": "Бананы Эквадор спелые отборные (весовые)",
+      "category": "fruits_veg",
+      "image": "https://images.unsplash.com/photo-1571771894821-ce9b6c11b08e?auto=format&fit=crop&w=700&q=80",
+      "unitType": "weighted",
+      "isOwnProduction": false,
+      "defaultStepGrams": 500,
+      "allowedSteps": [
+        100,
+        500,
+        1000
+      ],
+      "avgPieceNote": "Связка 4–5 шт ≈ 800–1000 г",
+      "kcal": "89 ккал / 100 г • Б: 1.5 г, Ж: 0.5 г, У: 21.0 г",
+      "inventory": {
+        "1": {
+          "price": 950,
+          "oldPrice": 1120,
+          "stock": 54
+        },
+        "2": {
+          "price": 950,
+          "oldPrice": 1120,
+          "stock": 62.1
+        },
+        "3": {
+          "price": 950,
+          "oldPrice": 1120,
+          "stock": 45.9
+        },
+        "4": {
+          "price": 950,
+          "oldPrice": 1120,
+          "stock": 48.6
+        },
+        "5": {
+          "price": 950,
+          "oldPrice": 1120,
+          "stock": 56.7
+        },
+        "6": {
+          "price": 950,
+          "oldPrice": 1120,
+          "stock": 40.5
+        }
+      }
+    },
+    {
+      "id": 206,
+      "sku": "4870330",
+      "name": "Яйцо куриное С1 (10 шт) — Социально значимый товар (АО «СПК «Тобол»)",
+      "category": "dairy_eggs",
+      "image": "https://images.unsplash.com/photo-1582722872445-44dc5f7e3c8f?auto=format&fit=crop&w=700&q=80",
+      "unitType": "piece",
+      "isOwnProduction": false,
+      "isSzpt": true,
+      "avgPieceNote": "Социально ответственная цена в партнерстве с АО «СПК «Тобол» г. Костанай",
+      "kcal": "157 ккал / 100 г • Б: 12.7 г, Ж: 11.5 г, У: 0.7 г",
+      "inventory": {
+        "1": {
+          "price": 450,
+          "oldPrice": 540,
+          "stock": 180
+        },
+        "2": {
+          "price": 450,
+          "oldPrice": 540,
+          "stock": 207
+        },
+        "3": {
+          "price": 450,
+          "oldPrice": 540,
+          "stock": 153
+        },
+        "4": {
+          "price": 450,
+          "oldPrice": 540,
+          "stock": 162
+        },
+        "5": {
+          "price": 450,
+          "oldPrice": 540,
+          "stock": 189
+        },
+        "6": {
+          "price": 450,
+          "oldPrice": 540,
+          "stock": 135
+        }
+      }
+    },
+    {
+      "id": 103,
+      "sku": "4870012",
+      "name": "Молоко «ДЕП» 3.2% пастеризованное (г. Костанай), 900 мл",
+      "category": "dairy_eggs",
+      "image": "https://images.unsplash.com/photo-1563636619-e9143da7973b?auto=format&fit=crop&w=700&q=80",
+      "unitType": "piece",
+      "isOwnProduction": false,
+      "avgPieceNote": "Местный производитель: ТОО «ДЕП», г. Костанай • Утренняя поставка",
+      "kcal": "60 ккал / 100 г • Б: 2.9 г, Ж: 3.2 г, У: 4.7 г",
+      "inventory": {
+        "1": {
+          "price": 545,
+          "oldPrice": 620,
+          "stock": 140
+        },
+        "2": {
+          "price": 545,
+          "oldPrice": 620,
+          "stock": 161
+        },
+        "3": {
+          "price": 545,
+          "oldPrice": 620,
+          "stock": 119
+        },
+        "4": {
+          "price": 545,
+          "oldPrice": 620,
+          "stock": 126
+        },
+        "5": {
+          "price": 545,
+          "oldPrice": 620,
+          "stock": 147
+        },
+        "6": {
+          "price": 545,
+          "oldPrice": 620,
+          "stock": 105
+        }
+      }
+    },
+    {
+      "id": 229,
+      "sku": "4870025",
+      "name": "Сметана «ДЕП» 20% густая натуральная (г. Костанай), стакан 400 г",
+      "category": "dairy_eggs",
+      "image": "https://images.unsplash.com/photo-1550583724-b2692b85b150?auto=format&fit=crop&w=700&q=80",
+      "unitType": "piece",
+      "isOwnProduction": false,
+      "avgPieceNote": "Натуральные костанайские сливки и закваска • Сборка с контролем даты",
+      "kcal": "204 ккал / 100 г • Б: 2.5 г, Ж: 20.0 г, У: 3.4 г",
+      "inventory": {
+        "1": {
+          "price": 720,
+          "oldPrice": 810,
+          "stock": 85
+        },
+        "2": {
+          "price": 720,
+          "oldPrice": 810,
+          "stock": 98
+        },
+        "3": {
+          "price": 720,
+          "oldPrice": 810,
+          "stock": 72
+        },
+        "4": {
+          "price": 720,
+          "oldPrice": 810,
+          "stock": 77
+        },
+        "5": {
+          "price": 720,
+          "oldPrice": 810,
+          "stock": 89
+        },
+        "6": {
+          "price": 720,
+          "oldPrice": 810,
+          "stock": 64
+        }
+      }
+    },
+    {
+      "id": 230,
+      "sku": "2200350",
+      "name": "Сыр «Российский» сливочный полутвердый 50% (весовой)",
+      "category": "dairy_eggs",
+      "image": "https://images.unsplash.com/photo-1486297678162-eb2a19b0a32d?auto=format&fit=crop&w=700&q=80",
+      "unitType": "weighted",
+      "isOwnProduction": false,
+      "defaultStepGrams": 100,
+      "allowedSteps": [
+        100,
+        500,
+        1000
+      ],
+      "avgPieceNote": "Нарезка/фасовка от 100 г • Нежный сливочный вкус",
+      "kcal": "364 ккал / 100 г • Б: 23.2 г, Ж: 29.5 г, У: 0.0 г",
+      "inventory": {
+        "1": {
+          "price": 4690,
+          "oldPrice": 5200,
+          "stock": 15
+        },
+        "2": {
+          "price": 4690,
+          "oldPrice": 5200,
+          "stock": 17.3
+        },
+        "3": {
+          "price": 4690,
+          "oldPrice": 5200,
+          "stock": 12.8
+        },
+        "4": {
+          "price": 4690,
+          "oldPrice": 5200,
+          "stock": 13.5
+        },
+        "5": {
+          "price": 4690,
+          "oldPrice": 5200,
+          "stock": 15.8
+        },
+        "6": {
+          "price": 4690,
+          "oldPrice": 5200,
+          "stock": 11.3
+        }
+      }
+    },
+    {
+      "id": 231,
+      "sku": "4870040",
+      "name": "Творог рассыпчатый 5% фермерский (Костанай), 350 г (СЗПТ)",
+      "category": "dairy_eggs",
+      "image": "https://images.unsplash.com/photo-1559561853-08451507cbe7?auto=format&fit=crop&w=700&q=80",
+      "unitType": "piece",
+      "isOwnProduction": false,
+      "isSzpt": true,
+      "avgPieceNote": "Социально значимый молочный продукт • Высокое содержание кальция",
+      "kcal": "121 ккал / 100 г • Б: 17.2 г, Ж: 5.0 г, У: 1.8 г",
+      "inventory": {
+        "1": {
+          "price": 640,
+          "oldPrice": 730,
+          "stock": 68
+        },
+        "2": {
+          "price": 640,
+          "oldPrice": 730,
+          "stock": 78
+        },
+        "3": {
+          "price": 640,
+          "oldPrice": 730,
+          "stock": 58
+        },
+        "4": {
+          "price": 640,
+          "oldPrice": 730,
+          "stock": 61
+        },
+        "5": {
+          "price": 640,
+          "oldPrice": 730,
+          "stock": 71
+        },
+        "6": {
+          "price": 640,
+          "oldPrice": 730,
+          "stock": 51
+        }
+      }
+    },
+    {
+      "id": 102,
+      "sku": "2200289",
+      "name": "Мякоть говядины охлажденная фермерская (Костанайская обл., весовая)",
+      "category": "meat_gastronomy",
+      "image": "https://images.unsplash.com/photo-1603048297172-c92544798d5a?auto=format&fit=crop&w=700&q=80",
+      "unitType": "weighted",
+      "isOwnProduction": false,
+      "defaultStepGrams": 500,
+      "allowedSteps": [
+        100,
+        500,
+        1000
+      ],
+      "avgPieceNote": "Охлажденный отруб без кости • Упаковка отдельно от готовых продуктов",
+      "kcal": "187 ккал / 100 г • Б: 18.9 г, Ж: 12.4 г, У: 0.0 г",
+      "inventory": {
+        "1": {
+          "price": 3890,
+          "oldPrice": 4250,
+          "stock": 21
+        },
+        "2": {
+          "price": 3890,
+          "oldPrice": 4250,
+          "stock": 24.1
+        },
+        "3": {
+          "price": 3890,
+          "oldPrice": 4250,
+          "stock": 17.8
+        },
+        "4": {
+          "price": 3890,
+          "oldPrice": 4250,
+          "stock": 18.9
+        },
+        "5": {
+          "price": 3890,
+          "oldPrice": 4250,
+          "stock": 22.1
+        },
+        "6": {
+          "price": 3890,
+          "oldPrice": 4250,
+          "stock": 15.8
+        }
+      }
+    },
+    {
+      "id": 232,
+      "sku": "2200295",
+      "name": "Филе цыпленка-бройлера охлажденное на подложке (весовое)",
+      "category": "meat_gastronomy",
+      "image": "https://images.unsplash.com/photo-1604503468506-a8da13d82791?auto=format&fit=crop&w=700&q=80",
+      "unitType": "weighted",
+      "isOwnProduction": false,
+      "defaultStepGrams": 500,
+      "allowedSteps": [
+        500,
+        1000
+      ],
+      "avgPieceNote": "Диетическое охлажденное куриное филе • Ежедневная поставка",
+      "kcal": "113 ккал / 100 г • Б: 23.6 г, Ж: 1.9 г, У: 0.4 г",
+      "inventory": {
+        "1": {
+          "price": 2490,
+          "oldPrice": 2790,
+          "stock": 28.5
+        },
+        "2": {
+          "price": 2490,
+          "oldPrice": 2790,
+          "stock": 32.8
+        },
+        "3": {
+          "price": 2490,
+          "oldPrice": 2790,
+          "stock": 24.2
+        },
+        "4": {
+          "price": 2490,
+          "oldPrice": 2790,
+          "stock": 25.7
+        },
+        "5": {
+          "price": 2490,
+          "oldPrice": 2790,
+          "stock": 29.9
+        },
+        "6": {
+          "price": 2490,
+          "oldPrice": 2790,
+          "stock": 21.4
+        }
+      }
+    },
+    {
+      "id": 233,
+      "sku": "2200310",
+      "name": "Казы деликатесный конский варено-копченый (весовой)",
+      "category": "meat_gastronomy",
+      "image": "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=700&q=80",
+      "unitType": "weighted",
+      "isOwnProduction": false,
+      "defaultStepGrams": 500,
+      "allowedSteps": [
+        100,
+        500,
+        1000
+      ],
+      "avgPieceNote": "Национальный мясной деликатес к праздничному дастархану",
+      "kcal": "385 ккал / 100 г • Б: 19.5 г, Ж: 34.0 г, У: 0.0 г",
+      "inventory": {
+        "1": {
+          "price": 6490,
+          "oldPrice": 6990,
+          "stock": 9.5
+        },
+        "2": {
+          "price": 6490,
+          "oldPrice": 6990,
+          "stock": 10.9
+        },
+        "3": {
+          "price": 6490,
+          "oldPrice": 6990,
+          "stock": 8.1
+        },
+        "4": {
+          "price": 6490,
+          "oldPrice": 6990,
+          "stock": 8.6
+        },
+        "5": {
+          "price": 6490,
+          "oldPrice": 6990,
+          "stock": 10
+        },
+        "6": {
+          "price": 6490,
+          "oldPrice": 6990,
+          "stock": 7.1
+        }
+      }
+    },
+    {
+      "id": 106,
+      "sku": "4870098",
+      "name": "Мука пшеничная «Корона» высший сорт (г. Костанай), пакет 2 кг",
+      "category": "grocery_szpt",
+      "image": "https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?auto=format&fit=crop&w=700&q=80",
+      "unitType": "piece",
+      "isOwnProduction": false,
+      "isSzpt": true,
+      "avgPieceNote": "Знаменитая костанайская мука для идеальной выпечки",
+      "kcal": "334 ккал / 100 г • Б: 10.3 г, Ж: 1.1 г, У: 70.6 г",
+      "inventory": {
+        "1": {
+          "price": 790,
+          "oldPrice": 920,
+          "stock": 95
+        },
+        "2": {
+          "price": 790,
+          "oldPrice": 920,
+          "stock": 109
+        },
+        "3": {
+          "price": 790,
+          "oldPrice": 920,
+          "stock": 81
+        },
+        "4": {
+          "price": 790,
+          "oldPrice": 920,
+          "stock": 86
+        },
+        "5": {
+          "price": 790,
+          "oldPrice": 920,
+          "stock": 100
+        },
+        "6": {
+          "price": 790,
+          "oldPrice": 920,
+          "stock": 71
+        }
+      }
+    },
+    {
+      "id": 234,
+      "sku": "4870105",
+      "name": "Масло подсолнечное рафинированное высшего сорта, 1 л (СЗПТ)",
+      "category": "grocery_szpt",
+      "image": "https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?auto=format&fit=crop&w=700&q=80",
+      "unitType": "piece",
+      "isOwnProduction": false,
+      "isSzpt": true,
+      "avgPieceNote": "Социально значимый товар первой необходимости",
+      "kcal": "899 ккал / 100 г • Б: 0.0 г, Ж: 99.9 г, У: 0.0 г",
+      "inventory": {
+        "1": {
+          "price": 740,
+          "oldPrice": 860,
+          "stock": 110
+        },
+        "2": {
+          "price": 740,
+          "oldPrice": 860,
+          "stock": 126
+        },
+        "3": {
+          "price": 740,
+          "oldPrice": 860,
+          "stock": 94
+        },
+        "4": {
+          "price": 740,
+          "oldPrice": 860,
+          "stock": 99
+        },
+        "5": {
+          "price": 740,
+          "oldPrice": 860,
+          "stock": 116
+        },
+        "6": {
+          "price": 740,
+          "oldPrice": 860,
+          "stock": 83
+        }
+      }
+    },
+    {
+      "id": 235,
+      "sku": "4870118",
+      "name": "Макаронные изделия «Султан» из твердых сортов пшеницы, 400 г",
+      "category": "grocery_szpt",
+      "image": "https://images.unsplash.com/photo-1551462147-ff29053bfc14?auto=format&fit=crop&w=700&q=80",
+      "unitType": "piece",
+      "isOwnProduction": false,
+      "avgPieceNote": "Казахстанская твердая пшеница дурум",
+      "kcal": "344 ккал / 100 г • Б: 10.4 г, Ж: 1.1 г, У: 71.5 г",
+      "inventory": {
+        "1": {
+          "price": 365,
+          "oldPrice": 420,
+          "stock": 130
+        },
+        "2": {
+          "price": 365,
+          "oldPrice": 420,
+          "stock": 150
+        },
+        "3": {
+          "price": 365,
+          "oldPrice": 420,
+          "stock": 111
+        },
+        "4": {
+          "price": 365,
+          "oldPrice": 420,
+          "stock": 117
+        },
+        "5": {
+          "price": 365,
+          "oldPrice": 420,
+          "stock": 137
+        },
+        "6": {
+          "price": 365,
+          "oldPrice": 420,
+          "stock": 98
+        }
+      }
+    },
+    {
+      "id": 236,
+      "sku": "4870155",
+      "name": "Чай черный кенийский гранулированный крепкий, пачка 250 г",
+      "category": "grocery_szpt",
+      "image": "https://images.unsplash.com/photo-1576092768241-dec231879fc3?auto=format&fit=crop&w=700&q=80",
+      "unitType": "piece",
+      "isOwnProduction": false,
+      "avgPieceNote": "Насыщенный настой для традиционного чаепития со сдобой «Азия»",
+      "kcal": "3 ккал / 100 мл",
+      "inventory": {
+        "1": {
+          "price": 1390,
+          "oldPrice": 1650,
+          "stock": 75
+        },
+        "2": {
+          "price": 1390,
+          "oldPrice": 1650,
+          "stock": 86
+        },
+        "3": {
+          "price": 1390,
+          "oldPrice": 1650,
+          "stock": 64
+        },
+        "4": {
+          "price": 1390,
+          "oldPrice": 1650,
+          "stock": 68
+        },
+        "5": {
+          "price": 1390,
+          "oldPrice": 1650,
+          "stock": 79
+        },
+        "6": {
+          "price": 1390,
+          "oldPrice": 1650,
+          "stock": 56
+        }
+      }
+    },
+    {
+      "id": 207,
+      "sku": "4870815",
+      "name": "Морс клюквенный натуральный (Собственный цех «Азия»), 1 л",
+      "category": "drinks",
+      "image": "https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=700&q=80",
+      "unitType": "piece",
+      "isOwnProduction": true,
+      "avgPieceNote": "Сварен в кулинарном цехе «Азия» из натуральной клюквы без консервантов",
+      "kcal": "42 ккал / 100 мл • Витамин C",
+      "inventory": {
+        "1": {
+          "price": 690,
+          "oldPrice": 790,
+          "stock": 42
+        },
+        "2": {
+          "price": 690,
+          "oldPrice": 790,
+          "stock": 48
+        },
+        "3": {
+          "price": 690,
+          "oldPrice": 790,
+          "stock": 36
+        },
+        "4": {
+          "price": 690,
+          "oldPrice": 790,
+          "stock": 38
+        },
+        "5": {
+          "price": 690,
+          "oldPrice": 790,
+          "stock": 44
+        },
+        "6": {
+          "price": 690,
+          "oldPrice": 790,
+          "stock": 32
+        }
+      }
+    },
+    {
+      "id": 237,
+      "sku": "4870822",
+      "name": "Компот домашний из сухофруктов и кураги («Азия»), бутылка 1 л",
+      "category": "drinks",
+      "image": "https://images.unsplash.com/photo-1544145945-f90425340c7e?auto=format&fit=crop&w=700&q=80",
+      "unitType": "piece",
+      "isOwnProduction": true,
+      "avgPieceNote": "Натуральный домашний напиток собственного производства",
+      "kcal": "54 ккал / 100 мл",
+      "inventory": {
+        "1": {
+          "price": 650,
+          "oldPrice": null,
+          "stock": 38
+        },
+        "2": {
+          "price": 650,
+          "oldPrice": null,
+          "stock": 44
+        },
+        "3": {
+          "price": 650,
+          "oldPrice": null,
+          "stock": 32
+        },
+        "4": {
+          "price": 650,
+          "oldPrice": null,
+          "stock": 34
+        },
+        "5": {
+          "price": 650,
+          "oldPrice": null,
+          "stock": 40
+        },
+        "6": {
+          "price": 650,
+          "oldPrice": null,
+          "stock": 29
+        }
+      }
+    },
+    {
+      "id": 238,
+      "sku": "4870850",
+      "name": "Вода минеральная лечебно-столовая «Сарыагаш» газированная, 1.5 л",
+      "category": "drinks",
+      "image": "https://images.unsplash.com/photo-1548839140-29a749e1cf4d?auto=format&fit=crop&w=700&q=80",
+      "unitType": "piece",
+      "isOwnProduction": false,
+      "avgPieceNote": "Природная минеральная вода Казахстана",
+      "kcal": "0 ккал / 100 мл",
+      "inventory": {
+        "1": {
+          "price": 295,
+          "oldPrice": 340,
+          "stock": 160
+        },
+        "2": {
+          "price": 295,
+          "oldPrice": 340,
+          "stock": 184
+        },
+        "3": {
+          "price": 295,
+          "oldPrice": 340,
+          "stock": 136
+        },
+        "4": {
+          "price": 295,
+          "oldPrice": 340,
+          "stock": 144
+        },
+        "5": {
+          "price": 295,
+          "oldPrice": 340,
+          "stock": 168
+        },
+        "6": {
+          "price": 295,
+          "oldPrice": 340,
+          "stock": 120
+        }
+      }
+    },
+    {
+      "id": 208,
+      "sku": "4870990",
+      "name": "Набор праздничных свечей для торта + открытка «С Днем Рождения!»",
+      "category": "home_holiday",
+      "image": "https://images.unsplash.com/photo-1513151233558-d860c5398176?auto=format&fit=crop&w=700&q=80",
+      "unitType": "piece",
+      "isOwnProduction": false,
+      "avgPieceNote": "Товары для праздника • Добавьте к заказу фирменного торта «Азия»",
+      "kcal": "Праздничная атрибутика",
+      "inventory": {
+        "1": {
+          "price": 650,
+          "oldPrice": null,
+          "stock": 55
+        },
+        "2": {
+          "price": 650,
+          "oldPrice": null,
+          "stock": 63
+        },
+        "3": {
+          "price": 650,
+          "oldPrice": null,
+          "stock": 47
+        },
+        "4": {
+          "price": 650,
+          "oldPrice": null,
+          "stock": 50
+        },
+        "5": {
+          "price": 650,
+          "oldPrice": null,
+          "stock": 58
+        },
+        "6": {
+          "price": 650,
+          "oldPrice": null,
+          "stock": 41
+        }
+      }
+    },
+    {
+      "id": 239,
+      "sku": "4870994",
+      "name": "Гель для стирки гипоаллергенный концентрат, 1.5 л (40 стирок)",
+      "category": "home_holiday",
+      "image": "https://images.unsplash.com/photo-1583947215259-38e31be8751f?auto=format&fit=crop&w=700&q=80",
+      "unitType": "piece",
+      "isOwnProduction": false,
+      "avgPieceNote": "Бытовая химия • Упаковывается строго отдельно от пищевых продуктов",
+      "kcal": "Непищевой товар",
+      "inventory": {
+        "1": {
+          "price": 2990,
+          "oldPrice": 3590,
+          "stock": 28
+        },
+        "2": {
+          "price": 2990,
+          "oldPrice": 3590,
+          "stock": 32
+        },
+        "3": {
+          "price": 2990,
+          "oldPrice": 3590,
+          "stock": 24
+        },
+        "4": {
+          "price": 2990,
+          "oldPrice": 3590,
+          "stock": 25
+        },
+        "5": {
+          "price": 2990,
+          "oldPrice": 3590,
+          "stock": 29
+        },
+        "6": {
+          "price": 2990,
+          "oldPrice": 3590,
+          "stock": 21
+        }
+      }
+    },
+    {
+      "id": 240,
+      "sku": "4870998",
+      "name": "Салфетки бумажные сервировочные праздничные трехслойные, уп. 40 шт",
+      "category": "home_holiday",
+      "image": "https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=700&q=80",
+      "unitType": "piece",
+      "isOwnProduction": false,
+      "avgPieceNote": "Для сервировки праздничного стола",
+      "kcal": "Товары для дома",
+      "inventory": {
+        "1": {
+          "price": 490,
+          "oldPrice": 580,
+          "stock": 75
+        },
+        "2": {
+          "price": 490,
+          "oldPrice": 580,
+          "stock": 86
+        },
+        "3": {
+          "price": 490,
+          "oldPrice": 580,
+          "stock": 64
+        },
+        "4": {
+          "price": 490,
+          "oldPrice": 580,
+          "stock": 68
+        },
+        "5": {
+          "price": 490,
+          "oldPrice": 580,
+          "stock": 79
+        },
+        "6": {
+          "price": 490,
+          "oldPrice": 580,
+          "stock": 56
+        }
+      }
+    },
+    {
+      "id": 301,
+      "sku": "4870108",
+      "name": "Багет французский хрустящий с чесночным маслом и зеленью (Пекарня «Азия»), 250 г",
+      "category": "bakery",
+      "image": "https://images.unsplash.com/photo-1549931319-a545dcf3bc73?auto=format&fit=crop&w=700&q=80",
+      "unitType": "piece",
+      "isOwnProduction": true,
+      "avgPieceNote": "Собственная пекарня «Азия» • Выпекается каждые 3 часа в подовой печи",
+      "kcal": "278 ккал / 100 г • Б: 8.1 г, Ж: 4.5 г, У: 51.2 г",
+      "inventory": {
+        "1": {
+          "price": 310,
+          "oldPrice": 360,
+          "stock": 64
+        },
+        "2": {
+          "price": 310,
+          "oldPrice": 360,
+          "stock": 74
+        },
+        "3": {
+          "price": 310,
+          "oldPrice": 360,
+          "stock": 54
+        },
+        "4": {
+          "price": 310,
+          "oldPrice": 360,
+          "stock": 58
+        },
+        "5": {
+          "price": 310,
+          "oldPrice": 360,
+          "stock": 67
+        },
+        "6": {
+          "price": 310,
+          "oldPrice": 360,
+          "stock": 48
+        }
+      }
+    },
+    {
+      "id": 302,
+      "sku": "4870109",
+      "name": "Лепёшка тандырная горячая с кунжутом (Пекарня «Азия»), 300 г",
+      "category": "bakery",
+      "image": "https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=700&q=80",
+      "unitType": "piece",
+      "isOwnProduction": true,
+      "avgPieceNote": "Собственная пекарня «Азия» • Пышная восточная лепёшка прямо из печи",
+      "kcal": "265 ккал / 100 г • Б: 7.9 г, Ж: 2.8 г, У: 52.0 г",
+      "inventory": {
+        "1": {
+          "price": 220,
+          "oldPrice": null,
+          "stock": 85
+        },
+        "2": {
+          "price": 220,
+          "oldPrice": null,
+          "stock": 98
+        },
+        "3": {
+          "price": 220,
+          "oldPrice": null,
+          "stock": 72
+        },
+        "4": {
+          "price": 220,
+          "oldPrice": null,
+          "stock": 77
+        },
+        "5": {
+          "price": 220,
+          "oldPrice": null,
+          "stock": 89
+        },
+        "6": {
+          "price": 220,
+          "oldPrice": null,
+          "stock": 64
+        }
+      }
+    },
+    {
+      "id": 303,
+      "sku": "4870112",
+      "name": "Булочка с корицей и сливочным крем-чизом «Синнабон» (Пекарня «Азия»), 160 г",
+      "category": "bakery",
+      "image": "https://images.unsplash.com/photo-1509365465985-25d11c17e812?auto=format&fit=crop&w=700&q=80",
+      "unitType": "piece",
+      "isOwnProduction": true,
+      "isNovelty": true,
+      "avgPieceNote": "Собственная пекарня «Азия» • Ароматная сдоба с цейлонской корицей и нежной помадкой",
+      "kcal": "360 ккал / 100 г • Б: 6.5 г, Ж: 14.0 г, У: 52.0 г",
+      "inventory": {
+        "1": {
+          "price": 490,
+          "oldPrice": 560,
+          "stock": 48
+        },
+        "2": {
+          "price": 490,
+          "oldPrice": 560,
+          "stock": 55
+        },
+        "3": {
+          "price": 490,
+          "oldPrice": 560,
+          "stock": 41
+        },
+        "4": {
+          "price": 490,
+          "oldPrice": 560,
+          "stock": 43
+        },
+        "5": {
+          "price": 490,
+          "oldPrice": 560,
+          "stock": 50
+        },
+        "6": {
+          "price": 490,
+          "oldPrice": 560,
+          "stock": 36
+        }
+      }
+    },
+    {
+      "id": 304,
+      "sku": "4870115",
+      "name": "Самса слоёная печёная с рубленой говядиной и луком (Пекарня «Азия»), 150 г",
+      "category": "bakery",
+      "image": "https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=700&q=80",
+      "unitType": "piece",
+      "isOwnProduction": true,
+      "avgPieceNote": "Горячая выпечка «Азия» • Сочная начинка из охлажденной говядины",
+      "kcal": "312 ккал / 100 г • Б: 11.4 г, Ж: 16.5 г, У: 29.0 г",
+      "inventory": {
+        "1": {
+          "price": 380,
+          "oldPrice": null,
+          "stock": 72
+        },
+        "2": {
+          "price": 380,
+          "oldPrice": null,
+          "stock": 83
+        },
+        "3": {
+          "price": 380,
+          "oldPrice": null,
+          "stock": 61
+        },
+        "4": {
+          "price": 380,
+          "oldPrice": null,
+          "stock": 65
+        },
+        "5": {
+          "price": 380,
+          "oldPrice": null,
+          "stock": 76
+        },
+        "6": {
+          "price": 380,
+          "oldPrice": null,
+          "stock": 54
+        }
+      }
+    },
+    {
+      "id": 305,
+      "sku": "4870117",
+      "name": "Хачапури по-мегрельски с двойным сыром сулугуни (Пекарня «Азия»), 350 г",
+      "category": "bakery",
+      "image": "https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=700&q=80",
+      "unitType": "piece",
+      "isOwnProduction": true,
+      "avgPieceNote": "Собственная пекарня «Азия» • Румяная сырная корочка",
+      "kcal": "318 ккал / 100 г • Б: 13.5 г, Ж: 15.2 г, У: 31.0 г",
+      "inventory": {
+        "1": {
+          "price": 1190,
+          "oldPrice": 1350,
+          "stock": 35
+        },
+        "2": {
+          "price": 1190,
+          "oldPrice": 1350,
+          "stock": 40
+        },
+        "3": {
+          "price": 1190,
+          "oldPrice": 1350,
+          "stock": 30
+        },
+        "4": {
+          "price": 1190,
+          "oldPrice": 1350,
+          "stock": 32
+        },
+        "5": {
+          "price": 1190,
+          "oldPrice": 1350,
+          "stock": 37
+        },
+        "6": {
+          "price": 1190,
+          "oldPrice": 1350,
+          "stock": 26
+        }
+      }
+    },
+    {
+      "id": 306,
+      "sku": "4870210",
+      "name": "Торт «Молочная девочка» со взбитыми сливками и клубникой (Цех «Азия»), 1 кг",
+      "category": "confectionery",
+      "image": "https://images.unsplash.com/photo-1565958011703-44f9829ba187?auto=format&fit=crop&w=700&q=80",
+      "unitType": "piece",
+      "isOwnProduction": true,
+      "isNovelty": true,
+      "avgPieceNote": "Кондитерский цех «Азия» • Тонкие коржи на сгущенном молоке и нежный сливочный крем",
+      "kcal": "345 ккал / 100 г • Б: 5.8 г, Ж: 16.4 г, У: 44.0 г",
+      "inventory": {
+        "1": {
+          "price": 4950,
+          "oldPrice": 5400,
+          "stock": 18
+        },
+        "2": {
+          "price": 4950,
+          "oldPrice": 5400,
+          "stock": 21
+        },
+        "3": {
+          "price": 4950,
+          "oldPrice": 5400,
+          "stock": 15
+        },
+        "4": {
+          "price": 4950,
+          "oldPrice": 5400,
+          "stock": 16
+        },
+        "5": {
+          "price": 4950,
+          "oldPrice": 5400,
+          "stock": 19
+        },
+        "6": {
+          "price": 4950,
+          "oldPrice": 5400,
+          "stock": 14
+        }
+      }
+    },
+    {
+      "id": 307,
+      "sku": "4870212",
+      "name": "Торт «Прага» классический шоколадный с абрикосовой прослойкой (Цех «Азия»), 900 г",
+      "category": "confectionery",
+      "image": "https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=700&q=80",
+      "unitType": "piece",
+      "isOwnProduction": true,
+      "avgPieceNote": "Кондитерский цех «Азия» • Насыщенный шоколадный бисквит и помадка на какао",
+      "kcal": "390 ккал / 100 г • Б: 5.4 г, Ж: 21.0 г, У: 45.2 г",
+      "inventory": {
+        "1": {
+          "price": 4390,
+          "oldPrice": null,
+          "stock": 22
+        },
+        "2": {
+          "price": 4390,
+          "oldPrice": null,
+          "stock": 25
+        },
+        "3": {
+          "price": 4390,
+          "oldPrice": null,
+          "stock": 19
+        },
+        "4": {
+          "price": 4390,
+          "oldPrice": null,
+          "stock": 20
+        },
+        "5": {
+          "price": 4390,
+          "oldPrice": null,
+          "stock": 23
+        },
+        "6": {
+          "price": 4390,
+          "oldPrice": null,
+          "stock": 17
+        }
+      }
+    },
+    {
+      "id": 308,
+      "sku": "4870215",
+      "name": "Набор заварных эклеров со сливочным и шоколадным кремом (Цех «Азия»), уп. 5 шт",
+      "category": "confectionery",
+      "image": "https://images.unsplash.com/photo-1551024709-8f23befc6f87?auto=format&fit=crop&w=700&q=80",
+      "unitType": "piece",
+      "isOwnProduction": true,
+      "avgPieceNote": "Кондитерский цех «Азия» • Воздушное заварное тесто и натуральный крем",
+      "kcal": "330 ккал / 100 г • Б: 6.2 г, Ж: 18.5 г, У: 35.0 г",
+      "inventory": {
+        "1": {
+          "price": 1590,
+          "oldPrice": 1790,
+          "stock": 38
+        },
+        "2": {
+          "price": 1590,
+          "oldPrice": 1790,
+          "stock": 44
+        },
+        "3": {
+          "price": 1590,
+          "oldPrice": 1790,
+          "stock": 32
+        },
+        "4": {
+          "price": 1590,
+          "oldPrice": 1790,
+          "stock": 34
+        },
+        "5": {
+          "price": 1590,
+          "oldPrice": 1790,
+          "stock": 40
+        },
+        "6": {
+          "price": 1590,
+          "oldPrice": 1790,
+          "stock": 29
+        }
+      }
+    },
+    {
+      "id": 309,
+      "sku": "4870218",
+      "name": "Чизкейк «Нью-Йорк» классический на песочной основе (Цех «Азия»), 800 г",
+      "category": "confectionery",
+      "image": "https://images.unsplash.com/photo-1533134242443-d4fd215305ad?auto=format&fit=crop&w=700&q=80",
+      "unitType": "piece",
+      "isOwnProduction": true,
+      "avgPieceNote": "Кондитерский цех «Азия» • Изготовлен из натурального творожного сыра",
+      "kcal": "350 ккал / 100 г • Б: 7.1 г, Ж: 22.0 г, У: 31.0 г",
+      "inventory": {
+        "1": {
+          "price": 4690,
+          "oldPrice": 5100,
+          "stock": 14
+        },
+        "2": {
+          "price": 4690,
+          "oldPrice": 5100,
+          "stock": 16
+        },
+        "3": {
+          "price": 4690,
+          "oldPrice": 5100,
+          "stock": 12
+        },
+        "4": {
+          "price": 4690,
+          "oldPrice": 5100,
+          "stock": 13
+        },
+        "5": {
+          "price": 4690,
+          "oldPrice": 5100,
+          "stock": 15
+        },
+        "6": {
+          "price": 4690,
+          "oldPrice": 5100,
+          "stock": 11
+        }
+      }
+    },
+    {
+      "id": 310,
+      "sku": "2200530",
+      "name": "Салат «Оливье домашний» с говядиной и зеленым горошком (Кулинария «Азия», весовой)",
+      "category": "culinary",
+      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=700&q=80",
+      "unitType": "weighted",
+      "isOwnProduction": true,
+      "defaultStepGrams": 500,
+      "allowedSteps": [
+        100,
+        500,
+        1000
+      ],
+      "avgPieceNote": "Домашняя кулинария «Азия» • Готовим небольшими партиями каждые 4 часа",
+      "kcal": "198 ккал / 100 г • Б: 6.9 г, Ж: 14.2 г, У: 9.8 г",
+      "inventory": {
+        "1": {
+          "price": 2490,
+          "oldPrice": 2750,
+          "stock": 19.5
+        },
+        "2": {
+          "price": 2490,
+          "oldPrice": 2750,
+          "stock": 22.4
+        },
+        "3": {
+          "price": 2490,
+          "oldPrice": 2750,
+          "stock": 16.6
+        },
+        "4": {
+          "price": 2490,
+          "oldPrice": 2750,
+          "stock": 17.6
+        },
+        "5": {
+          "price": 2490,
+          "oldPrice": 2750,
+          "stock": 20.5
+        },
+        "6": {
+          "price": 2490,
+          "oldPrice": 2750,
+          "stock": 14.6
+        }
+      }
+    },
+    {
+      "id": 311,
+      "sku": "2200532",
+      "name": "Салат «Греческий» со свежими томатами, маслинами и сыром фета (Кулинария «Азия»)",
+      "category": "culinary",
+      "image": "https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=700&q=80",
+      "unitType": "weighted",
+      "isOwnProduction": true,
+      "defaultStepGrams": 500,
+      "allowedSteps": [
+        100,
+        500,
+        1000
+      ],
+      "avgPieceNote": "Домашняя кулинария «Азия» • Легкий овощной салат с заправкой на оливковом масле",
+      "kcal": "135 ккал / 100 г • Б: 4.5 г, Ж: 10.2 г, У: 5.8 г",
+      "inventory": {
+        "1": {
+          "price": 2890,
+          "oldPrice": null,
+          "stock": 14
+        },
+        "2": {
+          "price": 2890,
+          "oldPrice": null,
+          "stock": 16.1
+        },
+        "3": {
+          "price": 2890,
+          "oldPrice": null,
+          "stock": 11.9
+        },
+        "4": {
+          "price": 2890,
+          "oldPrice": null,
+          "stock": 12.6
+        },
+        "5": {
+          "price": 2890,
+          "oldPrice": null,
+          "stock": 14.7
+        },
+        "6": {
+          "price": 2890,
+          "oldPrice": null,
+          "stock": 10.5
+        }
+      }
+    },
+    {
+      "id": 312,
+      "sku": "2200535",
+      "name": "Плов ташкентский рассыпчатый с отборной говядиной и нутом (Кулинария «Азия»)",
+      "category": "culinary",
+      "image": "https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=700&q=80",
+      "unitType": "weighted",
+      "isOwnProduction": true,
+      "defaultStepGrams": 500,
+      "allowedSteps": [
+        100,
+        500,
+        1000
+      ],
+      "avgPieceNote": "Горячий цех «Азия» • Ароматный плов с желтой морковью и зирой",
+      "kcal": "245 ккал / 100 г • Б: 10.8 г, Ж: 11.5 г, У: 25.0 г",
+      "inventory": {
+        "1": {
+          "price": 2790,
+          "oldPrice": 3100,
+          "stock": 24
+        },
+        "2": {
+          "price": 2790,
+          "oldPrice": 3100,
+          "stock": 27.6
+        },
+        "3": {
+          "price": 2790,
+          "oldPrice": 3100,
+          "stock": 20.4
+        },
+        "4": {
+          "price": 2790,
+          "oldPrice": 3100,
+          "stock": 21.6
+        },
+        "5": {
+          "price": 2790,
+          "oldPrice": 3100,
+          "stock": 25.2
+        },
+        "6": {
+          "price": 2790,
+          "oldPrice": 3100,
+          "stock": 18
+        }
+      }
+    },
+    {
+      "id": 313,
+      "sku": "2200538",
+      "name": "Блинчики домашние фаршированные творогом и изюмом (Кулинария «Азия», весовые)",
+      "category": "culinary",
+      "image": "https://images.unsplash.com/photo-1519676867240-f03562e64548?auto=format&fit=crop&w=700&q=80",
+      "unitType": "weighted",
+      "isOwnProduction": true,
+      "defaultStepGrams": 500,
+      "allowedSteps": [
+        100,
+        500,
+        1000
+      ],
+      "avgPieceNote": "Домашняя кулинария «Азия» • Тонкие ажурные блинчики со сладким творогом",
+      "kcal": "228 ккал / 100 г • Б: 9.2 г, Ж: 7.4 г, У: 31.0 г",
+      "inventory": {
+        "1": {
+          "price": 2350,
+          "oldPrice": null,
+          "stock": 18
+        },
+        "2": {
+          "price": 2350,
+          "oldPrice": null,
+          "stock": 20.7
+        },
+        "3": {
+          "price": 2350,
+          "oldPrice": null,
+          "stock": 15.3
+        },
+        "4": {
+          "price": 2350,
+          "oldPrice": null,
+          "stock": 16.2
+        },
+        "5": {
+          "price": 2350,
+          "oldPrice": null,
+          "stock": 18.9
+        },
+        "6": {
+          "price": 2350,
+          "oldPrice": null,
+          "stock": 13.5
+        }
+      }
+    },
+    {
+      "id": 314,
+      "sku": "4870310",
+      "name": "Вареники домашние ручной лепки с картофелем и жареным луком (Цех «Азия»), 800 г",
+      "category": "semifinished",
+      "image": "https://images.unsplash.com/photo-1541696432-82c6da8ce7bf?auto=format&fit=crop&w=700&q=80",
+      "unitType": "piece",
+      "isOwnProduction": true,
+      "avgPieceNote": "Полуфабрикаты «Азия» • Тонкое эластичное тесто и пюре из костанайского картофеля",
+      "kcal": "210 ккал / 100 г • Б: 5.5 г, Ж: 4.8 г, У: 36.2 г",
+      "inventory": {
+        "1": {
+          "price": 1290,
+          "oldPrice": 1450,
+          "stock": 52
+        },
+        "2": {
+          "price": 1290,
+          "oldPrice": 1450,
+          "stock": 60
+        },
+        "3": {
+          "price": 1290,
+          "oldPrice": 1450,
+          "stock": 44
+        },
+        "4": {
+          "price": 1290,
+          "oldPrice": 1450,
+          "stock": 47
+        },
+        "5": {
+          "price": 1290,
+          "oldPrice": 1450,
+          "stock": 55
+        },
+        "6": {
+          "price": 1290,
+          "oldPrice": 1450,
+          "stock": 39
+        }
+      }
+    },
+    {
+      "id": 315,
+      "sku": "4870312",
+      "name": "Котлеты домашние из рубленой говядины охлажденные (Цех «Азия»), уп. 600 г",
+      "category": "semifinished",
+      "image": "https://images.unsplash.com/photo-1529692236671-f1f6cf9683ba?auto=format&fit=crop&w=700&q=80",
+      "unitType": "piece",
+      "isOwnProduction": true,
+      "avgPieceNote": "Полуфабрикаты «Азия» • Без сои и консервантов, готовы к жарке или запеканию",
+      "kcal": "252 ккал / 100 г • Б: 16.5 г, Ж: 18.0 г, У: 6.0 г",
+      "inventory": {
+        "1": {
+          "price": 2150,
+          "oldPrice": null,
+          "stock": 36
+        },
+        "2": {
+          "price": 2150,
+          "oldPrice": null,
+          "stock": 41
+        },
+        "3": {
+          "price": 2150,
+          "oldPrice": null,
+          "stock": 31
+        },
+        "4": {
+          "price": 2150,
+          "oldPrice": null,
+          "stock": 32
+        },
+        "5": {
+          "price": 2150,
+          "oldPrice": null,
+          "stock": 38
+        },
+        "6": {
+          "price": 2150,
+          "oldPrice": null,
+          "stock": 27
+        }
+      }
+    },
+    {
+      "id": 316,
+      "sku": "4870315",
+      "name": "Голубцы домашние в капустном листе с говядиной и рисом (Цех «Азия»), 800 г",
+      "category": "semifinished",
+      "image": "https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=700&q=80",
+      "unitType": "piece",
+      "isOwnProduction": true,
+      "avgPieceNote": "Полуфабрикаты «Азия» • Ручная скрутка, сочная мясная начинка",
+      "kcal": "185 ккал / 100 г • Б: 11.2 г, Ж: 10.5 г, У: 11.4 г",
+      "inventory": {
+        "1": {
+          "price": 2290,
+          "oldPrice": 2550,
+          "stock": 29
+        },
+        "2": {
+          "price": 2290,
+          "oldPrice": 2550,
+          "stock": 33
+        },
+        "3": {
+          "price": 2290,
+          "oldPrice": 2550,
+          "stock": 25
+        },
+        "4": {
+          "price": 2290,
+          "oldPrice": 2550,
+          "stock": 26
+        },
+        "5": {
+          "price": 2290,
+          "oldPrice": 2550,
+          "stock": 30
+        },
+        "6": {
+          "price": 2290,
+          "oldPrice": 2550,
+          "stock": 22
+        }
+      }
+    },
+    {
+      "id": 317,
+      "sku": "2200155",
+      "name": "Бананы спелые отборные Эквадор (весовые)",
+      "category": "fruits_veg",
+      "image": "https://images.unsplash.com/photo-1571771894821-ce9b6c11b08e?auto=format&fit=crop&w=700&q=80",
+      "unitType": "weighted",
+      "isOwnProduction": false,
+      "defaultStepGrams": 1000,
+      "allowedSteps": [
+        500,
+        1000
+      ],
+      "avgPieceNote": "1 связка ≈ 1.0–1.3 кг • Ручной отбор спелых плодов без потемнений",
+      "kcal": "89 ккал / 100 г • Б: 1.1 г, Ж: 0.3 г, У: 22.8 г",
+      "inventory": {
+        "1": {
+          "price": 990,
+          "oldPrice": 1120,
+          "stock": 95
+        },
+        "2": {
+          "price": 990,
+          "oldPrice": 1120,
+          "stock": 109.2
+        },
+        "3": {
+          "price": 990,
+          "oldPrice": 1120,
+          "stock": 80.8
+        },
+        "4": {
+          "price": 990,
+          "oldPrice": 1120,
+          "stock": 85.5
+        },
+        "5": {
+          "price": 990,
+          "oldPrice": 1120,
+          "stock": 99.8
+        },
+        "6": {
+          "price": 990,
+          "oldPrice": 1120,
+          "stock": 71.3
+        }
+      }
+    },
+    {
+      "id": 318,
+      "sku": "2200158",
+      "name": "Мандарины сладкие клементины без косточек (весовые)",
+      "category": "fruits_veg",
+      "image": "https://images.unsplash.com/photo-1547514701-42782101795e?auto=format&fit=crop&w=700&q=80",
+      "unitType": "weighted",
+      "isOwnProduction": false,
+      "defaultStepGrams": 1000,
+      "allowedSteps": [
+        500,
+        1000
+      ],
+      "avgPieceNote": "Тонкая кожура, сочная сладкая мякоть",
+      "kcal": "53 ккал / 100 г • Б: 0.8 г, Ж: 0.3 г, У: 13.3 г",
+      "inventory": {
+        "1": {
+          "price": 1290,
+          "oldPrice": 1490,
+          "stock": 74
+        },
+        "2": {
+          "price": 1290,
+          "oldPrice": 1490,
+          "stock": 85.1
+        },
+        "3": {
+          "price": 1290,
+          "oldPrice": 1490,
+          "stock": 62.9
+        },
+        "4": {
+          "price": 1290,
+          "oldPrice": 1490,
+          "stock": 66.6
+        },
+        "5": {
+          "price": 1290,
+          "oldPrice": 1490,
+          "stock": 77.7
+        },
+        "6": {
+          "price": 1290,
+          "oldPrice": 1490,
+          "stock": 55.5
+        }
+      }
+    },
+    {
+      "id": 319,
+      "sku": "2200160",
+      "name": "Морковь местная мытая отборная Костанай (СЗПТ, весовая)",
+      "category": "fruits_veg",
+      "image": "https://images.unsplash.com/photo-1598170845058-32b9d6a5da37?auto=format&fit=crop&w=700&q=80",
+      "unitType": "weighted",
+      "isOwnProduction": false,
+      "isSzpt": true,
+      "defaultStepGrams": 1000,
+      "allowedSteps": [
+        500,
+        1000
+      ],
+      "avgPieceNote": "Социально значимый продовольственный товар (СЗПТ) • Фермерские хозяйства Костанайской обл.",
+      "kcal": "41 ккал / 100 г • Б: 0.9 г, Ж: 0.2 г, У: 9.6 г",
+      "inventory": {
+        "1": {
+          "price": 195,
+          "oldPrice": null,
+          "stock": 240
+        },
+        "2": {
+          "price": 195,
+          "oldPrice": null,
+          "stock": 276
+        },
+        "3": {
+          "price": 195,
+          "oldPrice": null,
+          "stock": 204
+        },
+        "4": {
+          "price": 195,
+          "oldPrice": null,
+          "stock": 216
+        },
+        "5": {
+          "price": 195,
+          "oldPrice": null,
+          "stock": 252
+        },
+        "6": {
+          "price": 195,
+          "oldPrice": null,
+          "stock": 180
+        }
+      }
+    },
+    {
+      "id": 320,
+      "sku": "2200162",
+      "name": "Лук репчатый золотистый сухой (СЗПТ, весовой)",
+      "category": "fruits_veg",
+      "image": "https://images.unsplash.com/photo-1508747703725-719777637510?auto=format&fit=crop&w=700&q=80",
+      "unitType": "weighted",
+      "isOwnProduction": false,
+      "isSzpt": true,
+      "defaultStepGrams": 1000,
+      "allowedSteps": [
+        500,
+        1000
+      ],
+      "avgPieceNote": "Социально значимый продовольственный товар (СЗПТ)",
+      "kcal": "40 ккал / 100 г • Б: 1.1 г, Ж: 0.1 г, У: 9.3 г",
+      "inventory": {
+        "1": {
+          "price": 165,
+          "oldPrice": null,
+          "stock": 280
+        },
+        "2": {
+          "price": 165,
+          "oldPrice": null,
+          "stock": 322
+        },
+        "3": {
+          "price": 165,
+          "oldPrice": null,
+          "stock": 238
+        },
+        "4": {
+          "price": 165,
+          "oldPrice": null,
+          "stock": 252
+        },
+        "5": {
+          "price": 165,
+          "oldPrice": null,
+          "stock": 294
+        },
+        "6": {
+          "price": 165,
+          "oldPrice": null,
+          "stock": 210
+        }
+      }
+    },
+    {
+      "id": 321,
+      "sku": "2200165",
+      "name": "Капуста белокочанная свежая молодая (СЗПТ, весовая)",
+      "category": "fruits_veg",
+      "image": "https://images.unsplash.com/photo-1594282486552-05b4d80fbb9f?auto=format&fit=crop&w=700&q=80",
+      "unitType": "weighted",
+      "isOwnProduction": false,
+      "isSzpt": true,
+      "defaultStepGrams": 1000,
+      "allowedSteps": [
+        1000
+      ],
+      "avgPieceNote": "1 кочан ≈ 1.4–2.0 кг • Социально значимый товар (СЗПТ)",
+      "kcal": "27 ккал / 100 г • Б: 1.8 г, Ж: 0.1 г, У: 4.7 г",
+      "inventory": {
+        "1": {
+          "price": 180,
+          "oldPrice": null,
+          "stock": 190
+        },
+        "2": {
+          "price": 180,
+          "oldPrice": null,
+          "stock": 218.5
+        },
+        "3": {
+          "price": 180,
+          "oldPrice": null,
+          "stock": 161.5
+        },
+        "4": {
+          "price": 180,
+          "oldPrice": null,
+          "stock": 171
+        },
+        "5": {
+          "price": 180,
+          "oldPrice": null,
+          "stock": 199.5
+        },
+        "6": {
+          "price": 180,
+          "oldPrice": null,
+          "stock": 142.5
+        }
+      }
+    },
+    {
+      "id": 322,
+      "sku": "4870170",
+      "name": "Набор свежей зелени к столу: укроп, петрушка, зеленый лук, 150 г",
+      "category": "fruits_veg",
+      "image": "https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=700&q=80",
+      "unitType": "piece",
+      "isOwnProduction": false,
+      "avgPieceNote": "Свежая мытая зелень в охлажденной упаковке",
+      "kcal": "36 ккал / 100 г • Б: 2.6 г, Ж: 0.4 г, У: 5.5 г",
+      "inventory": {
+        "1": {
+          "price": 420,
+          "oldPrice": 480,
+          "stock": 65
+        },
+        "2": {
+          "price": 420,
+          "oldPrice": 480,
+          "stock": 75
+        },
+        "3": {
+          "price": 420,
+          "oldPrice": 480,
+          "stock": 55
+        },
+        "4": {
+          "price": 420,
+          "oldPrice": 480,
+          "stock": 59
+        },
+        "5": {
+          "price": 420,
+          "oldPrice": 480,
+          "stock": 68
+        },
+        "6": {
+          "price": 420,
+          "oldPrice": 480,
+          "stock": 49
+        }
+      }
+    },
+    {
+      "id": 323,
+      "sku": "4870515",
+      "name": "Кефир «ДЕП» (г. Костанай) 2.5% натуральный, Фин-Пак 1 л (СЗПТ)",
+      "category": "dairy_eggs",
+      "image": "https://images.unsplash.com/photo-1550583724-b2692b85b150?auto=format&fit=crop&w=700&q=80",
+      "unitType": "piece",
+      "isOwnProduction": false,
+      "isSzpt": true,
+      "avgPieceNote": "Костанайский молочный завод «ДЕП» • Ежедневная утренняя поставка",
+      "kcal": "53 ккал / 100 г • Б: 2.8 г, Ж: 2.5 г, У: 4.0 г",
+      "inventory": {
+        "1": {
+          "price": 410,
+          "oldPrice": null,
+          "stock": 140
+        },
+        "2": {
+          "price": 410,
+          "oldPrice": null,
+          "stock": 161
+        },
+        "3": {
+          "price": 410,
+          "oldPrice": null,
+          "stock": 119
+        },
+        "4": {
+          "price": 410,
+          "oldPrice": null,
+          "stock": 126
+        },
+        "5": {
+          "price": 410,
+          "oldPrice": null,
+          "stock": 147
+        },
+        "6": {
+          "price": 410,
+          "oldPrice": null,
+          "stock": 105
+        }
+      }
+    },
+    {
+      "id": 324,
+      "sku": "4870518",
+      "name": "Творог «ДЕП» (г. Костанай) 5% рассыпчатый натуральный, 400 г (СЗПТ)",
+      "category": "dairy_eggs",
+      "image": "https://images.unsplash.com/photo-1589881133595-a3c085cb731d?auto=format&fit=crop&w=700&q=80",
+      "unitType": "piece",
+      "isOwnProduction": false,
+      "isSzpt": true,
+      "avgPieceNote": "Костанайский молочный бренд «ДЕП» • Богат кальцием и белком",
+      "kcal": "121 ккал / 100 г • Б: 17.2 г, Ж: 5.0 г, У: 1.8 г",
+      "inventory": {
+        "1": {
+          "price": 740,
+          "oldPrice": 820,
+          "stock": 88
+        },
+        "2": {
+          "price": 740,
+          "oldPrice": 820,
+          "stock": 101
+        },
+        "3": {
+          "price": 740,
+          "oldPrice": 820,
+          "stock": 75
+        },
+        "4": {
+          "price": 740,
+          "oldPrice": 820,
+          "stock": 79
+        },
+        "5": {
+          "price": 740,
+          "oldPrice": 820,
+          "stock": 92
+        },
+        "6": {
+          "price": 740,
+          "oldPrice": 820,
+          "stock": 66
+        }
+      }
+    },
+    {
+      "id": 325,
+      "sku": "4870520",
+      "name": "Молоко ультрапастеризованное «Новый День» (Милх, г. Костанай) 3.2%, 1 л",
+      "category": "dairy_eggs",
+      "image": "https://images.unsplash.com/photo-1563636619-e9143da7973b?auto=format&fit=crop&w=700&q=80",
+      "unitType": "piece",
+      "isOwnProduction": false,
+      "avgPieceNote": "Производство ТОО «Милх» (г. Костанай) • Идеально для кофе и каш",
+      "kcal": "60 ккал / 100 мл • Б: 3.0 г, Ж: 3.2 г, У: 4.7 г",
+      "inventory": {
+        "1": {
+          "price": 580,
+          "oldPrice": 650,
+          "stock": 120
+        },
+        "2": {
+          "price": 580,
+          "oldPrice": 650,
+          "stock": 138
+        },
+        "3": {
+          "price": 580,
+          "oldPrice": 650,
+          "stock": 102
+        },
+        "4": {
+          "price": 580,
+          "oldPrice": 650,
+          "stock": 108
+        },
+        "5": {
+          "price": 580,
+          "oldPrice": 650,
+          "stock": 126
+        },
+        "6": {
+          "price": 580,
+          "oldPrice": 650,
+          "stock": 90
+        }
+      }
+    },
+    {
+      "id": 326,
+      "sku": "2200580",
+      "name": "Сыр полутвердый «Гауда» сливочный 45% (весовой)",
+      "category": "dairy_eggs",
+      "image": "https://images.unsplash.com/photo-1486297678162-eb2a19b0a32d?auto=format&fit=crop&w=700&q=80",
+      "unitType": "weighted",
+      "isOwnProduction": false,
+      "defaultStepGrams": 500,
+      "allowedSteps": [
+        100,
+        500,
+        1000
+      ],
+      "avgPieceNote": "Нарезка и фасовка в гастрономическом отделе «Азия»",
+      "kcal": "356 ккал / 100 г • Б: 24.9 г, Ж: 27.4 г, У: 0 г",
+      "inventory": {
+        "1": {
+          "price": 4490,
+          "oldPrice": 4990,
+          "stock": 26
+        },
+        "2": {
+          "price": 4490,
+          "oldPrice": 4990,
+          "stock": 29.9
+        },
+        "3": {
+          "price": 4490,
+          "oldPrice": 4990,
+          "stock": 22.1
+        },
+        "4": {
+          "price": 4490,
+          "oldPrice": 4990,
+          "stock": 23.4
+        },
+        "5": {
+          "price": 4490,
+          "oldPrice": 4990,
+          "stock": 27.3
+        },
+        "6": {
+          "price": 4490,
+          "oldPrice": 4990,
+          "stock": 19.5
+        }
+      }
+    },
+    {
+      "id": 327,
+      "sku": "4870525",
+      "name": "Яйцо куриное отборное С1 Костанай (Большая семейная ячейка 30 шт, СЗПТ)",
+      "category": "dairy_eggs",
+      "image": "https://images.unsplash.com/photo-1582722872445-44dc5f7e3c8f?auto=format&fit=crop&w=700&q=80",
+      "unitType": "piece",
+      "isOwnProduction": false,
+      "isSzpt": true,
+      "avgPieceNote": "Выгодная упаковка 30 шт • Жас-Канат / Север-Птица (Костанайская обл.)",
+      "kcal": "157 ккал / 100 г • Б: 12.7 г, Ж: 11.5 г, У: 0.7 г",
+      "inventory": {
+        "1": {
+          "price": 1560,
+          "oldPrice": 1750,
+          "stock": 95
+        },
+        "2": {
+          "price": 1560,
+          "oldPrice": 1750,
+          "stock": 109
+        },
+        "3": {
+          "price": 1560,
+          "oldPrice": 1750,
+          "stock": 81
+        },
+        "4": {
+          "price": 1560,
+          "oldPrice": 1750,
+          "stock": 86
+        },
+        "5": {
+          "price": 1560,
+          "oldPrice": 1750,
+          "stock": 100
+        },
+        "6": {
+          "price": 1560,
+          "oldPrice": 1750,
+          "stock": 71
+        }
+      }
+    },
+    {
+      "id": 328,
+      "sku": "2200620",
+      "name": "Фарш говяжий «Особый» охлажденный (Мясной цех «Азия», весовой)",
+      "category": "meat_gastronomy",
+      "image": "https://images.unsplash.com/photo-1603048297172-c92544798d5a?auto=format&fit=crop&w=700&q=80",
+      "unitType": "weighted",
+      "isOwnProduction": true,
+      "defaultStepGrams": 500,
+      "allowedSteps": [
+        500,
+        1000
+      ],
+      "avgPieceNote": "Собственный мясной цех «Азия» • Из охлажденной фермерской говядины без добавок",
+      "kcal": "215 ккал / 100 г • Б: 18.2 г, Ж: 15.5 г, У: 0 г",
+      "inventory": {
+        "1": {
+          "price": 3290,
+          "oldPrice": 3590,
+          "stock": 32
+        },
+        "2": {
+          "price": 3290,
+          "oldPrice": 3590,
+          "stock": 36.8
+        },
+        "3": {
+          "price": 3290,
+          "oldPrice": 3590,
+          "stock": 27.2
+        },
+        "4": {
+          "price": 3290,
+          "oldPrice": 3590,
+          "stock": 28.8
+        },
+        "5": {
+          "price": 3290,
+          "oldPrice": 3590,
+          "stock": 33.6
+        },
+        "6": {
+          "price": 3290,
+          "oldPrice": 3590,
+          "stock": 24
+        }
+      }
+    },
+    {
+      "id": 329,
+      "sku": "2200625",
+      "name": "Казы конский деликатесный варено-копченый (Нарезка / весовой)",
+      "category": "meat_gastronomy",
+      "image": "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=700&q=80",
+      "unitType": "weighted",
+      "isOwnProduction": false,
+      "defaultStepGrams": 500,
+      "allowedSteps": [
+        100,
+        500,
+        1000
+      ],
+      "avgPieceNote": "Национальный мясной деликатес для праздничного дастархана и бешбармака",
+      "kcal": "385 ккал / 100 г • Б: 19.5 г, Ж: 34.0 г, У: 0 г",
+      "inventory": {
+        "1": {
+          "price": 6490,
+          "oldPrice": 6990,
+          "stock": 15.5
+        },
+        "2": {
+          "price": 6490,
+          "oldPrice": 6990,
+          "stock": 17.8
+        },
+        "3": {
+          "price": 6490,
+          "oldPrice": 6990,
+          "stock": 13.2
+        },
+        "4": {
+          "price": 6490,
+          "oldPrice": 6990,
+          "stock": 14
+        },
+        "5": {
+          "price": 6490,
+          "oldPrice": 6990,
+          "stock": 16.3
+        },
+        "6": {
+          "price": 6490,
+          "oldPrice": 6990,
+          "stock": 11.6
+        }
+      }
+    },
+    {
+      "id": 330,
+      "sku": "4870630",
+      "name": "Колбаса вареная «Докторская» ГОСТ в натуральной оболочке, батон 500 г",
+      "category": "meat_gastronomy",
+      "image": "https://images.unsplash.com/photo-1551024709-8f23befc6f87?auto=format&fit=crop&w=700&q=80",
+      "unitType": "piece",
+      "isOwnProduction": false,
+      "avgPieceNote": "Гастрономический отдел «Азия» • Классический вкус для бутербродов и салатов",
+      "kcal": "257 ккал / 100 г • Б: 12.8 г, Ж: 22.2 г, У: 1.5 г",
+      "inventory": {
+        "1": {
+          "price": 1650,
+          "oldPrice": 1890,
+          "stock": 64
+        },
+        "2": {
+          "price": 1650,
+          "oldPrice": 1890,
+          "stock": 74
+        },
+        "3": {
+          "price": 1650,
+          "oldPrice": 1890,
+          "stock": 54
+        },
+        "4": {
+          "price": 1650,
+          "oldPrice": 1890,
+          "stock": 58
+        },
+        "5": {
+          "price": 1650,
+          "oldPrice": 1890,
+          "stock": 67
+        },
+        "6": {
+          "price": 1650,
+          "oldPrice": 1890,
+          "stock": 48
+        }
+      }
+    },
+    {
+      "id": 331,
+      "sku": "4870635",
+      "name": "Филе форели / семги слабосоленое охлажденное, вакуумная уп. 200 г",
+      "category": "meat_gastronomy",
+      "image": "https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?auto=format&fit=crop&w=700&q=80",
+      "unitType": "piece",
+      "isOwnProduction": false,
+      "avgPieceNote": "Рыбная гастрономия • Отборное филе без костей",
+      "kcal": "202 ккал / 100 г • Б: 21.0 г, Ж: 13.0 г, У: 0 г",
+      "inventory": {
+        "1": {
+          "price": 2490,
+          "oldPrice": 2890,
+          "stock": 38
+        },
+        "2": {
+          "price": 2490,
+          "oldPrice": 2890,
+          "stock": 44
+        },
+        "3": {
+          "price": 2490,
+          "oldPrice": 2890,
+          "stock": 32
+        },
+        "4": {
+          "price": 2490,
+          "oldPrice": 2890,
+          "stock": 34
+        },
+        "5": {
+          "price": 2490,
+          "oldPrice": 2890,
+          "stock": 40
+        },
+        "6": {
+          "price": 2490,
+          "oldPrice": 2890,
+          "stock": 29
+        }
+      }
+    },
+    {
+      "id": 332,
+      "sku": "2200710",
+      "name": "Сахар-песок белый кристаллический весовой (СЗПТ, Стабфонд СПК «Тобол»)",
+      "category": "grocery_szpt",
+      "image": "https://images.unsplash.com/photo-1581441363689-1f3c3c414635?auto=format&fit=crop&w=700&q=80",
+      "unitType": "weighted",
+      "isOwnProduction": false,
+      "isSzpt": true,
+      "defaultStepGrams": 1000,
+      "allowedSteps": [
+        500,
+        1000
+      ],
+      "avgPieceNote": "Социально значимый продовольственный товар (СЗПТ)",
+      "kcal": "398 ккал / 100 г • Б: 0 г, Ж: 0 г, У: 99.7 г",
+      "inventory": {
+        "1": {
+          "price": 430,
+          "oldPrice": null,
+          "stock": 320
+        },
+        "2": {
+          "price": 430,
+          "oldPrice": null,
+          "stock": 368
+        },
+        "3": {
+          "price": 430,
+          "oldPrice": null,
+          "stock": 272
+        },
+        "4": {
+          "price": 430,
+          "oldPrice": null,
+          "stock": 288
+        },
+        "5": {
+          "price": 430,
+          "oldPrice": null,
+          "stock": 336
+        },
+        "6": {
+          "price": 430,
+          "oldPrice": null,
+          "stock": 240
+        }
+      }
+    },
+    {
+      "id": 333,
+      "sku": "2200712",
+      "name": "Рожки весовые «Корона» из твердых сортов пшеницы (г. Костанай, СЗПТ)",
+      "category": "grocery_szpt",
+      "image": "https://images.unsplash.com/photo-1551462147-ff29053bfc14?auto=format&fit=crop&w=700&q=80",
+      "unitType": "weighted",
+      "isOwnProduction": false,
+      "isSzpt": true,
+      "defaultStepGrams": 1000,
+      "allowedSteps": [
+        500,
+        1000
+      ],
+      "avgPieceNote": "Костанайский мелькомбинат • Социально значимый товар (СЗПТ)",
+      "kcal": "344 ккал / 100 г • Б: 10.4 г, Ж: 1.1 г, У: 71.5 г",
+      "inventory": {
+        "1": {
+          "price": 365,
+          "oldPrice": null,
+          "stock": 210
+        },
+        "2": {
+          "price": 365,
+          "oldPrice": null,
+          "stock": 241.5
+        },
+        "3": {
+          "price": 365,
+          "oldPrice": null,
+          "stock": 178.5
+        },
+        "4": {
+          "price": 365,
+          "oldPrice": null,
+          "stock": 189
+        },
+        "5": {
+          "price": 365,
+          "oldPrice": null,
+          "stock": 220.5
+        },
+        "6": {
+          "price": 365,
+          "oldPrice": null,
+          "stock": 157.5
+        }
+      }
+    },
+    {
+      "id": 334,
+      "sku": "4870720",
+      "name": "Соль пищевая поваренная йодированная «Аралтуз» помол №1, 1 кг (СЗПТ)",
+      "category": "grocery_szpt",
+      "image": "https://images.unsplash.com/photo-1518110925495-5fe2fda0442c?auto=format&fit=crop&w=700&q=80",
+      "unitType": "piece",
+      "isOwnProduction": false,
+      "isSzpt": true,
+      "avgPieceNote": "Социально значимый продовольственный товар (СЗПТ)",
+      "kcal": "0 ккал / 100 г",
+      "inventory": {
+        "1": {
+          "price": 115,
+          "oldPrice": null,
+          "stock": 250
+        },
+        "2": {
+          "price": 115,
+          "oldPrice": null,
+          "stock": 288
+        },
+        "3": {
+          "price": 115,
+          "oldPrice": null,
+          "stock": 213
+        },
+        "4": {
+          "price": 115,
+          "oldPrice": null,
+          "stock": 225
+        },
+        "5": {
+          "price": 115,
+          "oldPrice": null,
+          "stock": 263
+        },
+        "6": {
+          "price": 115,
+          "oldPrice": null,
+          "stock": 188
+        }
+      }
+    },
+    {
+      "id": 335,
+      "sku": "4870725",
+      "name": "Овсяные хлопья «Геркулес» Костанай быстрого приготовления, 500 г",
+      "category": "grocery_szpt",
+      "image": "https://images.unsplash.com/photo-1517673132405-a56a62b18caf?auto=format&fit=crop&w=700&q=80",
+      "unitType": "piece",
+      "isOwnProduction": false,
+      "avgPieceNote": "Полезный завтрак из цельного зерна Северного Казахстана",
+      "kcal": "352 ккал / 100 г • Б: 12.5 г, Ж: 6.2 г, У: 61.0 г",
+      "inventory": {
+        "1": {
+          "price": 340,
+          "oldPrice": 390,
+          "stock": 95
+        },
+        "2": {
+          "price": 340,
+          "oldPrice": 390,
+          "stock": 109
+        },
+        "3": {
+          "price": 340,
+          "oldPrice": 390,
+          "stock": 81
+        },
+        "4": {
+          "price": 340,
+          "oldPrice": 390,
+          "stock": 86
+        },
+        "5": {
+          "price": 340,
+          "oldPrice": 390,
+          "stock": 100
+        },
+        "6": {
+          "price": 340,
+          "oldPrice": 390,
+          "stock": 71
+        }
+      }
+    },
+    {
+      "id": 336,
+      "sku": "4870728",
+      "name": "Майонез «ДЕП Провансаль» 67% густой классический (г. Костанай), ведерко 700 г",
+      "category": "grocery_szpt",
+      "image": "https://images.unsplash.com/photo-1472476443507-c7a5948772fc?auto=format&fit=crop&w=700&q=80",
+      "unitType": "piece",
+      "isOwnProduction": false,
+      "avgPieceNote": "Любимый костанайцами майонез «ДЕП» для домашних салатов и запекания",
+      "kcal": "620 ккал / 100 г • Б: 0.5 г, Ж: 67.0 г, У: 2.1 г",
+      "inventory": {
+        "1": {
+          "price": 950,
+          "oldPrice": 1080,
+          "stock": 110
+        },
+        "2": {
+          "price": 950,
+          "oldPrice": 1080,
+          "stock": 126
+        },
+        "3": {
+          "price": 950,
+          "oldPrice": 1080,
+          "stock": 94
+        },
+        "4": {
+          "price": 950,
+          "oldPrice": 1080,
+          "stock": 99
+        },
+        "5": {
+          "price": 950,
+          "oldPrice": 1080,
+          "stock": 116
+        },
+        "6": {
+          "price": 950,
+          "oldPrice": 1080,
+          "stock": 83
+        }
+      }
+    },
+    {
+      "id": 337,
+      "sku": "2200801",
+      "name": "Конфеты шоколадные «Казахстанские» ф-ка «Баян Сулу» (г. Костанай, весовые)",
+      "category": "tea_sweets",
+      "image": "https://images.unsplash.com/photo-1549007994-cb92caebd54b?auto=format&fit=crop&w=700&q=80",
+      "unitType": "weighted",
+      "isOwnProduction": false,
+      "defaultStepGrams": 500,
+      "allowedSteps": [
+        100,
+        500,
+        1000
+      ],
+      "avgPieceNote": "Легендарная кондитерская фабрика «Баян Сулу» (г. Костанай) • Пралине с тертым фундуком и вафлей",
+      "kcal": "535 ккал / 100 г • Б: 6.2 г, Ж: 31.0 г, У: 57.5 г",
+      "inventory": {
+        "1": {
+          "price": 2890,
+          "oldPrice": 3250,
+          "stock": 45
+        },
+        "2": {
+          "price": 2890,
+          "oldPrice": 3250,
+          "stock": 51.7
+        },
+        "3": {
+          "price": 2890,
+          "oldPrice": 3250,
+          "stock": 38.3
+        },
+        "4": {
+          "price": 2890,
+          "oldPrice": 3250,
+          "stock": 40.5
+        },
+        "5": {
+          "price": 2890,
+          "oldPrice": 3250,
+          "stock": 47.3
+        },
+        "6": {
+          "price": 2890,
+          "oldPrice": 3250,
+          "stock": 33.8
+        }
+      }
+    },
+    {
+      "id": 338,
+      "sku": "2200803",
+      "name": "Конфеты «Красный мак» и «Кара-Кум» ф-ка «Баян Сулу» (г. Костанай, весовые)",
+      "category": "tea_sweets",
+      "image": "https://images.unsplash.com/photo-1511381939415-e44015466834?auto=format&fit=crop&w=700&q=80",
+      "unitType": "weighted",
+      "isOwnProduction": false,
+      "defaultStepGrams": 500,
+      "allowedSteps": [
+        100,
+        500,
+        1000
+      ],
+      "avgPieceNote": "Свежая поставка напрямую с фабрики АО «Баян Сулу» (г. Костанай)",
+      "kcal": "528 ккал / 100 г • Б: 5.8 г, Ж: 29.5 г, У: 59.0 г",
+      "inventory": {
+        "1": {
+          "price": 2950,
+          "oldPrice": 3300,
+          "stock": 38
+        },
+        "2": {
+          "price": 2950,
+          "oldPrice": 3300,
+          "stock": 43.7
+        },
+        "3": {
+          "price": 2950,
+          "oldPrice": 3300,
+          "stock": 32.3
+        },
+        "4": {
+          "price": 2950,
+          "oldPrice": 3300,
+          "stock": 34.2
+        },
+        "5": {
+          "price": 2950,
+          "oldPrice": 3300,
+          "stock": 39.9
+        },
+        "6": {
+          "price": 2950,
+          "oldPrice": 3300,
+          "stock": 28.5
+        }
+      }
+    },
+    {
+      "id": 339,
+      "sku": "4870805",
+      "name": "Шоколад классический «Казахстанский» подарочный, плитка 100 г",
+      "category": "tea_sweets",
+      "image": "https://images.unsplash.com/photo-1548907040-4baa42d10919?auto=format&fit=crop&w=700&q=80",
+      "unitType": "piece",
+      "isOwnProduction": false,
+      "avgPieceNote": "Натуральное какао-масло • Символ гостеприимного чаепития",
+      "kcal": "546 ккал / 100 г • Б: 6.9 г, Ж: 33.7 г, У: 53.2 г",
+      "inventory": {
+        "1": {
+          "price": 690,
+          "oldPrice": 780,
+          "stock": 180
+        },
+        "2": {
+          "price": 690,
+          "oldPrice": 780,
+          "stock": 207
+        },
+        "3": {
+          "price": 690,
+          "oldPrice": 780,
+          "stock": 153
+        },
+        "4": {
+          "price": 690,
+          "oldPrice": 780,
+          "stock": 162
+        },
+        "5": {
+          "price": 690,
+          "oldPrice": 780,
+          "stock": 189
+        },
+        "6": {
+          "price": 690,
+          "oldPrice": 780,
+          "stock": 135
+        }
+      }
+    },
+    {
+      "id": 340,
+      "sku": "4870808",
+      "name": "Вафли хрустящие «Арахисовые» ф-ка «Баян Сулу» (г. Костанай), 210 г",
+      "category": "tea_sweets",
+      "image": "https://images.unsplash.com/photo-1558961363-fa8fdf82db35?auto=format&fit=crop&w=700&q=80",
+      "unitType": "piece",
+      "isOwnProduction": false,
+      "avgPieceNote": "Производство АО «Баян Сулу» (г. Костанай) • Нежная ореховая начинка",
+      "kcal": "518 ккал / 100 г • Б: 7.4 г, Ж: 27.2 г, У: 60.5 г",
+      "inventory": {
+        "1": {
+          "price": 460,
+          "oldPrice": 520,
+          "stock": 115
+        },
+        "2": {
+          "price": 460,
+          "oldPrice": 520,
+          "stock": 132
+        },
+        "3": {
+          "price": 460,
+          "oldPrice": 520,
+          "stock": 98
+        },
+        "4": {
+          "price": 460,
+          "oldPrice": 520,
+          "stock": 104
+        },
+        "5": {
+          "price": 460,
+          "oldPrice": 520,
+          "stock": 121
+        },
+        "6": {
+          "price": 460,
+          "oldPrice": 520,
+          "stock": 86
+        }
+      }
+    },
+    {
+      "id": 341,
+      "sku": "4870812",
+      "name": "Чай черный кенийский гранулированный «Ассам» и «Пиала Gold», 250 г",
+      "category": "tea_sweets",
+      "image": "https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&w=700&q=80",
+      "unitType": "piece",
+      "isOwnProduction": false,
+      "avgPieceNote": "Крепкий насыщенный настой для чая с молоком по-казахстански",
+      "kcal": "2 ккал / 100 мл",
+      "inventory": {
+        "1": {
+          "price": 1290,
+          "oldPrice": 1490,
+          "stock": 140
+        },
+        "2": {
+          "price": 1290,
+          "oldPrice": 1490,
+          "stock": 161
+        },
+        "3": {
+          "price": 1290,
+          "oldPrice": 1490,
+          "stock": 119
+        },
+        "4": {
+          "price": 1290,
+          "oldPrice": 1490,
+          "stock": 126
+        },
+        "5": {
+          "price": 1290,
+          "oldPrice": 1490,
+          "stock": 147
+        },
+        "6": {
+          "price": 1290,
+          "oldPrice": 1490,
+          "stock": 105
+        }
+      }
+    },
+    {
+      "id": 342,
+      "sku": "4870815",
+      "name": "Кофе натуральный растворимый сублимированный Gold в стеклянной банке, 190 г",
+      "category": "tea_sweets",
+      "image": "https://images.unsplash.com/photo-1559056199-641a0ac8b55e?auto=format&fit=crop&w=700&q=80",
+      "unitType": "piece",
+      "isOwnProduction": false,
+      "avgPieceNote": "100% отборные зерна Арабики • Богатый аромат и мягкий вкус",
+      "kcal": "112 ккал / 100 г сухого продукта",
+      "inventory": {
+        "1": {
+          "price": 2890,
+          "oldPrice": 3490,
+          "stock": 62
+        },
+        "2": {
+          "price": 2890,
+          "oldPrice": 3490,
+          "stock": 71
+        },
+        "3": {
+          "price": 2890,
+          "oldPrice": 3490,
+          "stock": 53
+        },
+        "4": {
+          "price": 2890,
+          "oldPrice": 3490,
+          "stock": 56
+        },
+        "5": {
+          "price": 2890,
+          "oldPrice": 3490,
+          "stock": 65
+        },
+        "6": {
+          "price": 2890,
+          "oldPrice": 3490,
+          "stock": 47
+        }
+      }
+    },
+    {
+      "id": 343,
+      "sku": "4870818",
+      "name": "Мед натуральный цветочный гречишный и разнотравье Казахстан, баночка 500 г",
+      "category": "tea_sweets",
+      "image": "https://images.unsplash.com/photo-1587049352847-4a222e784d38?auto=format&fit=crop&w=700&q=80",
+      "unitType": "piece",
+      "isOwnProduction": false,
+      "avgPieceNote": "Натуральный пасечный мед к горячим блинчикам и чаю",
+      "kcal": "304 ккал / 100 г • Б: 0.8 г, Ж: 0 г, У: 80.3 г",
+      "inventory": {
+        "1": {
+          "price": 1890,
+          "oldPrice": 2150,
+          "stock": 48
+        },
+        "2": {
+          "price": 1890,
+          "oldPrice": 2150,
+          "stock": 55
+        },
+        "3": {
+          "price": 1890,
+          "oldPrice": 2150,
+          "stock": 41
+        },
+        "4": {
+          "price": 1890,
+          "oldPrice": 2150,
+          "stock": 43
+        },
+        "5": {
+          "price": 1890,
+          "oldPrice": 2150,
+          "stock": 50
+        },
+        "6": {
+          "price": 1890,
+          "oldPrice": 2150,
+          "stock": 36
+        }
+      }
+    },
+    {
+      "id": 344,
+      "sku": "4870850",
+      "name": "Компот домашний из сухофруктов и кураги (Цех «Азия»), бутылка 1 л",
+      "category": "drinks",
+      "image": "https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=700&q=80",
+      "unitType": "piece",
+      "isOwnProduction": true,
+      "avgPieceNote": "Собственное производство «Азия» • Сварен по домашнему рецепту без консервантов",
+      "kcal": "45 ккал / 100 мл • Б: 0.2 г, Ж: 0 г, У: 11.2 г",
+      "inventory": {
+        "1": {
+          "price": 690,
+          "oldPrice": 780,
+          "stock": 65
+        },
+        "2": {
+          "price": 690,
+          "oldPrice": 780,
+          "stock": 75
+        },
+        "3": {
+          "price": 690,
+          "oldPrice": 780,
+          "stock": 55
+        },
+        "4": {
+          "price": 690,
+          "oldPrice": 780,
+          "stock": 59
+        },
+        "5": {
+          "price": 690,
+          "oldPrice": 780,
+          "stock": 68
+        },
+        "6": {
+          "price": 690,
+          "oldPrice": 780,
+          "stock": 49
+        }
+      }
+    },
+    {
+      "id": 345,
+      "sku": "4870852",
+      "name": "Вода питьевая негазированная «Tassay» горная, семейная бутыль 5 л",
+      "category": "drinks",
+      "image": "https://images.unsplash.com/photo-1548839140-29a749e1cf4d?auto=format&fit=crop&w=700&q=80",
+      "unitType": "piece",
+      "isOwnProduction": false,
+      "avgPieceNote": "Природная питьевая вода предгорий Тянь-Шаня",
+      "kcal": "0 ккал / 100 мл",
+      "inventory": {
+        "1": {
+          "price": 680,
+          "oldPrice": 750,
+          "stock": 110
+        },
+        "2": {
+          "price": 680,
+          "oldPrice": 750,
+          "stock": 126
+        },
+        "3": {
+          "price": 680,
+          "oldPrice": 750,
+          "stock": 94
+        },
+        "4": {
+          "price": 680,
+          "oldPrice": 750,
+          "stock": 99
+        },
+        "5": {
+          "price": 680,
+          "oldPrice": 750,
+          "stock": 116
+        },
+        "6": {
+          "price": 680,
+          "oldPrice": 750,
+          "stock": 83
+        }
+      }
+    },
+    {
+      "id": 346,
+      "sku": "4870855",
+      "name": "Сок 100% натуральный «Яблоко прямого отжима» без сахара, Tetra Pak 1 л",
+      "category": "drinks",
+      "image": "https://images.unsplash.com/photo-1600271886742-f049cd451bba?auto=format&fit=crop&w=700&q=80",
+      "unitType": "piece",
+      "isOwnProduction": false,
+      "avgPieceNote": "Из спелых казахстанских яблок",
+      "kcal": "46 ккал / 100 мл • Б: 0.4 г, Ж: 0 г, У: 11.0 г",
+      "inventory": {
+        "1": {
+          "price": 640,
+          "oldPrice": 740,
+          "stock": 88
+        },
+        "2": {
+          "price": 640,
+          "oldPrice": 740,
+          "stock": 101
+        },
+        "3": {
+          "price": 640,
+          "oldPrice": 740,
+          "stock": 75
+        },
+        "4": {
+          "price": 640,
+          "oldPrice": 740,
+          "stock": 79
+        },
+        "5": {
+          "price": 640,
+          "oldPrice": 740,
+          "stock": 92
+        },
+        "6": {
+          "price": 640,
+          "oldPrice": 740,
+          "stock": 66
+        }
+      }
+    },
+    {
+      "id": 347,
+      "sku": "4870910",
+      "name": "Пюре детское фруктовое «Яблоко, груша и персик» без сахара (с 5 мес.), пауч 90 г",
+      "category": "baby_kids",
+      "image": "https://images.unsplash.com/photo-1515488042361-ee00e0ddd4e4?auto=format&fit=crop&w=700&q=80",
+      "unitType": "piece",
+      "isOwnProduction": false,
+      "avgPieceNote": "100% натуральные фрукты в удобной мягкой упаковке для прогулок",
+      "kcal": "52 ккал / 100 г • Б: 0.4 г, Ж: 0.1 г, У: 12.2 г",
+      "inventory": {
+        "1": {
+          "price": 330,
+          "oldPrice": 380,
+          "stock": 125
+        },
+        "2": {
+          "price": 330,
+          "oldPrice": 380,
+          "stock": 144
+        },
+        "3": {
+          "price": 330,
+          "oldPrice": 380,
+          "stock": 106
+        },
+        "4": {
+          "price": 330,
+          "oldPrice": 380,
+          "stock": 113
+        },
+        "5": {
+          "price": 330,
+          "oldPrice": 380,
+          "stock": 131
+        },
+        "6": {
+          "price": 330,
+          "oldPrice": 380,
+          "stock": 94
+        }
+      }
+    },
+    {
+      "id": 348,
+      "sku": "4870912",
+      "name": "Каша детская молочная «Гречневая с яблоком» витаминизированная, 200 г",
+      "category": "baby_kids",
+      "image": "https://images.unsplash.com/photo-1517673132405-a56a62b18caf?auto=format&fit=crop&w=700&q=80",
+      "unitType": "piece",
+      "isOwnProduction": false,
+      "avgPieceNote": "Разводится без комочков, обогащена пребиотиками и кальцием",
+      "kcal": "412 ккал / 100 г сухой каши",
+      "inventory": {
+        "1": {
+          "price": 1150,
+          "oldPrice": 1320,
+          "stock": 54
+        },
+        "2": {
+          "price": 1150,
+          "oldPrice": 1320,
+          "stock": 62
+        },
+        "3": {
+          "price": 1150,
+          "oldPrice": 1320,
+          "stock": 46
+        },
+        "4": {
+          "price": 1150,
+          "oldPrice": 1320,
+          "stock": 49
+        },
+        "5": {
+          "price": 1150,
+          "oldPrice": 1320,
+          "stock": 57
+        },
+        "6": {
+          "price": 1150,
+          "oldPrice": 1320,
+          "stock": 41
+        }
+      }
+    },
+    {
+      "id": 349,
+      "sku": "4870915",
+      "name": "Биотворожок детский сливочный с клубникой и бананом 4.2%, 100 г",
+      "category": "baby_kids",
+      "image": "https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=700&q=80",
+      "unitType": "piece",
+      "isOwnProduction": false,
+      "avgPieceNote": "Детская молочная кухня • Строгий контроль сроков годности сборщиками «Азия»",
+      "kcal": "104 ккал / 100 г • Б: 7.2 г, Ж: 4.2 г, У: 9.5 г",
+      "inventory": {
+        "1": {
+          "price": 265,
+          "oldPrice": null,
+          "stock": 90
+        },
+        "2": {
+          "price": 265,
+          "oldPrice": null,
+          "stock": 103
+        },
+        "3": {
+          "price": 265,
+          "oldPrice": null,
+          "stock": 77
+        },
+        "4": {
+          "price": 265,
+          "oldPrice": null,
+          "stock": 81
+        },
+        "5": {
+          "price": 265,
+          "oldPrice": null,
+          "stock": 95
+        },
+        "6": {
+          "price": 265,
+          "oldPrice": null,
+          "stock": 68
+        }
+      }
+    },
+    {
+      "id": 350,
+      "sku": "4870918",
+      "name": "Салфетки влажные детские гипоаллергенные с экстрактом ромашки и пантенолом, 120 шт",
+      "category": "baby_kids",
+      "image": "https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?auto=format&fit=crop&w=700&q=80",
+      "unitType": "piece",
+      "isOwnProduction": false,
+      "avgPieceNote": "С клапаном от высыхания • 0+ с первых дней жизни",
+      "kcal": "Детская гигиена",
+      "inventory": {
+        "1": {
+          "price": 690,
+          "oldPrice": 790,
+          "stock": 82
+        },
+        "2": {
+          "price": 690,
+          "oldPrice": 790,
+          "stock": 94
+        },
+        "3": {
+          "price": 690,
+          "oldPrice": 790,
+          "stock": 70
+        },
+        "4": {
+          "price": 690,
+          "oldPrice": 790,
+          "stock": 74
+        },
+        "5": {
+          "price": 690,
+          "oldPrice": 790,
+          "stock": 86
+        },
+        "6": {
+          "price": 690,
+          "oldPrice": 790,
+          "stock": 62
+        }
+      }
+    },
+    {
+      "id": 351,
+      "sku": "4870940",
+      "name": "Корм влажный для кошек «Говядина и ягненок в нежном соусе», пауч 85 г",
+      "category": "pets",
+      "image": "https://images.unsplash.com/photo-1583337130417-3346a1be7dee?auto=format&fit=crop&w=700&q=80",
+      "unitType": "piece",
+      "isOwnProduction": false,
+      "avgPieceNote": "Полнорационный корм с витаминами и таурином",
+      "kcal": "Зоотовары",
+      "inventory": {
+        "1": {
+          "price": 215,
+          "oldPrice": 250,
+          "stock": 220
+        },
+        "2": {
+          "price": 215,
+          "oldPrice": 250,
+          "stock": 253
+        },
+        "3": {
+          "price": 215,
+          "oldPrice": 250,
+          "stock": 187
+        },
+        "4": {
+          "price": 215,
+          "oldPrice": 250,
+          "stock": 198
+        },
+        "5": {
+          "price": 215,
+          "oldPrice": 250,
+          "stock": 231
+        },
+        "6": {
+          "price": 215,
+          "oldPrice": 250,
+          "stock": 165
+        }
+      }
+    },
+    {
+      "id": 352,
+      "sku": "4870942",
+      "name": "Корм сухой для взрослых кошек «Курица и индейка с овощами», уп. 400 г",
+      "category": "pets",
+      "image": "https://images.unsplash.com/photo-1589924691995-400dc9ecc119?auto=format&fit=crop&w=700&q=80",
+      "unitType": "piece",
+      "isOwnProduction": false,
+      "avgPieceNote": "Хрустящие подушечки с паштетом внутри",
+      "kcal": "Зоотовары",
+      "inventory": {
+        "1": {
+          "price": 980,
+          "oldPrice": 1120,
+          "stock": 68
+        },
+        "2": {
+          "price": 980,
+          "oldPrice": 1120,
+          "stock": 78
+        },
+        "3": {
+          "price": 980,
+          "oldPrice": 1120,
+          "stock": 58
+        },
+        "4": {
+          "price": 980,
+          "oldPrice": 1120,
+          "stock": 61
+        },
+        "5": {
+          "price": 980,
+          "oldPrice": 1120,
+          "stock": 71
+        },
+        "6": {
+          "price": 980,
+          "oldPrice": 1120,
+          "stock": 51
+        }
+      }
+    },
+    {
+      "id": 353,
+      "sku": "4870945",
+      "name": "Корм для собак всех пород «Мясное ассорти с говядиной», 1.2 кг",
+      "category": "pets",
+      "image": "https://images.unsplash.com/photo-1568640347023-a616a30bc3bd?auto=format&fit=crop&w=700&q=80",
+      "unitType": "piece",
+      "isOwnProduction": false,
+      "avgPieceNote": "Для крепких костей и блестящей шерсти",
+      "kcal": "Зоотовары",
+      "inventory": {
+        "1": {
+          "price": 1890,
+          "oldPrice": 2150,
+          "stock": 44
+        },
+        "2": {
+          "price": 1890,
+          "oldPrice": 2150,
+          "stock": 51
+        },
+        "3": {
+          "price": 1890,
+          "oldPrice": 2150,
+          "stock": 37
+        },
+        "4": {
+          "price": 1890,
+          "oldPrice": 2150,
+          "stock": 40
+        },
+        "5": {
+          "price": 1890,
+          "oldPrice": 2150,
+          "stock": 46
+        },
+        "6": {
+          "price": 1890,
+          "oldPrice": 2150,
+          "stock": 33
+        }
+      }
+    },
+    {
+      "id": 354,
+      "sku": "4870980",
+      "name": "Средство для мытья посуды густой бальзам «Лимон и Алоэ Вера», 900 мл",
+      "category": "home_holiday",
+      "image": "https://images.unsplash.com/photo-1585421514738-01798e348b17?auto=format&fit=crop&w=700&q=80",
+      "unitType": "piece",
+      "isOwnProduction": false,
+      "avgPieceNote": "Эффективно удаляет жир даже в прохладной воде • Упаковывается отдельно от еды",
+      "kcal": "Бытовая химия",
+      "inventory": {
+        "1": {
+          "price": 1090,
+          "oldPrice": 1290,
+          "stock": 85
+        },
+        "2": {
+          "price": 1090,
+          "oldPrice": 1290,
+          "stock": 98
+        },
+        "3": {
+          "price": 1090,
+          "oldPrice": 1290,
+          "stock": 72
+        },
+        "4": {
+          "price": 1090,
+          "oldPrice": 1290,
+          "stock": 77
+        },
+        "5": {
+          "price": 1090,
+          "oldPrice": 1290,
+          "stock": 89
+        },
+        "6": {
+          "price": 1090,
+          "oldPrice": 1290,
+          "stock": 64
+        }
+      }
+    },
+    {
+      "id": 355,
+      "sku": "4870982",
+      "name": "Бумага туалетная трехслойная мягкая белая, семейная упаковка 8 рулонов",
+      "category": "home_holiday",
+      "image": "https://images.unsplash.com/photo-1584556812952-905ffd0c611a?auto=format&fit=crop&w=700&q=80",
+      "unitType": "piece",
+      "isOwnProduction": false,
+      "avgPieceNote": "100% первичная целлюлоза",
+      "kcal": "Товары для дома",
+      "inventory": {
+        "1": {
+          "price": 1390,
+          "oldPrice": 1650,
+          "stock": 95
+        },
+        "2": {
+          "price": 1390,
+          "oldPrice": 1650,
+          "stock": 109
+        },
+        "3": {
+          "price": 1390,
+          "oldPrice": 1650,
+          "stock": 81
+        },
+        "4": {
+          "price": 1390,
+          "oldPrice": 1650,
+          "stock": 86
+        },
+        "5": {
+          "price": 1390,
+          "oldPrice": 1650,
+          "stock": 100
+        },
+        "6": {
+          "price": 1390,
+          "oldPrice": 1650,
+          "stock": 71
+        }
+      }
+    },
+    {
+      "id": 356,
+      "sku": "4870985",
+      "name": "Полотенца бумажные кухонные двухслойные особо прочные, 2 рулона",
+      "category": "home_holiday",
+      "image": "https://images.unsplash.com/photo-1583947215259-38e31be8751f?auto=format&fit=crop&w=700&q=80",
+      "unitType": "piece",
+      "isOwnProduction": false,
+      "avgPieceNote": "Отлично впитывают влагу на кухне",
+      "kcal": "Товары для дома",
+      "inventory": {
+        "1": {
+          "price": 790,
+          "oldPrice": 890,
+          "stock": 88
+        },
+        "2": {
+          "price": 790,
+          "oldPrice": 890,
+          "stock": 101
+        },
+        "3": {
+          "price": 790,
+          "oldPrice": 890,
+          "stock": 75
+        },
+        "4": {
+          "price": 790,
+          "oldPrice": 890,
+          "stock": 79
+        },
+        "5": {
+          "price": 790,
+          "oldPrice": 890,
+          "stock": 92
+        },
+        "6": {
+          "price": 790,
+          "oldPrice": 890,
+          "stock": 66
+        }
+      }
+    },
+    {
+      "id": 357,
+      "sku": "4870988",
+      "name": "Фольга пищевая особо прочная и рукав для запекания мяса и птицы, набор 2 в 1",
+      "category": "home_holiday",
+      "image": "https://images.unsplash.com/photo-1556911220-e15b29be8c8f?auto=format&fit=crop&w=700&q=80",
+      "unitType": "piece",
+      "isOwnProduction": false,
+      "avgPieceNote": "Незаменимо для домашней выпечки и запекания в духовке",
+      "kcal": "Товары для кухни",
+      "inventory": {
+        "1": {
+          "price": 890,
+          "oldPrice": null,
+          "stock": 64
+        },
+        "2": {
+          "price": 890,
+          "oldPrice": null,
+          "stock": 74
+        },
+        "3": {
+          "price": 890,
+          "oldPrice": null,
+          "stock": 54
+        },
+        "4": {
+          "price": 890,
+          "oldPrice": null,
+          "stock": 58
+        },
+        "5": {
+          "price": 890,
+          "oldPrice": null,
+          "stock": 67
+        },
+        "6": {
+          "price": 890,
+          "oldPrice": null,
+          "stock": 48
+        }
+      }
+    }
+  ],
+  "orders": [
+    {
+      "id": "AZ-20261107-0481",
+      "createdAt": "07.11.2026, 09:40",
+      "storeId": 1,
+      "customerName": "Алия Сарсенова",
+      "customerPhone": "+7 (777) 241-55-89",
+      "fulfillment": "delivery",
+      "address": "г. Костанай, пр. Абая, 115, кв. 42 (хаб: пр. Абая, 111)",
+      "status": "picking",
+      "paymentMethod": "Kaspi QR / Удаленный счет в Kaspi.kz",
+      "bonusSpent": 200,
+      "deliveryFee": 0,
+      "items": [
+        {
+          "productId": 201,
+          "sku": "4870101",
+          "name": "Фирменный формовой хлеб «Азия» горячий из печи, 600 г",
+          "unitType": "piece",
+          "unitPrice": 195,
+          "orderedQty": 2,
+          "actualQty": 2
+        },
+        {
+          "productId": 101,
+          "sku": "2200145",
+          "name": "Яблоки Апорт Казахстан отборные крупные (весовые)",
+          "unitType": "weighted",
+          "unitPrice": 890,
+          "orderedQty": 1,
+          "actualQty": 1.045
+        },
+        {
+          "productId": 104,
+          "sku": "2200512",
+          "name": "Салат «Цезарь с куриным филе и пармезаном» (Кулинария «Азия»)",
+          "unitType": "weighted",
+          "unitPrice": 2990,
+          "orderedQty": 0.5,
+          "actualQty": 0.515
+        }
+      ]
+    }
+  ],
+  "cakeOrders": [
+    {
+      "id": "CAKE-2026-305",
+      "createdAt": "07.11.2026, 10:15",
+      "event": "Юбилей",
+      "filling": "Сливочно-ягодный бисквит (клубника/малина)",
+      "weightKg": 2.5,
+      "storeId": 1,
+      "storeName": "Супермаркет «Азия» (ЖК «Жана Кала»)",
+      "customerName": "Марат Жумабаев",
+      "customerPhone": "+7 (777) 512-90-14",
+      "notes": "Надпись «С Юбилеем 55 лет!», украсить свежей голубикой и малиной",
+      "status": "В работе у кондитера"
+    }
+  ],
+  "syncLogs": []
+}

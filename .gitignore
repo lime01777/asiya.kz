@@ -1,0 +1,28 @@
+# Python & Virtualenv
+venv/
+.venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+*.sqlite3
+
+# Django
+staticfiles/
+media/
+*.log
+
+# Node & Next.js
+node_modules/
+.next/
+out/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Environment & Secrets
+.env
+.env.local
+.env.production
+.DS_Store
+Thumbs.db

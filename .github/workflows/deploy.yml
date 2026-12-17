@@ -1,0 +1,102 @@
+# ==============================================================================
+# GitHub Actions Workflow: Автоматический деплой asiya.kz на VPS
+# Репозиторий: https://github.com/lime01777/asiya.kz.git
+# ==============================================================================
+#
+# НАСТРОЙКА СЕКРЕТОВ (GitHub Secrets):
+# Перейдите в репозиторий GitHub:
+# Settings -> Secrets and variables -> Actions -> New repository secret
+#
+# Обязательные секреты:
+# 1. HOST:
+#    IP-адрес или домен вашего VPS сервера (например: 194.87.xxx.xxx или asiya.kz).
+#
+# 2. USERNAME:
+#    Имя пользователя на VPS (например: root или deploy с правами sudo/docker).
+#
+# 3. SSH_KEY:
+#    Приватный SSH-ключ для авторизации на сервере (содержимое файла ~/.ssh/id_rsa или ~/.ssh/id_ed25519).
+#    Важно: соответствующий публичный ключ (id_rsa.pub) должен быть добавлен на VPS в ~/.ssh/authorized_keys.
+#
+# Опциональные секреты:
+# 4. PORT:
+#    Порт SSH (по умолчанию 22, если на сервере стандартный порт).
+#
+# 5. TARGET_DIR:
+#    Путь к рабочей директории проекта на сервере (например: /var/www/asiya.kz или /home/ubuntu/asiya.kz).
+#    По умолчанию используется /var/www/asiya.kz.
+#
+# 6. PASSPHRASE:
+#    Парольная фраза от SSH-ключа (если приватный ключ защищен паролем).
+# ==============================================================================
+
+name: Deploy to VPS
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    name: Deploy to Production VPS
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: 📥 Checkout repository
+        uses: actions/checkout@v4
+
+      - name: 🚀 Connect to VPS & Deploy via SSH
+        uses: appleboy/ssh-action@v1.0.3
+        with:
+          host: ${{ secrets.HOST }}
+          username: ${{ secrets.USERNAME }}
+          key: ${{ secrets.SSH_KEY }}
+          port: ${{ secrets.PORT || 22 }}
+          passphrase: ${{ secrets.PASSPHRASE || '' }}
+          script_stop: true
+          script: |
+            # 1. Переход в каталог проекта на VPS
+            PROJECT_DIR="${{ secrets.TARGET_DIR || '/var/www/asiya.kz' }}"
+            echo "📂 Переход в директорию проекта: $PROJECT_DIR"
+            cd "$PROJECT_DIR"
+
+            # 2. Получение свежих изменений из репозитория
+            echo "📥 Обновление кода из ветки main..."
+            git fetch origin main
+            git reset --hard origin/main
+            git pull origin main
+
+            # 3. Определение команды Docker Compose (v2 'docker compose' или v1 'docker-compose')
+            if docker compose version >/dev/null 2>&1; then
+              DC="docker compose"
+            elif docker-compose version >/dev/null 2>&1; then
+              DC="docker-compose"
+            else
+              echo "❌ Ошибка: Docker Compose не найден на сервере!"
+              exit 1
+            fi
+            echo "🐳 Используется: $DC"
+
+            # 4. Сборка образов
+            echo "🔨 Сборка Docker контейнеров..."
+            $DC build
+
+            # 5. Запуск контейнеров в фоновом режиме
+            echo "🚀 Перезапуск сервисов..."
+            $DC up -d --build --remove-orphans
+
+            # 6. Применение миграций базы данных
+            echo "📦 Применение Django миграций..."
+            $DC exec -T backend python manage.py migrate
+
+            # 7. Сборка статических файлов
+            echo "🎨 Сборка статических файлов (collectstatic)..."
+            $DC exec -T backend python manage.py collectstatic --noinput
+
+            # 8. Очистка старых неиспользуемых образов для экономии диска на VPS
+            echo "🧹 Очистка неиспользуемых Docker слоев..."
+            docker image prune -f
+
+            echo "✅ Успешный деплой проекта asiya.kz завершен!"

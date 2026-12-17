@@ -1,0 +1,1375 @@
+openapi: 3.0.3
+info:
+  title: Интернет-супермаркет «Азия» (asiya.kz) API
+  version: 1.0.0
+  description: Официальный REST API для каталога товаров, корзины, оформления заказов
+    и симуляции QR-оплаты сети супермаркетов «Азия» в г. Костанай.
+paths:
+  /api/auth/send-code/:
+    post:
+      operationId: auth_send_code_create
+      description: Генерирует и отправляет SMS-код подтверждения клиенту. Для демо-режима
+        доступен код 1234.
+      summary: Отправка SMS-кода
+      tags:
+      - Авторизация и профиль
+      security:
+      - cookieAuth: []
+      - tokenAuth: []
+      - basicAuth: []
+      - {}
+      responses:
+        '200':
+          description: No response body
+  /api/auth/verify/:
+    post:
+      operationId: auth_verify_create
+      description: 'Проверяет SMS-код (демо: 1234) и регистрирует или авторизует покупателя,
+        выпуская виртуальную бонусную карту.'
+      summary: Верификация SMS-кода и вход/регистрация
+      tags:
+      - Авторизация и профиль
+      security:
+      - cookieAuth: []
+      - tokenAuth: []
+      - basicAuth: []
+      - {}
+      responses:
+        '200':
+          description: No response body
+  /api/cart/:
+    get:
+      operationId: cart_retrieve
+      description: Возвращает текущую корзину покупателя по сессии или пользователю.
+      summary: Получение корзины
+      parameters:
+      - in: query
+        name: store_id
+        schema:
+          type: integer
+        description: Опциональный ID филиала для переключения цен корзины
+      tags:
+      - Корзина
+      security:
+      - cookieAuth: []
+      - tokenAuth: []
+      - basicAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Cart'
+          description: ''
+  /api/cart/add/:
+    post:
+      operationId: cart_add_create
+      description: Добавляет штучный или весовой товар в корзину с обязательной проверкой
+        остатка в StoreStock выбранного филиала.
+      summary: Добавление товара в корзину
+      tags:
+      - Корзина
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CartAddRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/CartAddRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/CartAddRequest'
+        required: true
+      security:
+      - cookieAuth: []
+      - tokenAuth: []
+      - basicAuth: []
+      - {}
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Cart'
+          description: ''
+  /api/cart/remove/{id}/:
+    delete:
+      operationId: cart_remove_destroy
+      description: Удаляет выбранный товар из текущей корзины пользователя.
+      summary: Удаление позиции из корзины
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - Корзина
+      security:
+      - cookieAuth: []
+      - tokenAuth: []
+      - basicAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Cart'
+          description: ''
+  /api/cart/update/{id}/:
+    patch:
+      operationId: cart_update_partial_update
+      description: Обновляет количество (или вес) товара в корзине с валидацией остатка
+        на складе.
+      summary: Изменение количества товара в корзине
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - Корзина
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedCartUpdateRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedCartUpdateRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedCartUpdateRequest'
+      security:
+      - cookieAuth: []
+      - tokenAuth: []
+      - basicAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Cart'
+          description: ''
+  /api/categories/:
+    get:
+      operationId: categories_list
+      description: Возвращает корневые категории товаров с вложенными подкатегориями.
+      summary: Список категорий каталога
+      parameters:
+      - name: ordering
+        required: false
+        in: query
+        description: Which field to use when ordering the results.
+        schema:
+          type: string
+      - name: search
+        required: false
+        in: query
+        description: A search term.
+        schema:
+          type: string
+      tags:
+      - Каталог и филиалы
+      security:
+      - cookieAuth: []
+      - tokenAuth: []
+      - basicAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Category'
+          description: ''
+  /api/favorites/:
+    get:
+      operationId: favorites_list
+      description: Возвращает все товары, добавленные покупателем в Избранное (с ценами
+        выбранного филиала при указании ?store_id=).
+      summary: Список избранных товаров
+      parameters:
+      - name: ordering
+        required: false
+        in: query
+        description: Which field to use when ordering the results.
+        schema:
+          type: string
+      - name: search
+        required: false
+        in: query
+        description: A search term.
+        schema:
+          type: string
+      - in: query
+        name: store_id
+        schema:
+          type: integer
+        description: ID филиала для вывода актуальной цены и остатка
+      tags:
+      - Избранное
+      security:
+      - cookieAuth: []
+      - tokenAuth: []
+      - basicAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Favorite'
+          description: ''
+  /api/favorites/{product_id}/toggle/:
+    post:
+      operationId: favorites_toggle_create
+      description: 'Переключает статус избранного для указанного product_id: если
+        товар уже в избранном — удаляет, если нет — добавляет.'
+      summary: Добавить / удалить товар из избранного (toggle)
+      parameters:
+      - in: path
+        name: product_id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - Избранное
+      security:
+      - cookieAuth: []
+      - tokenAuth: []
+      - basicAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  product_id:
+                    type: integer
+                  product_name:
+                    type: string
+                  is_favorite:
+                    type: boolean
+                  message:
+                    type: string
+          description: Результат переключения
+  /api/manager/orders/:
+    get:
+      operationId: manager_orders_list
+      description: Возвращает список активных заказов для сотрудников супермаркета.
+        По умолчанию отсортированы по дате от старых к новым (FIFO). Поддерживает
+        фильтрацию по статусу (?status=assembling, ?status=new, ?status=all).
+      summary: Список активных заказов (Менеджер)
+      parameters:
+      - in: query
+        name: manager
+        schema:
+          type: integer
+        description: ID менеджера
+      - name: ordering
+        required: false
+        in: query
+        description: Which field to use when ordering the results.
+        schema:
+          type: string
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      - in: query
+        name: status
+        schema:
+          type: string
+        description: 'Фильтр по статусу: new, accepted, assembling, assembled, delivering,
+          delivered, canceled или all'
+      - in: query
+        name: store
+        schema:
+          type: integer
+        description: ID филиала супермаркета
+      tags:
+      - Панель менеджера
+      security:
+      - cookieAuth: []
+      - tokenAuth: []
+      - basicAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedOrderList'
+          description: ''
+  /api/manager/orders/{id}/:
+    get:
+      operationId: manager_orders_retrieve
+      description: Возвращает детальную карточку заказа, включая список всех позиций
+        (OrderItem), контакты клиента, адрес доставки, списанные и начисленные бонусы,
+        ответственного менеджера.
+      summary: Детали заказа (Менеджер)
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - Панель менеджера
+      security:
+      - cookieAuth: []
+      - tokenAuth: []
+      - basicAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Order'
+          description: ''
+  /api/manager/orders/{id}/assign/:
+    post:
+      operationId: manager_orders_assign_create
+      description: Назначает текущего авторизованного менеджера (request.user) ответственным
+        за сборку/доставку заказа. Если заказ был в статусе "new", автоматически переводит
+        его в статус "accepted" (Принят).
+      summary: Взять заказ в работу менеджером (Assign)
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - Панель менеджера
+      security:
+      - cookieAuth: []
+      - tokenAuth: []
+      - basicAuth: []
+      responses:
+        '200':
+          description: Менеджер успешно назначен на заказ
+        '404':
+          description: Заказ не найден
+  /api/manager/orders/{id}/status/:
+    patch:
+      operationId: manager_orders_status_partial_update
+      description: 'Обновляет статус заказа. При переводе в статус "delivered" автоматически
+        начисляются бонусы клиенту (2%). Допустимые статусы: new, accepted, assembling,
+        assembled, delivering, delivered, canceled.'
+      summary: Смена статуса заказа (Менеджер)
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - Панель менеджера
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedOrderStatusUpdateRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedOrderStatusUpdateRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedOrderStatusUpdateRequest'
+      security:
+      - cookieAuth: []
+      - tokenAuth: []
+      - basicAuth: []
+      responses:
+        '200':
+          description: Статус успешно обновлен
+        '400':
+          description: Недопустимый статус заказа
+  /api/orders/{order_id}/mock-success/:
+    post:
+      operationId: orders_mock_success_create
+      description: Подтверждает успешную оплату заказа и переводит его в статус paid
+        (Оплачен).
+      summary: Симуляция успешной оплаты
+      parameters:
+      - in: path
+        name: order_id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - Заказы и оплата
+      security:
+      - cookieAuth: []
+      - tokenAuth: []
+      - basicAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MockSuccessResponse'
+          description: ''
+  /api/orders/{order_id}/pay-qr/:
+    get:
+      operationId: orders_pay_qr_retrieve
+      description: Генерирует QR-код для оплаты заказа в Kaspi/Halyk в формате base64
+        и переводит заказ в статус awaiting_payment.
+      summary: Генерация платежного QR-кода
+      parameters:
+      - in: path
+        name: order_id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - Заказы и оплата
+      security:
+      - cookieAuth: []
+      - tokenAuth: []
+      - basicAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/QrPaymentResponse'
+          description: ''
+  /api/orders/checkout/:
+    post:
+      operationId: orders_checkout_create
+      description: 'Оформляет заказ из текущей корзины: проверяет остатки в StoreStock,
+        создает Order и OrderItem с фиксацией цен, списывает остатки и очищает корзину.'
+      summary: Оформление заказа (Checkout)
+      tags:
+      - Заказы и оплата
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CheckoutRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/CheckoutRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/CheckoutRequest'
+        required: true
+      security:
+      - cookieAuth: []
+      - tokenAuth: []
+      - basicAuth: []
+      - {}
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Order'
+          description: ''
+  /api/products/:
+    get:
+      operationId: products_list
+      description: Возвращает товары с возможностью фильтрации по категории, поисковому
+        запросу и типу фасовки (весовой/штучный).
+      summary: Каталог товаров
+      parameters:
+      - in: query
+        name: category
+        schema:
+          type: string
+        description: 'Slug категории для фильтрации (например: bakery, dairy)'
+      - in: query
+        name: is_weight
+        schema:
+          type: boolean
+        description: 'Фильтр: true — весовые товары, false — штучные'
+      - name: ordering
+        required: false
+        in: query
+        description: Which field to use when ordering the results.
+        schema:
+          type: string
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      - name: page_size
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      - in: query
+        name: search
+        schema:
+          type: string
+        description: Поисковый запрос по названию товара
+      - in: query
+        name: store_id
+        schema:
+          type: integer
+        description: ID филиала для вывода актуальных цен и остатков
+      tags:
+      - Каталог и филиалы
+      security:
+      - cookieAuth: []
+      - tokenAuth: []
+      - basicAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedProductCatalogList'
+          description: ''
+  /api/products/{id}/:
+    get:
+      operationId: products_retrieve
+      description: Возвращает подробную информацию о товаре, цену и остаток.
+      summary: Детальная карточка товара
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        required: true
+      - in: query
+        name: store_id
+        schema:
+          type: integer
+        description: ID филиала
+      tags:
+      - Каталог и филиалы
+      security:
+      - cookieAuth: []
+      - tokenAuth: []
+      - basicAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProductCatalog'
+          description: ''
+  /api/stores/:
+    get:
+      operationId: stores_list
+      description: Возвращает список всех действующих супермаркетов «Азия» с адресами
+        и контактами.
+      summary: Список филиалов
+      parameters:
+      - name: ordering
+        required: false
+        in: query
+        description: Which field to use when ordering the results.
+        schema:
+          type: string
+      - name: search
+        required: false
+        in: query
+        description: A search term.
+        schema:
+          type: string
+      tags:
+      - Каталог и филиалы
+      security:
+      - cookieAuth: []
+      - tokenAuth: []
+      - basicAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Store'
+          description: ''
+  /api/users/change-password/:
+    post:
+      operationId: users_change_password_create
+      description: Проверяет текущий пароль пользователя (old_password) и устанавливает
+        новый надежный пароль (new_password).
+      summary: Смена пароля
+      tags:
+      - Пользователи и профиль
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ChangePasswordRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/ChangePasswordRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/ChangePasswordRequest'
+        required: true
+      security:
+      - cookieAuth: []
+      - tokenAuth: []
+      - basicAuth: []
+      responses:
+        '200':
+          description: Пароль успешно обновлен
+        '400':
+          description: Ошибка валидации пароля или неверный старый пароль
+  /api/users/profile/:
+    get:
+      operationId: users_profile_retrieve
+      description: Возвращает данные авторизованного покупателя (имя, телефон, email)
+        и его актуальный бонусный баланс.
+      summary: Получение профиля текущего пользователя
+      tags:
+      - Пользователи и профиль
+      security:
+      - cookieAuth: []
+      - tokenAuth: []
+      - basicAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserProfile'
+          description: ''
+    patch:
+      operationId: users_profile_partial_update
+      description: 'Позволяет обновить контактные данные: имя (first_name / name),
+        фамилию, email и номер телефона (phone_number / phone).'
+      summary: Обновление профиля пользователя
+      tags:
+      - Пользователи и профиль
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedUserProfileRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedUserProfileRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedUserProfileRequest'
+      security:
+      - cookieAuth: []
+      - tokenAuth: []
+      - basicAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserProfile'
+          description: ''
+components:
+  schemas:
+    Cart:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        store:
+          type: integer
+          title: Филиал (склад цен и остатков)
+        store_name:
+          type: string
+          readOnly: true
+        store_address:
+          type: string
+          readOnly: true
+        session_key:
+          type: string
+          title: Ключ сессии
+          maxLength: 255
+        total_items_count:
+          type: integer
+          readOnly: true
+        total_price:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,10}(?:\.\d{0,2})?$
+          readOnly: true
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/CartItem'
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+          title: Создана
+        updated_at:
+          type: string
+          format: date-time
+          readOnly: true
+          title: Обновлена
+      required:
+      - created_at
+      - id
+      - items
+      - store
+      - store_address
+      - store_name
+      - total_items_count
+      - total_price
+      - updated_at
+    CartAddRequest:
+      type: object
+      properties:
+        product_id:
+          type: integer
+        quantity:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,7}(?:\.\d{0,3})?$
+        store_id:
+          type: integer
+      required:
+      - product_id
+      - quantity
+    CartItem:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        product:
+          allOf:
+          - $ref: '#/components/schemas/ProductShort'
+          readOnly: true
+        quantity:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,7}(?:\.\d{0,3})?$
+          title: Количество / Вес
+          description: Поддерживает дробные значения для весовых товаров (например,
+            1.500 кг) или целые для штучных
+        unit_price:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,10}(?:\.\d{0,2})?$
+          readOnly: true
+        total_price:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,10}(?:\.\d{0,2})?$
+          readOnly: true
+        available_stock:
+          type: number
+          format: double
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+          title: Добавлено
+        updated_at:
+          type: string
+          format: date-time
+          readOnly: true
+          title: Изменено
+      required:
+      - available_stock
+      - created_at
+      - id
+      - product
+      - quantity
+      - total_price
+      - unit_price
+      - updated_at
+    Category:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        name:
+          type: string
+          title: Название
+          maxLength: 255
+        slug:
+          type: string
+          title: Slug (URL)
+          maxLength: 255
+          pattern: ^[-a-zA-Z0-9_]+$
+        parent:
+          type: integer
+          nullable: true
+          title: Родительская категория
+        children:
+          type: array
+          items:
+            type: object
+            additionalProperties: {}
+          readOnly: true
+      required:
+      - children
+      - id
+      - name
+      - slug
+    ChangePasswordRequest:
+      type: object
+      description: Сериализатор смены пароля пользователя
+      properties:
+        old_password:
+          type: string
+          writeOnly: true
+          minLength: 1
+          description: Текущий пароль учетной записи
+        new_password:
+          type: string
+          writeOnly: true
+          minLength: 1
+          description: Новый надежный пароль
+      required:
+      - new_password
+      - old_password
+    CheckoutRequest:
+      type: object
+      properties:
+        client_name:
+          type: string
+          minLength: 1
+          maxLength: 255
+        client_phone:
+          type: string
+          minLength: 1
+          maxLength: 50
+        delivery_address:
+          type: string
+          minLength: 1
+          maxLength: 500
+        store_id:
+          type: integer
+          nullable: true
+        applied_bonuses:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,10}(?:\.\d{0,2})?$
+          default: '0.00'
+          description: Количество бонусов для списания
+      required:
+      - client_name
+      - client_phone
+      - delivery_address
+    Favorite:
+      type: object
+      description: Сериализатор избранного товара с подробностями Product
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        product_id:
+          type: integer
+          readOnly: true
+        product:
+          allOf:
+          - $ref: '#/components/schemas/ProductCatalog'
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+          title: Дата добавления
+      required:
+      - created_at
+      - id
+      - product
+      - product_id
+    MockSuccessResponse:
+      type: object
+      properties:
+        message:
+          type: string
+        order_id:
+          type: integer
+        total_amount:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,10}(?:\.\d{0,2})?$
+        status:
+          type: string
+        status_display:
+          type: string
+        updated_at:
+          type: string
+          format: date-time
+      required:
+      - message
+      - order_id
+      - status
+      - status_display
+      - total_amount
+      - updated_at
+    Order:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        cart_session:
+          type: string
+          title: Ключ сессии корзины
+          maxLength: 255
+        store:
+          type: integer
+          title: Филиал сборки и отгрузки
+        store_name:
+          type: string
+          readOnly: true
+        store_address:
+          type: string
+          readOnly: true
+        total_amount:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,10}(?:\.\d{0,2})?$
+          title: Сумма заказа (₸)
+        applied_bonuses:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,10}(?:\.\d{0,2})?$
+          title: Списано бонусов
+          description: Количество бонусов, списанных клиентом при оформлении заказа
+        accrued_bonuses:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,10}(?:\.\d{0,2})?$
+          title: Начислено бонусов
+          description: Количество бонусов, начисленных клиенту (2% при переходе в
+            статус «Доставлен»)
+        client_name:
+          type: string
+          title: Имя клиента
+          maxLength: 255
+        client_phone:
+          type: string
+          title: Телефон клиента
+          maxLength: 50
+        delivery_address:
+          type: string
+          title: Адрес доставки
+          maxLength: 500
+        manager:
+          type: integer
+          nullable: true
+          title: Ответственный менеджер
+        manager_name:
+          type: string
+          nullable: true
+          readOnly: true
+        status:
+          allOf:
+          - $ref: '#/components/schemas/StatusEnum'
+          title: Статус заказа
+        status_display:
+          type: string
+          readOnly: true
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/OrderItem'
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+          title: Дата создания
+        updated_at:
+          type: string
+          format: date-time
+          readOnly: true
+          title: Дата обновления
+      required:
+      - client_name
+      - client_phone
+      - created_at
+      - delivery_address
+      - id
+      - items
+      - manager_name
+      - status_display
+      - store
+      - store_address
+      - store_name
+      - updated_at
+    OrderItem:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        product:
+          allOf:
+          - $ref: '#/components/schemas/ProductShort'
+          readOnly: true
+        quantity:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,7}(?:\.\d{0,3})?$
+          title: Количество / Вес
+          description: Зафиксированный вес или количество единиц
+        price_at_moment:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,10}(?:\.\d{0,2})?$
+          title: Цена на момент заказа (₸)
+          description: Зафиксированная стоимость за 1 шт или 1 кг
+        total_price:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,10}(?:\.\d{0,2})?$
+          readOnly: true
+      required:
+      - id
+      - price_at_moment
+      - product
+      - quantity
+      - total_price
+    PaginatedOrderList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Order'
+    PaginatedProductCatalogList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/ProductCatalog'
+    PatchedCartUpdateRequest:
+      type: object
+      properties:
+        quantity:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,7}(?:\.\d{0,3})?$
+    PatchedOrderStatusUpdateRequest:
+      type: object
+      properties:
+        status:
+          allOf:
+          - $ref: '#/components/schemas/StatusEnum'
+          description: |-
+            Новый статус заказа
+
+            * `new` - Новый
+            * `accepted` - Принят
+            * `assembling` - Собирается
+            * `assembled` - Собран
+            * `delivering` - В пути
+            * `delivered` - Выдан/Доставлен
+            * `canceled` - Отменен
+            * `awaiting_payment` - Ожидает оплаты
+            * `paid` - Оплачен
+    PatchedUserProfileRequest:
+      type: object
+      description: Сериализатор профиля пользователя с балансом бонусов
+      properties:
+        name:
+          type: string
+        first_name:
+          type: string
+          title: Имя
+          maxLength: 150
+        last_name:
+          type: string
+          title: Фамилия
+          maxLength: 150
+        email:
+          title: Адрес электронной почты
+          oneOf:
+          - type: string
+            format: email
+            maxLength: 254
+          - type: string
+            maxLength: 0
+        phone_number:
+          type: string
+    ProductCatalog:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        name:
+          type: string
+          title: Название товара
+          maxLength: 255
+        sku:
+          type: string
+          title: Артикул / Код товара (SKU)
+          maxLength: 64
+        barcode:
+          type: string
+          title: Штрихкод
+          maxLength: 64
+        description:
+          type: string
+          title: Описание
+        image:
+          type: string
+          nullable: true
+          readOnly: true
+        is_weight:
+          type: boolean
+          title: Весовой товар
+          description: 'Если включено: товар весовой (цена за кг, учет в граммах),
+            иначе — штучный'
+        category:
+          allOf:
+          - $ref: '#/components/schemas/Category'
+          readOnly: true
+        price:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,10}(?:\.\d{0,2})?$
+          nullable: true
+          readOnly: true
+        stock:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,9}(?:\.\d{0,3})?$
+          readOnly: true
+      required:
+      - category
+      - id
+      - image
+      - name
+      - price
+      - sku
+      - stock
+    ProductShort:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        name:
+          type: string
+          title: Название товара
+          maxLength: 255
+        sku:
+          type: string
+          title: Артикул / Код товара (SKU)
+          maxLength: 64
+        barcode:
+          type: string
+          title: Штрихкод
+          maxLength: 64
+        is_weight:
+          type: boolean
+          title: Весовой товар
+          description: 'Если включено: товар весовой (цена за кг, учет в граммах),
+            иначе — штучный'
+        category_name:
+          type: string
+          readOnly: true
+        image:
+          type: string
+          nullable: true
+          readOnly: true
+      required:
+      - category_name
+      - id
+      - image
+      - name
+      - sku
+    QrPaymentResponse:
+      type: object
+      properties:
+        order_id:
+          type: integer
+        total_amount:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,10}(?:\.\d{0,2})?$
+        currency:
+          type: string
+          default: KZT
+        status:
+          type: string
+        status_display:
+          type: string
+        qr_text:
+          type: string
+        qr_code_base64:
+          type: string
+        qr_code_data_uri:
+          type: string
+      required:
+      - order_id
+      - qr_code_base64
+      - qr_code_data_uri
+      - qr_text
+      - status
+      - status_display
+      - total_amount
+    StatusEnum:
+      enum:
+      - new
+      - accepted
+      - assembling
+      - assembled
+      - delivering
+      - delivered
+      - canceled
+      - awaiting_payment
+      - paid
+      type: string
+      description: |-
+        * `new` - Новый
+        * `accepted` - Принят
+        * `assembling` - Собирается
+        * `assembled` - Собран
+        * `delivering` - В пути
+        * `delivered` - Выдан/Доставлен
+        * `canceled` - Отменен
+        * `awaiting_payment` - Ожидает оплаты
+        * `paid` - Оплачен
+    Store:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        name:
+          type: string
+          title: Название филиала
+          maxLength: 255
+        address:
+          type: string
+          title: Адрес
+          maxLength: 255
+        phone:
+          type: string
+          title: Телефон
+          maxLength: 100
+        is_active:
+          type: boolean
+          title: Активен
+      required:
+      - address
+      - id
+      - name
+    UserProfile:
+      type: object
+      description: Сериализатор профиля пользователя с балансом бонусов
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        username:
+          type: string
+          readOnly: true
+          title: Имя пользователя
+          description: Обязательное поле. Не более 150 символов. Только буквы, цифры
+            и символы @/./+/-/_.
+        name:
+          type: string
+        first_name:
+          type: string
+          title: Имя
+          maxLength: 150
+        last_name:
+          type: string
+          title: Фамилия
+          maxLength: 150
+        email:
+          title: Адрес электронной почты
+          oneOf:
+          - type: string
+            format: email
+            maxLength: 254
+          - type: string
+            maxLength: 0
+        phone_number:
+          type: string
+        bonus_balance:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,10}(?:\.\d{0,2})?$
+          readOnly: true
+        date_joined:
+          type: string
+          format: date-time
+          readOnly: true
+          title: Дата регистрации
+      required:
+      - bonus_balance
+      - date_joined
+      - id
+      - username
+  securitySchemes:
+    basicAuth:
+      type: http
+      scheme: basic
+    cookieAuth:
+      type: apiKey
+      in: cookie
+      name: sessionid
+    tokenAuth:
+      type: apiKey
+      in: header
+      name: Authorization
+      description: Token-based authentication with required prefix "Token"

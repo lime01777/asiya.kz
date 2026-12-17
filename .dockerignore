@@ -1,0 +1,17 @@
+venv/
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+*.log
+.git/
+.gitignore
+.gemini/
+asiya_frontend/node_modules/
+asiya_frontend/.next/
+node_modules/
+staticfiles/
+media/
+data/

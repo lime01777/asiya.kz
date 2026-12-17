@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Супермаркет «Азия» в Костанае — доставка горячего хлеба, кулинарии и продуктов</title>
+    <meta name="description" content="Официальный интернет-магазин сети супермаркетов «Азия» в Костанае (asiya.kz). Горячий хлеб из собственной пекарни, торты, домашняя кулинария и свежие продукты с доставкой до двери за 30–45 минут." />
+    <link rel="manifest" href="manifest.json" />
+    <link rel="stylesheet" href="styles.css?v=13" />
+</head>
+<body>
+
+    <!-- =================================================================== -->
+    <!-- ЕДИНЫЙ СОВРЕМЕННЫЙ HEADER (В СТИЛЕ ЯНДЕКС ЛАВКИ / САМОКАТА / ARBUZ) -->
+    <!-- =================================================================== -->
+    <header class="app-header">
+        <div class="container header-main-row">
+            <!-- Логотип -->
+            <a href="#" class="brand-logo" onclick="switchPage('catalog'); return false;">
+                <div class="logo-mark">А</div>
+                <div>
+                    <span class="logo-title">АЗИЯ</span>
+                    <span class="logo-subtitle">Костанай · с 2003 г.</span>
+                </div>
+            </a>
+
+            <!-- Переключатель Доставка / Самовывоз + Выбор из 6 супермаркетов прямо в шапке -->
+            <div class="header-location-pill">
+                <div class="mode-toggle-group" role="tablist">
+                    <button id="modeDeliveryBtn" class="mode-pill-btn active" onclick="setFulfillmentMode('delivery')">
+                        Доставка 30–45 мин
+                    </button>
+                    <button id="modePickupBtn" class="mode-pill-btn" onclick="setFulfillmentMode('pickup')">
+                        Самовывоз
+                    </button>
+                </div>
+                <select id="storeSelect" class="header-branch-select" onchange="changeStore(this.value)" aria-label="Филиал супермаркета Азия"></select>
+            </div>
+
+            <!-- Живой поиск по каталогу (100+ товаров) с выпадающими результатами -->
+            <div class="header-search" id="headerSearchWrap">
+                <span class="header-search-icon">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                </span>
+                <input
+                    type="search"
+                    id="searchInput"
+                    placeholder="Найти среди 100+ товаров: горячий хлеб, конфеты Баян Сулу, молоко ДЕП, пельмени..."
+                    onfocus="openSearchDropdown()"
+                    oninput="switchPage('catalog'); renderCatalog(); renderSearchDropdown();"
+                    style="padding-right:42px;"
+                />
+                <button
+                    type="button"
+                    id="voiceSearchBtn"
+                    onclick="startVoiceSearch()"
+                    title="Голосовой поиск по каталогу"
+                    style="position:absolute; right:10px; top:50%; transform:translateY(-50%); border:none; background:var(--brand-soft); color:var(--brand-dark); width:28px; height:28px; border-radius:50%; cursor:pointer; display:flex; align-items:center; justify-content:center; font-size:13px;"
+                >
+                    🎙️
+                </button>
+                <input type="checkbox" id="promoOnlyCheckbox" style="display:none;" />
+                <div id="liveSearchDropdown" class="search-dropdown-panel" style="display:none;"></div>
+            </div>
+
+            <!-- Бонусная карта, Профиль и Корзина -->
+            <div class="header-right-actions">
+                <div class="mode-toggle-group" style="background:var(--bg); border:1px solid var(--border); padding:2px; border-radius:99px;">
+                    <button type="button" id="langBtnRu" class="mode-pill-btn active" style="padding:5px 9px; font-size:11.5px;" onclick="setSiteLanguage('ru')">РУС</button>
+                    <button type="button" id="langBtnKz" class="mode-pill-btn" style="padding:5px 9px; font-size:11.5px;" onclick="setSiteLanguage('kz')">ҚАЗ</button>
+                </div>
+
+                <div class="bonus-chip" onclick="openProfileModal('overview')" title="Бонусная карта «Азия Клуб» — кешбэк до 10%">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#b45309" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="3"></rect><line x1="2" y1="10" x2="22" y2="10"></line></svg>
+                    <div>
+                        <strong id="headerBonusBalance">1 450 ₸</strong>
+                        <span id="headerBonusTierLabel">Азия Клуб · 5%</span>
+                    </div>
+                </div>
+
+                <button class="header-icon-btn" onclick="openProfileModal('overview')">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                    <span id="headerProfileBtnLabel">Личный кабинет</span>
+                </button>
+
+                <button class="header-cart-btn" onclick="openCartModal()">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
+                    <span>Корзина</span>
+                    <span class="header-cart-pill" id="headerCartTotal">0 ₸</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Вторая полоса: разделы магазина и сервисные модули (ТСД / CMS) -->
+        <nav class="header-subbar">
+            <div class="container header-subbar-inner">
+                <div class="nav-links-group">
+                    <button class="nav-tab-btn active" data-page="catalog" onclick="switchPage('catalog')">
+                        Витрина продуктов
+                    </button>
+                    <button class="nav-tab-btn" data-page="production" onclick="switchPage('production')">
+                        Пекарня и Торты на заказ
+                    </button>
+                    <button class="nav-tab-btn" data-page="stores" onclick="switchPage('stores')">
+                        6 супермаркетов в Костанае
+                    </button>
+                    <button class="nav-tab-btn" data-page="delivery" onclick="switchPage('delivery')">
+                        Доставка и оплата
+                    </button>
+                    <button class="nav-tab-btn" data-page="about" onclick="switchPage('about')">
+                        О сети «Азия» (с 2003 г.)
+                    </button>
+                    <button class="nav-tab-btn" data-page="profile" onclick="switchPage('profile')">
+                        Личный кабинет «Азия Клуб»
+                    </button>
+                </div>
+
+                <div class="staff-tools-group">
+                    <button class="staff-pill-btn nav-tab-btn" data-page="picker" onclick="switchPage('picker')">
+                        Терминал сборщика (ТСД)
+                    </button>
+                    <button class="staff-pill-btn nav-tab-btn" data-page="admin" onclick="switchPage('admin')">
+                        Админ-панель (CMS без 1С)
+                    </button>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- =================================================================== -->
+    <!-- РАЗДЕЛ 1: ГЛАВНАЯ ВИТРИНА В СТИЛЕ ЯНДЕКС ЛАВКИ / САМОКАТА (3 КОЛОНКИ)-->
+    <!-- =================================================================== -->
+    <main id="page-catalog" class="container page-section active">
+        <div class="lavka-grid-layout">
+            <!-- ЛЕВАЯ КОЛОНКА: КАТАЛОГ С МИНИ-ФОТОГРАФИЯМИ КАТЕГОРИЙ -->
+            <aside class="lavka-left-sidebar">
+                <div class="catalog-sidebar-heading">Каталог «Азия»</div>
+                <ul class="category-list" id="categoryList"></ul>
+            </aside>
+
+            <!-- ЦЕНТРАЛЬНАЯ КОЛОНКА: БАННЕРЫ-ИСТОРИИ + ЧИПСЫ + ПОЛКИ ОТДЕЛОВ -->
+            <section class="lavka-center-feed">
+                <!-- Живой трекер активного заказа покупателя (как в Яндекс Лавке / Самокате) -->
+                <div id="liveOrderTrackerBox"></div>
+
+                <!-- Интерактивные Сторис-Хайлайты супермаркета «Азия» (как в Лавке / Самокате / Kaspi) -->
+                <div id="storiesCarouselBar" class="stories-highlights-bar"></div>
+
+                <!-- 3 современные промо-карточки в ряд (как в Arbuz.kz / Самокате) -->
+                <div class="promo-stories-grid">
+                    <div class="promo-story-card story-bakery" onclick="selectCategory('bakery')">
+                        <span class="story-badge">Собственная пекарня · Немецкая технология</span>
+                        <div>
+                            <h2>Горячий хлеб, сдоба и рулеты прямо из печи</h2>
+                            <p>Выпекаем несколько раз в день в каждом из 6 супермаркетов Костаная</p>
+                            <span class="story-action-pill">Перейти в пекарню →</span>
+                        </div>
+                    </div>
+
+                    <div class="promo-story-card story-cakes" onclick="selectCategory('confectionery')">
+                        <span class="story-badge">Кондитерский цех «Азия»</span>
+                        <div>
+                            <h2>Пирожное «Мечта» и авторские торты</h2>
+                            <p>Медовый, Красный бархат и праздничные торты на заказ</p>
+                            <span class="story-action-pill">Выбрать десерт →</span>
+                        </div>
+                    </div>
+
+                    <div class="promo-story-card story-culinary" onclick="selectCategory('culinary')">
+                        <span class="story-badge">Готовим сегодня</span>
+                        <div>
+                            <h2>Домашняя кулинария и пельмени ручной лепки</h2>
+                            <p>Свежие салаты, горячие вторые блюда и полуфабрикаты</p>
+                            <span class="story-action-pill">Готовая еда →</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Панель быстрых фильтров и сортировки -->
+                <div class="feed-toolbar" id="catalogAnchor">
+                    <div class="quick-chips" id="quickChipsContainer">
+                        <button class="quick-chip-btn active" data-filter="all" onclick="setQuickFilter('all')">Витрина по отделам</button>
+                        <button class="quick-chip-btn" data-filter="own_prod" onclick="setQuickFilter('own_prod')">Собственное производство «Азия»</button>
+                        <button class="quick-chip-btn" data-filter="promo" onclick="setQuickFilter('promo')">Скидки до −20%</button>
+                        <button class="quick-chip-btn" data-filter="weighted" onclick="setQuickFilter('weighted')">Весовые (100 г / 500 г / 1 кг)</button>
+                        <button class="quick-chip-btn" data-filter="novelty" onclick="setQuickFilter('novelty')">Новинки месяца</button>
+                        <button class="quick-chip-btn" data-filter="szpt" onclick="setQuickFilter('szpt')">СПК «Тобол» (СЗПТ)</button>
+                        <button class="quick-chip-btn" data-filter="halal" onclick="setQuickFilter('halal')">🌙 Халяль / Без свинины</button>
+                        <button class="quick-chip-btn" data-filter="fitness" onclick="setQuickFilter('fitness')">🥗 Фитнес и белок</button>
+                        <button class="quick-chip-btn" data-filter="favorites" onclick="setQuickFilter('favorites')">♥ Избранное</button>
+                    </div>
+
+                    <select id="sortSelect" class="sort-select" onchange="renderCatalog()">
+                        <option value="popular">По популярности</option>
+                        <option value="discount">По размеру скидки</option>
+                        <option value="price_asc">Сначала дешевле</option>
+                        <option value="price_desc">Сначала дороже</option>
+                    </select>
+                </div>
+
+                <!-- Фильтр по локальным брендам Костаная и производителям -->
+                <div id="brandChipsBar" class="brand-chips-bar"></div>
+
+                <!-- Готовые продуктовые наборы и корзины в 1 клик (как в Arbuz.kz / Лавке) -->
+                <div id="readyBundlesSection"></div>
+
+                <!-- Кулинарный гид: Рецепты от шеф-повара «Азия» с покупкой ингредиентов в 1 клик -->
+                <div id="recipesShowcaseSection"></div>
+
+                <!-- Заголовок текущего раздела -->
+                <div class="shelf-header" id="singleShelfHeader">
+                    <div>
+                        <h2 id="currentCategoryTitle">Все товары магазина</h2>
+                        <p class="shelf-subtitle" id="currentCategorySubcategories"></p>
+                    </div>
+                    <span id="catalogCountLabel" style="font-size:12.5px; color:var(--text-muted); font-weight:700; white-space:nowrap;"></span>
+                </div>
+
+                <!-- Контейнер секционных полок по отделам (когда выбрана главная витрина) -->
+                <div id="departmentShelvesContainer"></div>
+
+                <!-- Чистая современная сетка карточек товаров (когда выбран отдел или фильтр) -->
+                <div class="products-grid" id="productsGrid"></div>
+
+                <!-- Скрытый контейнер для обратной совместимости -->
+                <div id="featuredWeightedShowcase" style="display:none;"></div>
+                <div id="heroStoreInfoBox" style="display:none;"></div>
+                <div id="visualCategoriesStrip" style="display:none;"></div>
+            </section>
+
+            <!-- ПРАВАЯ КОЛОНКА: ЖИВАЯ КОРЗИНА КАК В ЯНДЕКС ЛАВКЕ И САМОКАТЕ -->
+            <aside class="lavka-right-cart" id="desktopSideCart"></aside>
+        </div>
+    </main>
+
+    <!-- =================================================================== -->
+    <!-- РАЗДЕЛ 2: СОБСТВЕННОЕ ПРОИЗВОДСТВО И ИНДИВИДУАЛЬНЫЙ ЗАКАЗ ТОРТОВ    -->
+    <!-- =================================================================== -->
+    <section id="page-production" class="container page-section">
+        <div class="content-card">
+            <span class="bento-pill" style="background:var(--brand-soft); color:var(--brand-dark);">
+                Собственное производство «Азия» — около 50% площадей наших торговых домов
+            </span>
+            <h1 style="font-size:26px; margin:10px 0 14px;">
+                Пекарня, кондитерская и кулинария «Азия» — готовим с душой по домашним рецептам
+            </h1>
+
+            <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap:18px; margin-top:16px;">
+                <div style="background:var(--bg); padding:20px; border-radius:var(--radius-lg);">
+                    <h3 style="font-size:17px; margin-bottom:8px; color:var(--brand-dark);">Пекарня «Азия»</h3>
+                    <p style="font-size:13.5px; color:var(--text-secondary);">
+                        Наш хлеб — визитная карточка сети. При запуске технологий выпечки мы привлекали технологов-наставников из Германии.
+                        Мы сохранили традиции выпечки настоящего формового хлеба с хрустящей корочкой и плотным ароматным мякишем, за которым приезжают покупатели со всего города и районов области.
+                    </p>
+                </div>
+
+                <div style="background:var(--bg); padding:20px; border-radius:var(--radius-lg);">
+                    <h3 style="font-size:17px; margin-bottom:8px; color:var(--brand-dark);">Кондитерский цех и торты</h3>
+                    <p style="font-size:13.5px; color:var(--text-secondary);">
+                        На витрине онлайн-каталога вы всегда найдете классические бисквитные, медовые, песочные и муссовые торты, а также любимые костанайцами пирожные (включая легендарное пирожное «Мечта»). Каждый месяц вводится минимум по 2 вкусные новинки!
+                    </p>
+                </div>
+
+                <div style="background:var(--bg); padding:20px; border-radius:var(--radius-lg);">
+                    <h3 style="font-size:17px; margin-bottom:8px; color:var(--brand-dark);">Домашняя кулинария</h3>
+                    <p style="font-size:13.5px; color:var(--text-secondary);">
+                        Мы готовим небольшими партиями в течение дня, используя только свежие овощи, охлажденное мясо и качественные соусы. В меню — классические и фирменные салаты, горячие мясные и рыбные блюда, блинчики и пельмени ручной лепки.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Интерактивное табло выхода горячего хлеба из печей в 6 филиалах -->
+            <div style="margin-top:22px; background:linear-gradient(135deg, #FFFBEB 0%, #FFFFFF 100%); border:1.5px solid #FDE68A; border-radius:var(--radius-lg); padding:20px;">
+                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+                    <div>
+                        <span class="bento-pill" style="background:#D97706; color:#fff; margin-bottom:4px;">🔥 Онлайн-табло пекарни «Азия»</span>
+                        <h3 style="font-size:18px; margin:4px 0 2px;">График выхода горячей выпечки из печи по часам</h3>
+                        <p style="font-size:12.5px; color:var(--text-secondary); margin:0;">Заказывайте к моменту выемки из печи — курьер привезет хлеб и сдобу в термосумке еще горячими!</p>
+                    </div>
+                </div>
+                <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:12px;">
+                    <div style="background:#fff; border:1px solid #FDE68A; border-radius:14px; padding:14px; display:flex; flex-direction:column; justify-content:space-between; gap:10px;">
+                        <div>
+                            <div style="font-size:12px; font-weight:800; color:#B45309;">08:30 – 10:30 · Утренняя выпечка</div>
+                            <strong style="font-size:14.5px; display:block; margin:4px 0;">Формовой хлеб, багеты и круассаны</strong>
+                            <span style="font-size:12px; color:var(--text-muted);">Хрустящая корочка к утреннему кофе и завтраку</span>
+                        </div>
+                        <button type="button" class="btn-outline" style="font-size:12px; padding:7px 12px;" onclick="changeCartQty(201, 1); changeCartQty(215, 1);">
+                            + Хлеб и круассаны в корзину
+                        </button>
+                    </div>
+                    <div style="background:#fff; border:1px solid #FDE68A; border-radius:14px; padding:14px; display:flex; flex-direction:column; justify-content:space-between; gap:10px;">
+                        <div>
+                            <div style="font-size:12px; font-weight:800; color:#B45309;">11:30 – 13:30 · Сдоба и тандыр</div>
+                            <strong style="font-size:14.5px; display:block; margin:4px 0;">Рулет с маком, самса, лепешки и баурсаки</strong>
+                            <span style="font-size:12px; color:var(--text-muted);">Сочная маковая начинка и горячая слоеная самса с говядиной</span>
+                        </div>
+                        <button type="button" class="btn-outline" style="font-size:12px; padding:7px 12px;" onclick="changeCartQty(101, 1); changeCartQty(214, 2);">
+                            + Рулет с маком и самсу в корзину
+                        </button>
+                    </div>
+                    <div style="background:#fff; border:1px solid #FDE68A; border-radius:14px; padding:14px; display:flex; flex-direction:column; justify-content:space-between; gap:10px;">
+                        <div>
+                            <div style="font-size:12px; font-weight:800; color:#B45309;">14:00 – 16:30 · Горячая кулинария</div>
+                            <strong style="font-size:14.5px; display:block; margin:4px 0;">Пицца, пироги с курицей, плов и котлеты</strong>
+                            <span style="font-size:12px; color:var(--text-muted);">Сытный домашний обед для дома и офиса</span>
+                        </div>
+                        <button type="button" class="btn-outline" style="font-size:12px; padding:7px 12px;" onclick="changeCartQty(304, 1); changeCartQty(310, 1);">
+                            + Пирог и плов в корзину
+                        </button>
+                    </div>
+                    <div style="background:#fff; border:1px solid #FDE68A; border-radius:14px; padding:14px; display:flex; flex-direction:column; justify-content:space-between; gap:10px;">
+                        <div>
+                            <div style="font-size:12px; font-weight:800; color:#0A8754;">17:30 – 20:30 · Вечерняя партия к ужину</div>
+                            <strong style="font-size:14.5px; display:block; margin:4px 0;">Горячий формовой и ржаной хлеб, салаты</strong>
+                            <span style="font-size:12px; color:var(--text-muted);">Свежая партия хлеба к возвращению с работы</span>
+                        </div>
+                        <button type="button" class="btn-outline" style="font-size:12px; padding:7px 12px;" onclick="changeCartQty(201, 1); changeCartQty(210, 1);">
+                            + Белый и ржаной хлеб в корзину
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Витрина хитов собственного производства прямо внутри раздела -->
+        <div class="content-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:14px;">
+                <div>
+                    <h2 style="font-size:21px; margin:0 0 4px;">Витрина собственного производства «Азия» (в наличии сегодня)</h2>
+                    <p style="font-size:13px; color:var(--text-muted); margin:0;">Переключайте цех и добавляйте свежую выпечку, торты, салаты и домашние полуфабрикаты прямо в корзину</p>
+                </div>
+                <div style="display:flex; gap:8px; flex-wrap:wrap;" id="productionDeptTabs">
+                    <button type="button" class="quick-chip-btn active" onclick="renderProductionShowcase('all', this)">Все цеха</button>
+                    <button type="button" class="quick-chip-btn" onclick="renderProductionShowcase('bakery', this)">🥖 Пекарня</button>
+                    <button type="button" class="quick-chip-btn" onclick="renderProductionShowcase('confectionery', this)">🎂 Торты и «Мечта»</button>
+                    <button type="button" class="quick-chip-btn" onclick="renderProductionShowcase('culinary', this)">🥗 Кулинария и салаты</button>
+                    <button type="button" class="quick-chip-btn" onclick="renderProductionShowcase('semi_finished', this)">🥟 Пельмени и манты</button>
+                </div>
+            </div>
+            <div class="products-grid" id="productionShowcaseGrid"></div>
+        </div>
+
+        <!-- Банкетные и фуршетные сеты для праздников, офиса и дастархана -->
+        <div class="content-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+                <div>
+                    <span class="bento-pill" style="background:#EFF6FF; color:#1D4ED8; margin-bottom:4px;">🎉 Кейтеринг и банкетное меню «Азия»</span>
+                    <h2 style="font-size:21px; margin:4px 0;">Готовые праздничные столы и фуршетные сеты в 1 клик</h2>
+                    <p style="font-size:13px; color:var(--text-muted); margin:0;">Для дня рождения в офисе, семейного застолья, новоселья или кудалыка — привозим горячим к назначенному часу</p>
+                </div>
+            </div>
+            <div class="bundles-grid" id="banquetSetsGrid"></div>
+        </div>
+
+        <div class="content-card">
+            <h2 style="font-size:22px; margin-bottom:6px;">Оформить индивидуальный заказ торта (юбилей, свадьба, детский праздник)</h2>
+            <p style="font-size:14px; color:var(--text-muted); margin-bottom:20px;">
+                Рекомендуем оформлять индивидуальный заказ за 2–3 дня до торжества, чтобы кондитеры «Азии» согласовали с вами начинку, вес и декор любой сложности.
+            </p>
+            <form onsubmit="submitCustomCakeOrder(event)">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Повод / Торжество</label>
+                        <select id="cakeEvent" required>
+                            <option value="День рождения">День рождения</option>
+                            <option value="Детский праздник">Детский праздник</option>
+                            <option value="Юбилей">Юбилей</option>
+                            <option value="Свадьба">Свадьба</option>
+                            <option value="Корпоративное событие">Корпоративное событие</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Основа и начинка</label>
+                        <select id="cakeFilling" onchange="updateCakeCalculator()" required>
+                            <option value="Фирменный медовый со сметанным кремом" data-price="4800">Фирменный медовый со сметанным кремом (4 800 ₸/кг)</option>
+                            <option value="Сливочно-ягодный бисквит (клубника/малина)" data-price="5400">Сливочно-ягодный бисквит (5 400 ₸/кг)</option>
+                            <option value="Красный бархат с крем-чизом" data-price="5600">Красный бархат с крем-чизом (5 600 ₸/кг)</option>
+                            <option value="Шоколадный трюфель / Прага" data-price="5500">Шоколадный трюфель / Прага (5 500 ₸/кг)</option>
+                            <option value="Нежный муссовый торт" data-price="6200">Нежный муссовый торт (6 200 ₸/кг)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Желаемый вес (кг, шаг 0.5 кг, от 1.5 кг)</label>
+                        <input type="number" id="cakeWeight" min="1.5" max="15" step="0.5" value="2.0" oninput="updateCakeCalculator()" required />
+                    </div>
+                    <div class="form-group">
+                        <label>Оформление и декор</label>
+                        <select id="cakeDecorSelect" onchange="updateCakeCalculator()">
+                            <option value="Классическое оформление и кремовая надпись" data-extra="0">Классическое оформление + надпись (0 ₸)</option>
+                            <option value="Свежие ягоды, голубика и бельгийский шоколад" data-extra="2500">Свежие ягоды и шоколад (+2 500 ₸)</option>
+                            <option value="Праздничный декор: фигурки / фотопечать / топпер" data-extra="3500">Фигурки / фотопечать / топпер (+3 500 ₸)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Филиал «Азия» для получения или доставки</label>
+                        <select id="cakeStoreSelect"></select>
+                    </div>
+                    <div class="form-group">
+                        <label>Ваше имя</label>
+                        <input type="text" id="cakeCustomerName" value="Алия Сарсенова" required />
+                    </div>
+                    <div class="form-group">
+                        <label>Телефон (WhatsApp для согласования эскиза)</label>
+                        <input type="tel" id="cakeCustomerPhone" value="+7 (777) 241-55-89" required />
+                    </div>
+                    <div class="form-group full">
+                        <label>Надпись на торте и пожелания по оформлению</label>
+                        <textarea id="cakeNotes" rows="3" placeholder="Например: Надпись «С Юбилеем, любимая мама!», украсить свежими ягодами и белым шоколадом..."></textarea>
+                    </div>
+                </div>
+                <div id="cakePriceEstimateBox" style="background:var(--brand-soft); border:1px solid var(--brand-border); border-radius:14px; padding:14px 18px; margin-bottom:16px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;"></div>
+                <button type="submit" class="btn-primary-solid" style="max-width:360px;">
+                    Отправить заявку в кондитерский цех «Азия»
+                </button>
+            </form>
+            <div id="customCakeSuccessBox" style="margin-top:14px;"></div>
+        </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- РАЗДЕЛ 3: ПОЛНАЯ БАЗА 6 ФИЛИАЛОВ И ТОЧЕК САМОВЫВОЗА В Г. КОСТАНАЙ   -->
+    <!-- =================================================================== -->
+    <section id="page-stores" class="container page-section">
+        <div class="content-card">
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:14px; margin-bottom:14px;">
+                <div>
+                    <h1 style="font-size:24px; margin-bottom:6px;">
+                        Адреса, телефоны и график работы 6 супермаркетов «Азия» в г. Костанай
+                    </h1>
+                    <p style="font-size:14px; color:var(--text-muted); margin:0;">
+                        Выберите любой из 6 филиалов для привязки цен и остатков каталога, оформления самовывоза (Click &amp; Collect) или быстрой доставки по вашему району.
+                    </p>
+                </div>
+                <div style="display:flex; gap:8px; flex-wrap:wrap;" id="storesFilterBar">
+                    <button type="button" class="quick-chip-btn active" onclick="filterStoresDirectory('all', this)">Все 6 филиалов</button>
+                    <button type="button" class="quick-chip-btn" onclick="filterStoresDirectory('late', this)">🌙 До 22:30–23:00</button>
+                    <button type="button" class="quick-chip-btn" onclick="filterStoresDirectory('kso', this)">🖥️ Кассы самообслуживания (КСО)</button>
+                    <button type="button" class="quick-chip-btn" onclick="filterStoresDirectory('cafe', this)">☕ Кафетерий и кофе</button>
+                    <button type="button" class="quick-chip-btn" onclick="filterStoresDirectory('bakery', this)">🥖 Собственная пекарня</button>
+                </div>
+            </div>
+        </div>
+        <div class="stores-cards-grid" id="storesDirectoryGrid"></div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- РАЗДЕЛ 4: ДОСТАВКА, ОПЛАТА И ЧАСТО ЗАДАВАЕМЫЕ ВОПРОСЫ (FAQ)         -->
+    <!-- =================================================================== -->
+    <section id="page-delivery" class="container page-section">
+        <div class="content-card">
+            <h1 style="font-size:24px; margin-bottom:16px;">
+                Условия доставки по районам Костаная, способы оплаты и FAQ
+            </h1>
+
+            <!-- Интерактивный калькулятор районов доставки г. Костанай -->
+            <div style="background:linear-gradient(135deg, #F0FDF4 0%, #FFFFFF 100%); border:1.5px solid #BBF7D0; border-radius:var(--radius-lg); padding:20px; margin-bottom:24px;">
+                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:14px;">
+                    <div>
+                        <span class="bento-pill" style="background:var(--brand); color:#fff; margin-bottom:6px;">📍 Интерактивный калькулятор зон Костаная</span>
+                        <h3 style="font-size:18px; margin:4px 0 2px;">Выберите ваш район или микрорайон Костаная</h3>
+                        <p style="font-size:13px; color:var(--text-muted); margin:0;">Система автоматически закрепит ближайший из 6 супермаркетов «Азия» и рассчитает время доставки горячего хлеба</p>
+                    </div>
+                </div>
+                <div style="display:grid; grid-template-columns:1fr 1.3fr; gap:16px; align-items:center;">
+                    <div>
+                        <label style="font-size:12px; font-weight:700; color:var(--text-secondary); display:block; margin-bottom:6px;">Район / жилой массив г. Костанай:</label>
+                        <select id="deliveryDistrictSelect" onchange="calculateDeliveryZone()" style="width:100%; padding:12px 14px; border-radius:12px; border:1.5px solid var(--border); font-size:14px; font-weight:700;">
+                            <option value="zhanakala">ЖК «Жана Кала» / пр. Абая / ГАИ</option>
+                            <option value="center">Центр / Сити-Центр / ул. Алтынсарина / ЦУМ</option>
+                            <option value="mkr9">5, 6, 7, 8, 9 микрорайоны / Астыкжан</option>
+                            <option value="zapadny">мкр «Западный» / КЖБИ / ул. Чернышевского</option>
+                            <option value="vokzal">Привокзальный район / ЖД Вокзал / ул. Б. Майлина</option>
+                            <option value="sklad">Район Складской / ул. Рабочая / СХИ</option>
+                            <option value="yubileyny">мкр «Юбилейный» / мкр «Алтын Арман» / мкр «Береке»</option>
+                            <option value="ksk">КСК / Бульвар Молодежи / Курганский</option>
+                            <option value="aeroport">мкр «Аэропорт» / Северо-Западный квартал</option>
+                            <option value="kunai">мкр «Кунай» / п. Затобольск (г. Тобыл) / п. Мичуринское</option>
+                        </select>
+                    </div>
+                    <div id="deliveryZoneResultBox" style="background:#fff; border:1px solid var(--border); border-radius:14px; padding:14px 18px;">
+                        <!-- Заполняется из calculateDeliveryZone() -->
+                    </div>
+                </div>
+            </div>
+
+            <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap:22px; margin-bottom:24px;">
+                <div>
+                    <h3 style="font-size:17px; color:var(--brand-dark); margin-bottom:10px;">Как работает доставка по г. Костанай</h3>
+                    <ul style="padding-left:18px; font-size:14px; display:flex; flex-direction:column; gap:10px; color:var(--text-secondary);">
+                        <li><strong>Сборка в ближайшем супермаркете:</strong> Заказ передается в филиал сети «Азия», расположенный ближе всего к вашему адресу, что гарантирует доставку теплой выпечки и охлажденных продуктов за 30–45 минут.</li>
+                        <li><strong>График приема и доставки заказов:</strong> Заказы на сайте принимаются круглосуточно. Курьерская доставка работает ежедневно с <strong>09:00 до 21:30</strong>.</li>
+                        <li><strong>Товарное соседство и термоупаковка:</strong> Горячий хлеб и кулинария, заморозка, охлажденные продукты и бытовая химия упаковываются в отдельные пакеты.</li>
+                        <li><strong>Оплата за точный вес:</strong> После контрольного взвешивания весовых товаров сборщиком сумма корректируется с точностью до грамма.</li>
+                        <li><strong>Самовывоз (Click &amp; Collect) из 6 филиалов:</strong> Бесплатная сборка от 30 минут, выдача без очереди.</li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 style="font-size:17px; color:var(--brand-dark); margin-bottom:10px;">Способы оплаты</h3>
+                    <ul style="padding-left:18px; font-size:14px; display:flex; flex-direction:column; gap:10px; color:var(--text-secondary);">
+                        <li><strong>Kaspi QR и удаленный счет в приложении Kaspi.kz</strong> — быстрая оплата онлайн после точного взвешивания заказа или при получении.</li>
+                        <li><strong>Банковские карты (Visa, Mastercard)</strong> — онлайн или через POS-терминал курьера.</li>
+                        <li><strong>Apple Pay, Google Pay, Samsung Pay</strong> — при самовывозе и курьеру.</li>
+                        <li><strong>Наличными</strong> — курьеру при получении или на кассе магазина (с предоставлением фискального чека).</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Часто задаваемые вопросы (FAQ) -->
+            <div style="border-top:1px solid var(--border); padding-top:20px;">
+                <h3 style="font-size:19px; margin-bottom:14px;">Часто задаваемые вопросы покупателей (FAQ)</h3>
+                <div class="faq-accordion" style="display:flex; flex-direction:column; gap:10px;">
+                    <details class="faq-item" open style="background:var(--bg); border:1px solid var(--border); border-radius:12px; padding:12px 16px;">
+                        <summary style="font-weight:800; font-size:14px; cursor:pointer;">Как рассчитывается цена, если я заказал весовой салат, рулет с маком или яблоки?</summary>
+                        <p style="font-size:13.5px; color:var(--text-secondary); margin:8px 0 0;">В корзине указывается ориентировочная стоимость. Сборщик в супермаркете «Азия» взвешивает товар на сертифицированных электронных весах (штрихкод с префиксом <code>22</code>) и сканирует этикетку в ТСД. Итоговый счет в Kaspi.kz выставляется строго до грамма.</p>
+                    </details>
+                    <details class="faq-item" style="background:var(--bg); border:1px solid var(--border); border-radius:12px; padding:12px 16px;">
+                        <summary style="font-weight:800; font-size:14px; cursor:pointer;">Приедет ли формовой хлеб «Азия» действительно горячим?</summary>
+                        <p style="font-size:13.5px; color:var(--text-secondary); margin:8px 0 0;">Да! Печи в наших филиалах выдают свежую партию каждые 2–3 часа. Сборщик упаковывает горячий хлеб и выпечку в крафт-пакет и отдельный термобокс отдельно от охлажденных и замороженных продуктов.</p>
+                    </details>
+                    <details class="faq-item" style="background:var(--bg); border:1px solid var(--border); border-radius:12px; padding:12px 16px;">
+                        <summary style="font-weight:800; font-size:14px; cursor:pointer;">За сколько времени нужно заказывать именной торт на юбилей или день рождения?</summary>
+                        <p style="font-size:13.5px; color:var(--text-secondary); margin:8px 0 0;">Классические торты («Мечта», «Красный бархат», «Сникерс», «Наполеон») всегда есть на витрине с доставкой за 35 минут. Индивидуальные торты весом от 1,5 до 5 кг с вашей поздравительной надписью и выбором начинки рекомендуем заказывать за 24 часа в разделе «Пекарня, Кулинария и Торты на заказ».</p>
+                    </details>
+                    <details class="faq-item" style="background:var(--bg); border:1px solid var(--border); border-radius:12px; padding:12px 16px;">
+                        <summary style="font-weight:800; font-size:14px; cursor:pointer;">Работает ли бонусная карта «Азия Клуб» и на сайте, и на кассах всех 6 супермаркетов?</summary>
+                        <p style="font-size:13.5px; color:var(--text-secondary); margin:8px 0 0;">Да, клубная карта единая. В личном кабинете на сайте нажмите «Показать штрихкод кассиру» — откроется яркий полноэкранный штрихкод EAN-13 для сканирования на обычной кассе или КСО в ЖК «Жана Кала».</p>
+                    </details>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- РАЗДЕЛ 5: О КОМПАНИИ (ИСТОРИЯ БРЕНДА «АЗИЯ» С 2003 ГОДА)            -->
+    <!-- =================================================================== -->
+    <section id="page-about" class="container page-section">
+        <div class="content-card">
+            <h1 style="font-size:25px; margin-bottom:14px;">
+                О сети супермаркетов «Азия» — больше 20 лет заботы о вкусе и качестве в Костанае
+            </h1>
+            <p style="font-size:14.5px; margin-bottom:12px; color:var(--text-secondary);">
+                Сеть торговых домов и супермаркетов «Азия» — семейное дело с костанайским характером, основанное супругами <strong>Еленой Станиславовной и Октаем Джанымовичем Мамедовыми</strong>.
+                История началась в 1990-х годах с небольших торговых отделов в 15-м и 25-м магазинах Костаная, а в <strong>2003 году</strong> в 9-м микрорайоне открыл двери первый торговый дом «Азия».
+            </p>
+            <p style="font-size:14.5px; margin-bottom:20px; color:var(--text-secondary);">
+                При запуске собственной пекарни компания пригласила опытных <strong>технологов-наставников из Германии</strong>.
+                Сегодня собственные пекарный, кондитерский и кулинарный цеха занимают около <strong>50% площади</strong> торговых домов, а <strong>90% постоянных гостей</strong> приходят в «Азию» именно за горячим формовым хлебом, сдобой, тортами и домашними салатами.
+            </p>
+
+            <!-- Цифры и факты сети «Азия» -->
+            <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(190px, 1fr)); gap:12px; margin-bottom:20px;">
+                <div style="background:#ECFDF5; border:1px solid #A7F3D0; padding:16px; border-radius:14px;">
+                    <div style="font-size:26px; font-weight:900; color:var(--brand);">С 2003 г.</div>
+                    <div style="font-size:12.5px; color:var(--text-secondary); font-weight:600;">Более 22 лет печем горячий хлеб и радуем семьи Костаная</div>
+                </div>
+                <div style="background:#FFFBEB; border:1px solid #FDE68A; padding:16px; border-radius:14px;">
+                    <div style="font-size:26px; font-weight:900; color:#B45309;">6 филиалов</div>
+                    <div style="font-size:12.5px; color:var(--text-secondary); font-weight:600;">Во всех ключевых районах Костаная с собственными цехами</div>
+                </div>
+                <div style="background:#EFF6FF; border:1px solid #BFDBFE; padding:16px; border-radius:14px;">
+                    <div style="font-size:26px; font-weight:900; color:#1D4ED8;">50% площади</div>
+                    <div style="font-size:12.5px; color:var(--text-secondary); font-weight:600;">Занимает собственное пекарное, кондитерское и кулинарное производство</div>
+                </div>
+                <div style="background:#FDF2F8; border:1px solid #FBCFE8; padding:16px; border-radius:14px;">
+                    <div style="font-size:26px; font-weight:900; color:#BE185D;">+2 новинки</div>
+                    <div style="font-size:12.5px; color:var(--text-secondary); font-weight:600;">Минимум 2 новых авторских блюда и десерта запускаем каждый месяц</div>
+                </div>
+            </div>
+
+            <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap:12px; font-size:13.5px; margin-bottom:26px;">
+                <div style="background:var(--bg); padding:14px; border-radius:var(--radius-md);"><strong>2003 год</strong> — открытие первого ТД «Азия» в 9-м микрорайоне (д. 6 / 6/1).</div>
+                <div style="background:var(--bg); padding:14px; border-radius:var(--radius-md);"><strong>2005 год</strong> — начало строительства ТД «Азия» в центре города по ул. Алтынсарина, 134А.</div>
+                <div style="background:var(--bg); padding:14px; border-radius:var(--radius-md);"><strong>2013 год</strong> — открытие торгового дома и пекарни по ул. Чернышевского, 68Б (мкр Западный).</div>
+                <div style="background:var(--bg); padding:14px; border-radius:var(--radius-md);"><strong>2019 год</strong> — запуск филиала в районе Складской по ул. Рабочая, 169А с зоной кафетерия.</div>
+                <div style="background:var(--bg); padding:14px; border-radius:var(--radius-md);"><strong>2020–2021 годы</strong> — реконструкция и запуск супермаркета «Азия Экспресс» по ул. Б. Майлина, 21.</div>
+                <div style="background:var(--bg); padding:14px; border-radius:var(--radius-md);"><strong>Современный этап</strong> — открытие супермаркета в ЖК «Жана Кала» (пр. Абая, 111) с кассами самообслуживания и запуск <strong>asiya.kz</strong>.</div>
+            </div>
+
+            <!-- Блок: Работа и вакансии в сети супермаркетов «Азия» в Костанае -->
+            <div style="background:linear-gradient(135deg, #F8FAFC 0%, #EFF6FF 100%); border:1.5px solid #BFDBFE; border-radius:var(--radius-lg); padding:22px;">
+                <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:12px; margin-bottom:14px;">
+                    <div>
+                        <span class="bento-pill" style="background:#1D4ED8; color:#fff; margin-bottom:6px;">🤝 Работа в команде «Азия» (г. Костанай)</span>
+                        <h3 style="font-size:19px; margin:4px 0;">Актуальные вакансии и анкета соискателя за 1 минуту</h3>
+                        <p style="font-size:13px; color:var(--text-secondary); margin:0;">Официальное трудоустройство по ТК РК, стабильная зарплата, бесплатное горячее питание и обучение у технологов</p>
+                    </div>
+                </div>
+                <form onsubmit="submitJobApplication(event)" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(210px, 1fr)); gap:12px; align-items:end;">
+                    <div class="form-field" style="margin:0;">
+                        <label>Ваше ФИО</label>
+                        <input type="text" id="hrName" placeholder="Например: Сериков Ерлан" required />
+                    </div>
+                    <div class="form-field" style="margin:0;">
+                        <label>Телефон (WhatsApp)</label>
+                        <input type="tel" id="hrPhone" placeholder="+7 (777) 000-00-00" required />
+                    </div>
+                    <div class="form-field" style="margin:0;">
+                        <label>Желаемая вакансия</label>
+                        <select id="hrRole">
+                            <option value="Пекарь-формовщик (немецкая линия)">🥖 Пекарь-формовщик — от 240 000 ₸</option>
+                            <option value="Кондитер-оформитель тортов">🎂 Кондитер-оформитель — от 250 000 ₸</option>
+                            <option value="Повар кулинарного цеха">🥗 Повар кулинарного цеха — от 230 000 ₸</option>
+                            <option value="Сборщик интернет-заказов asiya.kz">📱 Сборщик заказов asiya.kz — от 210 000 ₸</option>
+                            <option value="Продавец-кассир">🛒 Продавец-кассир — от 195 000 ₸</option>
+                            <option value="Автокурьер доставки по Костанаю">🚗 Автокурьер с личным авто — от 280 000 ₸</option>
+                        </select>
+                    </div>
+                    <div class="form-field" style="margin:0;">
+                        <label>Удобный филиал в Костанае</label>
+                        <select id="hrBranch">
+                            <option value="пр. Абая, 111 (ЖК Жана Кала)">пр. Абая, 111 (ЖК «Жана Кала»)</option>
+                            <option value="9-й микрорайон, 6">9-й микрорайон, 6</option>
+                            <option value="ул. Б. Майлина, 21 (Азия Экспресс)">ул. Б. Майлина, 21 («Азия Экспресс»)</option>
+                            <option value="ул. Алтынсарина, 134А (Центр)">ул. Алтынсарина, 134А (Центр)</option>
+                            <option value="ул. Чернышевского, 68Б (Западный)">ул. Чернышевского, 68Б (Западный)</option>
+                            <option value="ул. Рабочая, 169А (Складской)">ул. Рабочая, 169А (Складской)</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn-primary" style="height:44px; justify-content:center;">
+                        Отправить анкету в отдел кадров →
+                    </button>
+                </form>
+                <div id="hrFeedbackBox" style="margin-top:10px; font-size:13px; font-weight:700; color:var(--brand); display:none;"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- РАЗДЕЛ 6: МОДУЛЬ СБОРЩИКА ЗАКАЗОВ (ТСД + ВЕСОВОЙ ШТРИХКОД 22)       -->
+    <!-- =================================================================== -->
+    <section id="page-picker" class="container page-section">
+        <div class="content-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+                <div>
+                    <h2>Модуль сборщика заказов (ТСД супермаркета «Азия»)</h2>
+                    <p style="font-size:13.5px; color:var(--text-muted);">
+                        Контрольное взвешивание весовых товаров (префикс штрихкода 22), соблюдение товарного соседства и выставление точного счета в Kaspi Pay
+                    </p>
+                </div>
+                <span class="bento-pill" style="background:var(--brand-soft); color:var(--brand-dark);">Склад сборки: <span id="pickerStoreName"></span></span>
+            </div>
+
+            <div style="margin-top:16px; padding:14px 16px; background:var(--bg); border-radius:var(--radius-md); display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
+                <strong style="font-size:13px;">Сканер весового штрихкода (22XXXXXWWWWWC):</strong>
+                <input type="text" id="barcodeScannerInput" value="2200145010855" style="padding:8px 12px; border:1px solid var(--border); border-radius:8px; font-family:monospace; font-size:13.5px;" />
+                <button class="btn-outline" onclick="simulateBarcodeScan()">
+                    Считать вес с этикетки весов
+                </button>
+                <span id="barcodeScanResult" style="font-size:12.5px; color:var(--brand); font-weight:700;"></span>
+            </div>
+        </div>
+        <div id="pickerOrdersContainer"></div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- РАЗДЕЛ 7: ПОЛНОЦЕННАЯ АДМИН-ПАНЕЛЬ (CMS УПРАВЛЕНИЯ МАГАЗИНОМ БЕЗ 1С)-->
+    <!-- =================================================================== -->
+    <section id="page-admin" class="container page-section">
+        <div id="adminPanelContainer"></div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- РАЗДЕЛ 8: ПОЛНОЦЕННЫЙ ЛИЧНЫЙ КАБИНЕТ ПОКУПАТЕЛЯ «АЗИЯ КЛУБ»         -->
+    <!-- =================================================================== -->
+    <section id="page-profile" class="container page-section">
+        <div class="content-card">
+            <div id="profilePageContainer"></div>
+        </div>
+    </section>
+
+    <!-- УВЕДОМЛЕНИЯ О СОХРАНЕНИИ НА СЕРВЕРЕ (TOAST) -->
+    <div id="serverToast" class="server-toast" style="display:none;"></div>
+
+    <!-- НИЖНЯЯ ПАНЕЛЬ КОРЗИНЫ (ДЛЯ МОБИЛЬНЫХ И ПЛАНШЕТОВ) -->
+    <div id="floatingCartBar" class="floating-cart-bar"></div>
+
+    <!-- МОДАЛЬНОЕ ОКНО: ДЕТАЛЬНАЯ КАРТОЧКА ТОВАРА И НАЛИЧИЕ В 6 СУПЕРМАРКЕТАХ -->
+    <div class="modal-backdrop" id="productDetailModal">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3 id="productDetailModalTitle">Карточка товара</h3>
+                <button class="close-btn" onclick="closeProductDetailModal()">✕</button>
+            </div>
+            <div id="productDetailModalBody"></div>
+        </div>
+    </div>
+
+    <!-- МОДАЛЬНОЕ ОКНО: КОРЗИНА И ОФОРМЛЕНИЕ ЗАКАЗА -->
+    <div class="modal-backdrop" id="cartModal">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3>Оформление заказа</h3>
+                <button class="close-btn" onclick="closeCartModal()">✕</button>
+            </div>
+            <div id="cartModalBody"></div>
+        </div>
+    </div>
+
+    <!-- МОДАЛЬНОЕ ОКНО: ЛИЧНЫЙ КАБИНЕТ, АВТОРИЗАЦИЯ SMS/WHATSAPP И БОНУСЫ -->
+    <div class="modal-backdrop" id="profileModal">
+        <div class="modal-card profile-modal-card">
+            <div class="modal-header">
+                <div>
+                    <h3 style="margin:0;">Личный кабинет и клубная карта «Азия Клуб»</h3>
+                    <span style="font-size:12px; color:var(--text-muted);">Единый аккаунт во всех 6 супермаркетах Костаная и на сайте asiya.kz</span>
+                </div>
+                <div style="display:flex; align-items:center; gap:8px;">
+                    <button class="btn-outline" style="padding:6px 12px; font-size:12px;" onclick="closeProfileModal(); switchPage('profile');">
+                        На весь экран ↗
+                    </button>
+                    <button class="close-btn" onclick="closeProfileModal()">✕</button>
+                </div>
+            </div>
+            <div id="profileModalBody"></div>
+        </div>
+    </div>
+
+    <!-- МОДАЛЬНОЕ ОКНО: ИНТЕРАКТИВНЫЕ СТОРИС «АЗИЯ» -->
+    <div class="modal-backdrop" id="storyViewerModal">
+        <div class="modal-card" style="max-width:480px; padding:0; overflow:hidden; border-radius:24px;">
+            <div id="storyViewerBody"></div>
+        </div>
+    </div>
+
+    <!-- МОДАЛЬНОЕ ОКНО: ПОШАГОВЫЙ РЕЦЕПТ И КОРЗИНА ИНГРЕДИЕНТОВ В 1 КЛИК -->
+    <div class="modal-backdrop" id="recipeDetailModal">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3 id="recipeDetailModalTitle">Рецепт от шеф-повара «Азия»</h3>
+                <button class="close-btn" onclick="closeRecipeModal()">✕</button>
+            </div>
+            <div id="recipeDetailModalBody"></div>
+        </div>
+    </div>
+
+    <!-- МОДАЛЬНОЕ ОКНО: ПУБЛИЧНАЯ ОФЕРТА И ПОЛИТИКА КОНФИДЕНЦИАЛЬНОСТИ -->
+    <div class="modal-backdrop" id="legalModal">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3>Публичная оферта и реквизиты сети «Азия» (asiya.kz)</h3>
+                <button class="close-btn" onclick="document.getElementById('legalModal').classList.remove('open')">✕</button>
+            </div>
+            <div style="font-size:13.5px; line-height:1.6; display:flex; flex-direction:column; gap:10px;">
+                <p><strong>Основное юридическое лицо:</strong> ИП «ТД АЗИЯ» (Руководитель: Мамедов Октай Джанымович, ИИН/БИН: <code>691020300063</code>, дата регистрации: 01.01.2009, плательщик НДС с 01.10.2022, ОКЭД: 10710, 47241, 47251, 68201, юр. адрес: РК, г. Костанай, пр. Абая, 111, e-mail: <code>iptd_aziya69@mail.ru</code>).</p>
+                <p><strong>Второе юридическое лицо сети:</strong> ИП Мамедова Елена Станиславовна (юр. адрес: г. Костанай, 6-й микрорайон, 45, e-mail: <code>aziya71@bk.ru</code>).</p>
+                <p><strong>Правила взвешивания и расчета стоимости:</strong> При оформлении заказа на весовые товары указывается ориентировочная стоимость. После точного взвешивания товаров сборщиком на сертифицированных весах филиала итоговая сумма корректируется с точностью до грамма, и покупатель оплачивает фактический вес.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ПОДВАЛ САЙТА -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4>Официальный интернет-магазин «Азия» (asiya.kz)</h4>
+                    <p style="margin-bottom:10px;">
+                        Свежая выпечка по немецким технологиям, авторские торты, домашняя кулинария и продукты питания на каждый день с доставкой по г. Костанай и самовывозом из 6 филиалов.
+                    </p>
+                    <p style="margin-bottom:10px;">
+                        Единая электронная почта: <a href="mailto:iptd_aziya69@mail.ru">iptd_aziya69@mail.ru</a> · <a href="mailto:aziya71@bk.ru">aziya71@bk.ru</a>
+                    </p>
+                    <button class="btn-outline" style="font-size:12px;" onclick="document.getElementById('legalModal').classList.add('open')">
+                        Публичная оферта и реквизиты
+                    </button>
+                </div>
+
+                <div class="footer-col">
+                    <h4>6 супермаркетов в г. Костанай</h4>
+                    <ul style="list-style:none; display:flex; flex-direction:column; gap:5px; font-size:12.5px;">
+                        <li>• <strong>пр. Абая, 111</strong> (ЖК «Жана Кала») — 08:30–23:00</li>
+                        <li>• <strong>9-й микрорайон, 6</strong> (ТД «Азия») — +7 (7142) 22-16-03</li>
+                        <li>• <strong>ул. Б. Майлина, 21</strong> («Азия Экспресс») — +7 (7142) 53-52-48</li>
+                        <li>• <strong>ул. Алтынсарина, 134А</strong> (Центр) — +7 (7142) 53-37-23</li>
+                        <li>• <strong>ул. Чернышевского, 68Б</strong> (мкр Западный) — +7 (7142) 39-03-66</li>
+                        <li>• <strong>ул. Рабочая, 169А</strong> (р-н Складской) — +7 (777) 241-62-88</li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Юридическая информация</h4>
+                    <div style="font-size:12.5px; display:flex; flex-direction:column; gap:6px;">
+                        <div>
+                            <strong>ИП «ТД АЗИЯ»</strong> (Мамедов Октай Джанымович)<br/>
+                            <strong>ИИН / БИН:</strong> 691020300063 (НДС с 01.10.2022, ОКЭД 10710)<br/>
+                            <strong>Адрес:</strong> РК, г. Костанай, пр. Абая, 111
+                        </div>
+                        <div>
+                            <strong>ИП Мамедова Елена Станиславовна</strong> (г. Костанай, 6-й мкр, 45)
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <span>© 2003–2026 Сеть супермаркетов и торговых домов «Азия» (г. Костанай). Все права защищены.</span>
+                <span>Kaspi Pay • Собственная пекарня и кулинария • АО «СПК «Тобол»</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- МОБИЛЬНЫЙ ТАБ-БАР ПРИЛОЖЕНИЯ (ДЛЯ СМАРТФОНОВ И ПЛАНШЕТОВ) -->
+    <nav class="mobile-bottom-nav" id="mobileBottomTabBar">
+        <button class="mobile-nav-item active" data-mob-page="catalog" onclick="switchPage('catalog')">
+            <span class="mob-icon">🛒</span>
+            <span>Витрина</span>
+        </button>
+        <button class="mobile-nav-item" data-mob-page="production" onclick="switchPage('production')">
+            <span class="mob-icon">🥖</span>
+            <span>Пекарня</span>
+        </button>
+        <button class="mobile-nav-item" data-mob-page="stores" onclick="switchPage('stores')">
+            <span class="mob-icon">📍</span>
+            <span>6 филиалов</span>
+        </button>
+        <button class="mobile-nav-item" data-mob-page="profile" onclick="switchPage('profile')">
+            <span class="mob-icon">💳</span>
+            <span>Азия Клуб</span>
+        </button>
+        <button class="mobile-nav-item" onclick="openCartModal()">
+            <span class="mob-icon">🛍️</span>
+            <span id="mobileNavCartBadge">Корзина</span>
+        </button>
+    </nav>
+
+    <!-- ВИДЖЕТ БЫСТРОЙ ПОМОЩИ И СВЯЗИ С ПЕКАРНЕЙ / КОНДИТЕРОМ 24/7 -->
+    <div class="quick-help-fab-wrap" id="quickHelpWidget">
+        <div class="quick-help-popup" id="quickHelpPopup" style="display:none;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                <strong style="font-size:13.5px;">Онлайн-помощник «Азия» (г. Костанай)</strong>
+                <button class="close-btn" style="width:26px; height:26px; font-size:12px;" onclick="toggleQuickHelpPopup()">✕</button>
+            </div>
+            <div style="display:flex; flex-direction:column; gap:6px;">
+                <button type="button" class="quick-help-action-btn" onclick="openStoryModal(0); toggleQuickHelpPopup();">
+                    🔥 Когда выйдет горячий хлеб из печи?
+                </button>
+                <button type="button" class="quick-help-action-btn" onclick="switchPage('production'); toggleQuickHelpPopup();">
+                    🎂 Заказать авторский торт к празднику
+                </button>
+                <button type="button" class="quick-help-action-btn" onclick="openProfileModal('overview'); toggleBorderBarcode(); toggleQuickHelpPopup();">
+                    💳 Показать штрихкод карты «Азия Клуб» кассиру
+                </button>
+                <a href="https://wa.me/77772416288?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%92%D0%BE%D0%BF%D1%80%D0%BE%D1%81%20%D0%BF%D0%BE%20%D0%B7%D0%B0%D0%BA%D0%B0%D0%B7%D1%83%20%D0%B2%20%D1%81%D1%83%D0%BF%D0%B5%D1%80%D0%BC%D0%B0%D1%80%D0%BA%D0%B5%D1%82%D0%B5%20%D0%90%D0%B7%D0%B8%D1%8F%20(asiya.kz)" target="_blank" rel="noopener" class="quick-help-action-btn" style="text-decoration:none; color:var(--brand); font-weight:800;">
+                    💬 Написать в WhatsApp старшему сборщику ↗
+                </a>
+            </div>
+        </div>
+        <button type="button" class="quick-help-fab-btn" onclick="toggleQuickHelpPopup()" title="Помощь и связь с супермаркетом Азия">
+            💬 Помощь
+        </button>
+    </div>
+
+    <script src="app.js?v=15"></script>
+</body>
+</html>

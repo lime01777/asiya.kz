@@ -1,0 +1,156 @@
+services:
+  # ============================================================================
+  # 1. База данных PostgreSQL 15
+  # ============================================================================
+  db:
+    image: postgres:15-alpine
+    container_name: asiya_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-asiya_db}
+      POSTGRES_USER: ${POSTGRES_USER:-asiya_user}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-asiya_password}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./init-db.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-asiya_user} -d ${POSTGRES_DB:-asiya_db}"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    networks:
+      - asiya_network
+
+  # ============================================================================
+  # 2. Redis (кэш OTP кодов и брокер для Celery)
+  # ============================================================================
+  redis:
+    image: redis:7-alpine
+    container_name: asiya_redis
+    restart: unless-stopped
+    command: redis-server --appendonly yes
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+    networks:
+      - asiya_network
+
+  # ============================================================================
+  # 3. Бэкенд Django + Gunicorn
+  # ============================================================================
+  backend:
+    container_name: asiya_backend
+    build:
+      context: .
+      dockerfile: asiya_backend/Dockerfile
+    restart: unless-stopped
+    environment:
+      SECRET_KEY: ${SECRET_KEY:-asiya-super-secret-django-key-production-2026}
+      DEBUG: ${DEBUG:-0}
+      ALLOWED_HOSTS: ${ALLOWED_HOSTS:-*}
+      POSTGRES_DB: ${POSTGRES_DB:-asiya_db}
+      POSTGRES_USER: ${POSTGRES_USER:-asiya_user}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-asiya_password}
+      POSTGRES_HOST: db
+      POSTGRES_PORT: 5432
+      REDIS_URL: redis://redis:6379/1
+      CELERY_BROKER_URL: redis://redis:6379/0
+      CELERY_RESULT_BACKEND: redis://redis:6379/0
+      INTERNAL_API_URL: http://backend:8000/api
+    volumes:
+      - static_volume:/app/staticfiles
+      - media_volume:/app/media
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks:
+      - asiya_network
+
+  # ============================================================================
+  # 4. Воркер Celery (фоновые задачи и уведомления)
+  # ============================================================================
+  celery_worker:
+    container_name: asiya_celery_worker
+    build:
+      context: .
+      dockerfile: asiya_backend/Dockerfile
+    restart: unless-stopped
+    command: celery -A asiya_backend worker -l info
+    environment:
+      SECRET_KEY: ${SECRET_KEY:-asiya-super-secret-django-key-production-2026}
+      DEBUG: ${DEBUG:-0}
+      POSTGRES_DB: ${POSTGRES_DB:-asiya_db}
+      POSTGRES_USER: ${POSTGRES_USER:-asiya_user}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-asiya_password}
+      POSTGRES_HOST: db
+      POSTGRES_PORT: 5432
+      REDIS_URL: redis://redis:6379/1
+      CELERY_BROKER_URL: redis://redis:6379/0
+      CELERY_RESULT_BACKEND: redis://redis:6379/0
+    depends_on:
+      backend:
+        condition: service_started
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks:
+      - asiya_network
+
+  # ============================================================================
+  # 5. Фронтенд Next.js
+  # ============================================================================
+  frontend:
+    container_name: asiya_frontend
+    build:
+      context: ./asiya_frontend
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    environment:
+      INTERNAL_API_URL: http://backend:8000/api
+      NEXT_PUBLIC_API_URL: /api
+      NODE_ENV: production
+      PORT: 3000
+    depends_on:
+      backend:
+        condition: service_started
+    networks:
+      - asiya_network
+
+  # ============================================================================
+  # 6. Nginx Reverse Proxy
+  # ============================================================================
+  nginx:
+    container_name: asiya_nginx
+    image: nginx:1.25-alpine
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./nginx.conf:/etc/nginx/nginx.conf:ro
+      - static_volume:/app/staticfiles:ro
+      - media_volume:/app/media:ro
+    depends_on:
+      frontend:
+        condition: service_started
+      backend:
+        condition: service_started
+    networks:
+      - asiya_network
+
+volumes:
+  postgres_data:
+  redis_data:
+  static_volume:
+  media_volume:
+
+networks:
+  asiya_network:
+    driver: bridge

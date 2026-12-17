@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: asiya-kz-supermarket
+    env: node
+    plan: free
+    buildCommand: "echo 'Zero-dependency build ready'"
+    startCommand: "node server.js"
+    envVars:
+      - key: NODE_ENV
+        value: production

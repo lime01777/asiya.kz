@@ -1,0 +1,22 @@
+{
+  "name": "asiya-kz-egrocery",
+  "version": "2.0.0",
+  "description": "Полноценный интернет-магазин сети супермаркетов «Азия» (г. Костанай, asiya.kz) с автономной серверной БД, Админ-панелью (CMS без 1С), импортом/экспортом прайсов Excel/CSV и модулем сборщика заказов",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "keywords": [
+    "e-grocery",
+    "kostanay",
+    "asiya.kz",
+    "supermarket",
+    "kaspi-pay"
+  ],
+  "author": "ИП «ТД АЗИЯ» (г. Костанай)",
+  "license": "Proprietary"
+}
